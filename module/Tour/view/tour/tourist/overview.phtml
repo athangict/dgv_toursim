@@ -1,0 +1,1145 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/overviewAction
+ * 
+ */
+$this->headTitle($title);
+foreach($group_data as $group_datas):
+extract($group_datas);
+endforeach;
+
+$subRoles = explode(',', $userData['user_role']);
+	
+if($group_datas['sub_group_status'] != 0):
+	$subGroupID = $groupObj->getColumn(['id' => $id],'parent');
+	foreach($groupObj->get($subGroupID) as $subGroup);
+endif;
+?>
+<div class="container-fluid bg-white">
+	<div id="wizard" class="swMain">
+	<?php// if(!empty(array_intersect([1,10], $subRoles))): ?>
+		<?php echo $this->partial('tour/tourist/stepper.phtml', ['active' => 'step4','id'=>$id,'step' => '4','maxstep'=>$maxstep]); ?>
+	<?php //else: ?>
+	<?php// endif; ?>
+	</div>
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-6">
+					<fieldset>
+						<legend>
+							Group Information
+						</legend>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive">
+									<table class="table table-bordered table-hover" id="sample-table-4">
+										<tbody>
+												<!-- <tr>
+												<th>Group Name</th>
+												<td><?php echo $group_datas['group_name']; ?></td>
+											</tr> -->
+											<tr>
+												<th>Tour Group Number</th>
+												<td><?php echo $group_datas['tg_no']; ?></td>
+											</tr>
+											<tr>
+												<th>Group Type</th>
+												<td><?php echo $this->trans_obj->getColumn($group_datas['tm_transaction_id'],'transaction'); ?></td>
+											</tr>
+											<tr>
+												<th>Total Pax</th>
+												<td><?php echo $group_datas['pax']; ?></td>
+											</tr>
+											<tr>
+												<th>Tourist Type</th>
+												<td><?php echo $this->tourist_type_obj->getColumn($group_datas['tm_tourist_type_id'],'type'); ?></td>
+											</tr>
+											<tr>
+												<th>Total Nights</th>
+												<td><?php echo $group_datas['no_of_nights']; ?></td>
+											</tr>
+											<tr>
+												<th>Tourist Source</th>
+												<td><?php 
+													if($group_datas['tourist_source']==0):
+														echo 'Direct';
+													else:
+														echo 'Agent';
+													endif; ?>
+												</td>
+											</tr>
+											<tr>
+												<th>Sub Group</th>
+												<td><?php 
+													if($group_datas['sub_group_status']==0 ):
+														echo 'No Sub group';
+													else:
+														echo 'Sub group exist';
+													endif; ?>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+									<?php 
+									if($group_datas['group_status']==0):
+										//echo $this->button(6,$group_datas['id'],'','3173');
+									///	echo $this->button(6,$group_datas['id'],'','3350');
+									//	echo $this->button(6,$group_datas['id'],'','3166');
+									else:?>
+										<span class='label label-danger'>Group Cancelled</span><?php
+										echo $this->button(6,$group_datas['id'],'','3167');
+									endif;
+									?>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<div class="col-md-6">
+					<fieldset>
+						<legend>
+							Application Status
+						</legend>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive">
+									<table class="table table-bordered table-hover" id="sample-table-4">
+										<tbody>
+											<tr>
+												<th>Application Initiated</th>
+												<td><?php echo date('d-m-Y', strtotime($group_datas['application_date'])); ?></td>
+											</tr>
+											<tr>
+											<th>Group Status</th>
+												<td><?php echo $this->status($group_datas['status']); ?> </td>
+											</tr>
+											<tr>
+											<th>Guest Information Sheet </th>
+												<td><?php echo $this->button(6,$group_datas['id'],'','3396') ?> </td>
+											</tr>
+										</tbody>
+									</table>
+								</div><?php 
+								if($group_datas['group_status']==0):?>
+								<div class="btn btn-group">
+										<?php if($group_datas['hotel_done']==0 && $group_datas['hotel_status']==0): ?>
+											<a class="btn btn-o btn-success btn-xs" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+												title="Send to hotel reservation" href="<?php echo $this->url('tour', array('action'=>'processnotify','id'=>$id.'-1'));?>">
+												<i class="fa fa-send"></i> Send To Hotel
+											</a><?php
+										elseif($group_datas['hotel_done']==0 && $group_datas['hotel_status']==1):?>
+											<span class='label label-warning'>Hotel Notified </span><?php
+										elseif($group_datas['hotel_done']==1 && $group_datas['hotel_status']==1): ?>
+											<span class='label label-warning'>Hotel Return </span><?php
+										else:?>
+											<span class='label label-success'>Hotel Reservation Done </span><?php
+										endif; ?>
+										<?php if($group_datas['flight_done']==0 && $group_datas['flight_status']==0): ?>
+											<a class="btn btn-o btn-warning btn-xs" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+												title="Send to flight reservation" href="<?php echo $this->url('tour', array('action'=>'processnotify','id'=>$id.'-2'));?>">
+												<i class="fa fa-send"></i> Send To Flight
+											</a><?php
+										elseif($group_datas['flight_done']==0 && $group_datas['flight_status']==1):?>
+											<span class='label label-warning'>Flight Notified </span><?php
+										elseif($group_datas['flight_done']==1 && $group_datas['flight_status']==1): ?>
+											<span class='label label-warning'>Flight Return </span><?php
+										else:?>
+											<span class='label label-success'>Flight Reservation Done</span><?php
+										endif; 
+										if($group_datas['transport_status']==0): ?>
+											<a class="btn btn-o btn-success btn-xs" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+												 href="<?php echo $this->url('tour', array('action'=>'processnotify','id'=>$id.'-4'));?>">
+												<i class="fa fa-send"></i> Transport Officer
+											</a><?php
+										elseif($group_datas['transport_status']==1):?>
+											<span class='label label-info'>Transport Notified </span><?php
+										else: ?>
+											<span class='label label-success'>Transport Done</span><?php
+										endif;?>
+								</div><?php 
+								endif;?>
+							</div>
+						</div>
+						<?php if($group_datas['group_status']==0):?>
+							<div class="row">
+								<div class="col-md-12">
+									<div class="btn btn-group"><?php //$group_datas['flight_done']==1 &&
+										if($group_datas['status']!=4):
+												if($group_datas['guide_status']==0): ?>
+													<a class="btn btn-o btn-primary btn-xs" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+														 href="<?php echo $this->url('tour', array('action'=>'processnotify','id'=>$id.'-3'));?>">
+														<i class="fa fa-send"></i> Executive
+													</a><?php
+												elseif($group_datas['guide_status']==1):?>
+													<span class='label label-info'>Executive Notified </span><?php
+												else: ?>
+													<span class='label label-success'>Guide Assigned</span><?php
+												endif; 
+											
+												if($group_datas['visa_status']==0): ?>
+													<a class="btn btn-o btn-warning btn-xs" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+														 href="<?php echo $this->url('tour', array('action'=>'processnotify','id'=>$id.'-5'));?>">
+														<i class="fa fa-send"></i> Visa Officer
+													</a><?php
+												elseif($group_datas['visa_status']==1):?>
+													<span class='label label-info'>Visa  Notified </span><?php
+												else: ?>
+													<span class='label label-success'>Visa  Done</span><?php
+												endif; 
+												if($group_datas['trek_status']==0): ?>
+													<a class="btn btn-o btn-info btn-xs" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+														 href="<?php echo $this->url('tour', array('action'=>'processnotify','id'=>$id.'-7'));?>">
+														<i class="fa fa-send"></i> Trekking Officer
+													</a><?php
+												elseif($group_datas['trek_status']==1):?>
+													<span class='label label-info'>Trek  Notified </span><?php
+												else: ?>
+													<span class='label label-success'>Trek  Done</span><?php
+												endif; 
+											endif;?>
+										
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="center"><?php
+									if($group_datas['hotel_status']==0 || $group_datas['guide_status']==0 || $group_datas['transport_status']==0 ||$group_datas['trek_status']==0 || $group_datas['flight_status']==0||$group_datas['visa_status']==0):?>
+										<a class="btn btn-o btn-purple " data-tooltip="tooltip" data-toggle="modal" data-target="#modal" style='border-radius: 50%;'
+											title="Send to hotel reservation" href="<?php echo $this->url('tour', array('action'=>'processnotifyall','id'=>$id.'-8'));?>">
+											<i class="fa fa-send"></i> Send to All
+										</a><?php
+									endif; ?>
+								</div>
+							</div>
+						<?php endif; ?>
+					</fieldset>
+					<?php //if(!empty(array_intersect([1,10], $subRoles))): ?>
+					<fieldset>
+						<legend> Attach </legend>
+						<div class="row">
+							<div class="col-lg-12">
+								<a class="btn btn-xs btn-o btn-dark-green" style="margin:3px;" href="<?php echo $this->url('tour', array('action'=>'uploadfiles', 'id' => $id)); ?>" data-toggle="modal" data-target="#modal" data-tooltip="tooltip" title="Attach Images/Clips">
+									<i class="fa fa-paperclip blue"></i> Attach Files and Sent
+								</a>
+								<?php 
+									foreach($attachmentObj->get(['process' =>60, 'process_id' => $id, 'original_filename' => $attach_folder]) as $attach){
+										$attachTo = explode(',', $attach['attach_to']);
+										if(!in_array(6, $attachTo)){
+											?>
+											<li><?php echo $attach['description']; ?> &nbsp;
+												<a href="<?php echo $this->url('tour', array('action'=>'render', 'id'=>$attach['id'])); ?>"> 
+													<i class="blue fa fa-download bigger-120"> </i> Download
+												</a> &nbsp;
+												<a href="<?php echo $this->basePath().'/uploads/tour_group/'.$attach['file_folder'].'/'.$attach['attachment']; ?>" target="_blank"> 
+													<i class="red fa fa-plus bigger-120"></i><span class="red"> View</span>
+												</a> &nbsp;
+												<?php if($user_id == $attach['author']):?>
+												<a href="<?php echo $this->url('tour', array('action'=>'remove', 'id'=>$attach['id'])); ?>" onclick="return confirm('Are you sure you want to delete?');">
+													<i class="blue fa fa-trash bigger-120"> </i> Delete
+												</a>
+												<?php else:?>
+												<a href="#" onclick="return alert('You have no right to delete?');">
+													<i class="blue fa fa-trash bigger-120"> </i> Delete
+												</a>
+												<?php endif;?>
+											</li>
+											<?php
+										}
+									}
+								?>
+							</div>
+						</div>
+					</fieldset>
+					<?php //endif; ?>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-12">
+					<fieldset>
+						<legend>
+							Flight and Transport Details
+						</legend>
+							<!--Group Flight and Transport Details -->
+							<div class="row"> 
+								<div class="col-md-12">
+									<div class="table-responsive"><?php		
+										if(sizeof($flight_data) > 0):?>
+										<table class="table table-bordered table-hover" id="sample-table-4">
+											<thead>
+												<tr>
+													<th>Entry Date</th>
+													<th>Exit Date</th>
+												</tr>
+											</thead>
+											<tbody><?php
+												foreach($flight_data as $flight_datas):?>
+												<tr>
+													<td><?php echo date('d-m-Y', strtotime($flight_datas['entry_date'])); ?></td>
+													<td><?php echo date('d-m-Y', strtotime($flight_datas['exit_date'])); ?></td>
+												</tr><?php 
+												endforeach; ?>
+											</tbody>
+										</table><?php 
+										else: ?>
+											<div class="alert alert-info fade in">
+												Please add flight or transport details</h2>
+											</div><?php 
+										endif;?>
+									</div>
+								</div>
+							</div><!--End of Group Flight and Transport Details -->
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+<script>
+	$(function(){
+		$('select').chosen();
+		$('.date').datepicker();
+		
+		var tr_id =0;
+		var parentObj = $('#trprograms');
+
+		parentObj.find("tbody tr").each(function(){
+			$(this).attr('id',++tr_id);	
+			$(this).find('div.chosen-search input').each(function(){
+				$(this).addClass('ch-search');
+			});
+			/*$(this).find('div.chosen-container .chosen-drop').each(function(){
+			$(this).css({'position':'relative'});
+			});*/
+			$(this).find(':input').not('input.ch-search').each(function(){
+				var old_id = $(this).attr('id');
+				var new_id=(old_id.lastIndexOf('-') > 0)? old_id.substr(0, old_id.lastIndexOf('-')): old_id;
+				$(this).attr('id',new_id+'-'+tr_id);
+				$(this).addClass('tr-'+new_id);
+			});	
+			
+			$(this).find('select.tr-dzongkhagId').each(function(){
+			var id = $(this).closest('tr').attr('id');
+			$(this).bind('change', function(){
+				$.post(
+					"<?php echo $this->url('hotel', array('action' => 'gethotel')); ?>",
+					{
+						dzoId: $(this).val(),
+					},
+					function(data){
+						console.log(data);
+						$('#hotelId'+'-'+id).html(data.hotel);
+						$('#hotelId'+'-'+id).trigger('chosen:updated');
+					},'json'
+				);
+					
+			});
+		}); 
+			$(this).find('select.tr-activitytype').each(function(){
+				var id = $(this).closest('tr').attr('id');
+				$(this).bind('change', function(){
+					
+					$('#activity'+'-'+id).load("<?php echo $this->url('iti', array('action' => 'getactivity')); ?>/"+ $(this).val(), function() {
+						$('#activity'+'-'+id).trigger('chosen:updated');
+					});
+					
+				});
+			});
+			
+			$(this).find('select.tr-dzong').each(function(){
+				var id = $(this).closest('tr').attr('id');
+				$(this).bind('change', function(){
+					
+					$.post(
+						"<?php echo $this->url('tour', array('action' => 'getcampsite')); ?>",
+						{
+							dzo_id: $(this).val(),
+						},
+						function(data){
+							console.log(data);
+							$('#csite'+'-'+id).html( data.campsite );
+							$('#csite'+'-'+id).trigger('chosen:updated');
+						},'json'
+					);
+					
+					$.post(
+						"<?php echo $this->url('tour', array('action' => 'getpark')); ?>",
+						{
+							dzo_id: $(this).val(),
+						},
+						function(data){
+							console.log(data);
+							$('#park'+'-'+id).html( data.park );
+							$('#park'+'-'+id).trigger('chosen:updated');
+						},'json'
+					);
+					
+				});
+			});
+			
+			fs_delbtn(parentObj);
+		});
+
+		/* if($('#addRow').length == 0){
+			var addbutton = "<div class='row'><div class='col-lg-12'><a value='Add' id='addRow' class='pull-right btn btn-success btn-xs' ><i class='fa fa-plus'></i> Add Row</a>&nbsp;&nbsp;&nbsp;&nbsp;</div></div>";
+			parentObj.parent().parent().append(addbutton);
+			//$('#trprograms').closest('.row').append(addbutton);
+		};	
+		$("#addRow").click(function(){
+			fs_addrow(parentObj);	    
+		}); */
+	});
+
+	function fs_addrow(obj){	
+		var lastRow = obj.find("tbody tr:last").attr('id');
+		var tmplt_row = obj.find("tbody tr:last").clone(true);
+		clone = tmplt_row.clone();	
+		clone.find('div.chosen-container').each(function(){
+			$(this).remove();
+		});
+		clone.attr('id',++lastRow);
+		
+		clone.find(':input').each(function(){
+			var old_id = $(this).attr('id');
+			var new_id=(old_id.lastIndexOf('-') > 0)? old_id.substr(0, old_id.lastIndexOf('-')): old_id;
+			$(this).attr('id',new_id+'-'+lastRow);
+			$(this).addClass('tr-'+new_id);
+			//$('form').formValidation('addField', $(this));
+		});
+		$('#'+obj.attr('id')+' tbody').append(clone);
+		fs_reset(clone);	
+		$('form select').chosen({ allow_single_deselect: true });
+		$('.date').datepicker();
+		/*clone.find('div.chosen-container .chosen-drop').each(function(){
+		$(this).css({'position':'relative'});
+		});*/
+		clone.find('div.chosen-search input').each(function(){
+			$(this).addClass('ch-search');
+		});
+
+		clone.find('select.tr-activitytype').each(function(){	
+			var id = $(this).closest('tr').attr('id');	
+			$(this).bind('change', function(){
+				
+				$('#activity'+'-'+id).load("<?php echo $this->url('iti', array('action' => 'getactivity')); ?>/"+ $(this).val(), function() {
+					$('#activity'+'-'+id).trigger('chosen:updated');
+				});
+					
+			});
+		});
+		
+		clone.find('select.tr-dzong').each(function(){
+			var id = $(this).closest('tr').attr('id');
+			$(this).bind('change', function(){
+				
+				$.post(
+					"<?php echo $this->url('tour', array('action' => 'getcampsite')); ?>",
+					{
+						dzo_id: $(this).val(),
+					},
+					function(data){
+						console.log(data);
+						$('#csite'+'-'+id).html( data.campsite );
+						$('#csite'+'-'+id).trigger('chosen:updated');
+					},'json'
+				);
+				
+				$.post(
+					"<?php echo $this->url('tour', array('action' => 'getpark')); ?>",
+					{
+						dzo_id: $(this).val(),
+					},
+					function(data){
+						console.log(data);
+						$('#park'+'-'+id).html( data.park );
+						$('#park'+'-'+id).trigger('chosen:updated');
+					},'json'
+				);
+				
+			});
+		});
+			
+		fs_delbtn(obj);
+	};	
+/***********Reset and delete button************************/
+/* 	function fs_delbtn(obj){
+		if(obj.find("tbody tr").length > 1){
+			delBtn = "<a value='Delete' class='btn btn-warning btn-xs delRow' style='margin-top:5px;' ><i class='fa fa-times'></i></a>";
+			obj.find("tbody tr").each(function(){
+				$(this).find("td:last").html(delBtn);	
+			});
+			obj.find("td a.delRow").each(function(){
+				$(this).click(function(){fs_delrow($(this).closest('tr'));});	
+			});
+		}else{
+			delBtn = "<a value='Delete' class='btn btn-warning btn-xs resetRow' style='margin-top:5px;' ><i class='fa fa-refresh'></i></a>";
+			obj.find("tbody tr").each(function(){
+				var las_td = $(this).find("td:last").html(delBtn);
+			});
+			obj.find("td a.resetRow").each(function(){
+				$(this).click(function(){fs_reset($(this).closest('tr'));});	
+			});
+		}	
+	};
+
+	function fs_delrow(obj){
+		obj.find(':input[data-fv-field]').each(function() {
+			//console.log($(this));
+			$('form').formValidation('removeField', $(this));
+		});
+		var tr_length = obj.parent().find('tr').length;
+		var tbody = obj.parent();
+		obj.closest("tr").remove();	
+		if(tr_length == 2){
+			var delBtn = "<a value='Delete' class='btn btn-warning btn-xs resetRow' style='margin-top:5px;' ><i class='fa fa-refresh'></i></a>";
+			tbody.find('tr td:last').html(delBtn);
+			tbody.find('tr td:last a.resetRow').each(function(){
+				$(this).click(function(){fs_reset($(this).closest("tr"));});
+			});
+		}
+	} */	
+	//Reset Button
+	function fs_reset(obj){
+		//alert('reset function');
+		var id = obj.attr('id');
+		$('#date-'+id).val('');
+		$('#activitytype-'+id).val('');
+		$('#activity-'+id).val('');	
+		$('#dzong-'+id).val('');	
+		$('#csite-'+id).val('');	
+		$('#park-'+id).val('');	
+		obj.find(':input:hidden').each(function(){$(this).val('');});
+		obj.find(':input[data-fv-field]').each(function() {
+			$('form').formValidation('resetField',$(this));
+		});	
+	};
+</script>
+
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-12">
+					<fieldset>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="tabbable">
+										<ul id="myTab1" class="nav nav-tabs">
+											
+											<li class="active">
+												<a href="#flight_tab" data-toggle="tab">
+													Flight Details
+												</a>
+											</li>
+											<li >
+												<a href="#hotel_tab" data-toggle="tab">
+													Hotel Details
+												</a>
+											</li>
+											
+											<li>
+												<a href="#guide_tab" data-toggle="tab">
+													Guide Details
+												</a>
+											</li>
+											<li>
+												<a href="#trans_tab" data-toggle="tab">
+													Transport Details
+												</a>
+											</li>
+											<li>
+												<a href="#trek_tab" data-toggle="tab">
+													Trek Details
+												</a>
+											</li>
+											<li>
+												<a href="#visa_tab" data-toggle="tab">
+													Visa Details
+												</a>
+											</li>
+											<li>
+												<a href="#attach_tab" data-toggle="tab">
+													Files Attachments Received
+												</a>
+											</li>
+										</ul>
+										<div class="tab-content">
+											<div class="tab-pane fade in active" id="flight_tab"><?php		
+												if(sizeof($flight_detail) > 0):?>
+													<!--Group Flight Reservation -->
+													<div class="row">
+														<div class="col-md-12">
+															<div class="table-responsive">
+															<b>Group Flight Details</b>
+																<table class="table table-bordered table-hover" id="sample-table-1">
+																	<thead>
+																		<tr>
+																			<th>Name</th>
+																			<th>Passport No </th>
+																			<!--th>Entry Date</th-->
+																			<th>Entry Mode</th>
+																			<th>Entry Sector</th>
+																			<th>Entry Flight No.</th>
+																			<th>Entry Flight Class</th>
+																			<th>Entry Fare Type</th>
+																			<th>Entry Arrangement</th>
+																			<th>Entry Fare cost</th>
+																			<th>Entry Status</th>
+																			<!--th>Exit Date</th-->
+																			<th>Exit Mode</th>
+																			<th>Exit Sector</th>
+																			<th>Exit Flight No.</th>
+																			<th>Exit Flight Class</th>
+																			<th>Exit Fare Type</th>
+																			<th>Exit Arrangement</th>
+																			<th>Exit Fare cost</th>
+																			<th>Exit Status</th>
+																			<th>TTL</th>
+																			<th>Action </th>
+																		</tr>
+																	</thead>
+																	<tbody><?php
+																		foreach($indiv_flight as $indiv_flights):
+																			?>
+																						<tr>
+																							<td><?php  echo $this->individual_data_obj->getColumn($indiv_flights['individual_id'],'fname'); ?></td>
+																							<td><?php echo $this->individual_data_obj->getColumn($indiv_flights['individual_id'],'passport'); ?></td>
+																							<!--td><?php //echo $indiv_flights['entry_date']; ?></td-->
+																							<td><?php 
+																								if($indiv_flights['entry_mode']==1):
+																									echo 'Air';
+																								elseif($indiv_flights['entry_mode']==2):
+																									echo 'Land';
+																								else:
+																									echo 'None'; 
+																								endif;?>
+																							</td>
+																							<td><?php echo $this->entry_sector_obj->getColumn($indiv_flights['entry_sector'],'sector'); ?></td>
+																							<td><?php echo $this->flightnoObj->getColumn($indiv_flights['eflight_no'],'flight_no');?></td>
+																							<td><?php echo $indiv_flights['entry_class'];?></td>
+																							<td><?php echo $this->flightfareObj->getColumn($indiv_flights['efare_type'],'flight_fare');?></td>
+																							<td><?php   
+																								switch($indiv_flights['entry_arrangement']){
+																									case "1":
+																										echo 'Tour Operator';
+																										break;
+																									case "2":
+																										echo 'Guest';
+																										break;
+																									case "3":
+																										echo 'Agent'; 
+																										break;
+																									default:
+																										echo '';
+																								} ?>
+																							</td>
+																							<td><b>$USD</b><?php echo $indiv_flights['entry_fare_cost'];?></td>
+																							<td class=""><?php echo $this->fliightstatusObj->getColumn($indiv_flights['entry_res'],'status');?> </td>
+																							<!--td><?php //echo $indiv_flights['exit_date'];?></td-->
+																						   <td><?php 
+																								if($indiv_flights['exit_mode']==1):
+																									echo 'Air';
+																								elseif($indiv_flights['exit_mode']==2):
+																									echo 'Land';
+																								else:
+																									echo 'None'; 
+																								endif;?>
+																							</td>
+																							<td><?php echo $this->exit_sector_obj->getColumn($indiv_flights['exit_sector'],'sector'); ?></td>
+																							<td><?php echo $this->flightnoObj->getColumn($indiv_flights['exflight_no'],'flight_no');?></td>
+																							<td><?php echo $indiv_flights['exit_class'];?></td>
+																							<td><?php echo $this->flightfareObj->getColumn($indiv_flights['exfare_type'],'flight_fare');?></td>
+																							<td><?php   
+																								switch($indiv_flights['exit_arrangement']){
+																									case "1":
+																										echo 'Tour Operator';
+																										break;
+																									case "2":
+																										echo 'Guest';
+																										break;
+																									case "3":
+																										echo 'Agent'; 
+																										break;
+																									default:
+																										echo '';
+																								} ?>
+																							</td>
+																							<td><b>$USD</b><?php echo $indiv_flights['exit_fare_cost'];?></td>
+																							<td class=""><?php echo $this->fliightstatusObj->getColumn($indiv_flights['entry_res'],'status');?> </td>
+																							<td><?php echo $indiv_flights['ttl'];?></td>
+																							<td><?php 
+																							if($group_datas['group_status']==0):
+																								if($indiv_flights['entry_cancel']==0):
+																									echo $this->button(1,$indiv_flights['id']);
+																								else:?>
+																									<span class='btn btn-danger btn-xs'>Sent for changes</span><?php
+																								endif;
+																							endif?>
+																							</td>
+																						</tr><?php 
+																			endforeach;?>
+																	</tbody>
+																</table>
+															</div>
+														</div>
+													</div>
+													<!--End of  Flight Reservation --><?php 
+													else: ?>
+														<div class="alert alert-info fade in">
+															Flight Reservation In Process</h2>
+														</div><?php 
+													endif;?>
+											</div>
+											<!---- Start Of GRoup Hotel  Details ----------->
+											<div class="tab-pane fade" id="hotel_tab">
+												<div class="row"> 
+													<div class="col-md-12">
+														<div class="table-responsive"><?php		
+															if(sizeof($hotel_detail) > 0):?>
+															<b>Group Hotel Details</b>
+															<table class="table table-bordered table-hover" id="sample-table-4">
+																<thead>
+																	<tr>
+																		<th>Date</th>
+																		<th>Dzongkhag</th>
+																		<th>Hotel Name</th>
+																		<th>No.of Rooms</th>
+																		<th>Room Category</th>
+																		<th>Room Preference</th>
+																		<th>Meal Plan</th>
+																		<th>Cancel date</th>
+																		<th>Payment Details</th>
+																		<th>Booking Status</th>
+																		<th>Remarks</th>
+																		<th>Action</th>
+																	</tr>
+																</thead>
+															<tbody><?php
+																//echo '<pre>'; print_r($hotel_detail); 
+																foreach($hotel_detail as $hotel_details):?>
+																<tr class="<?php echo ($hotel_details['booking_status'] == 3)?'danger':''; ?>">
+																	<td><?php echo date('d-m-Y',strtotime($hotel_details['date']));  ?></td>
+																	<td><?php echo $this->dzo_obj->getColumn($hotel_details['dzongkhag_id'],'district'); ?></td>
+																	<td><?php echo $this->sp_hotel_obj->getColumn($hotel_details['sp_hotel_id'],'hotel_name'); ?></td>
+																	<td><?php echo $hotel_details['no_of_room'];  ?></td>
+																	<td><?php echo $this->roomcatObj->getColumn($hotel_details['room_cat'],'room_type'); ?></td>
+																	<td><?php echo $hotel_details['room_preference'];  ?></td>
+																	<td><?php echo $hotel_details['meal'];  ?></td>
+																	<td><?php echo date('d-m-Y',strtotime($hotel_details['cancel_date']));  ?></td>
+																	<td><?php echo $hotel_details['pay_details']; ?></td>
+																	<td><?php echo $this->hotelStatusObj->getColumn($hotel_details['booking_status'],'status'); ?></td>
+																	<td><?php echo $hotel_details['remarks']; ?></td>
+																	<td><?php 
+																	if($group_datas['group_status']==0):
+																		if($hotel_details['cancel_hotel']==0):
+																			echo $this->button(6,$hotel_details['id'],'','3232');
+																		 else:?>
+																		<span class='btn btn-danger btn-xs'>Sent for changes</span><?php
+																		endif;
+																	endif;?>
+																	</td>
+																</tr><?php 
+																endforeach; 
+																?>
+															</tbody>
+															</table>
+															<b>Individual Hotel Details</b>
+															<table class="table table-bordered table-hover">
+																	<thead>
+																		<tr>
+																			<th>Name</th>
+																			<th>Passport Number</th>
+																			<th>Room Category</th>
+																			<th>Room Preference</th>
+																			<th>Dietary Restriction</th>
+																		</tr>
+																	</thead>
+																	<tbody><?php
+																		foreach($hotel_indiv_detail as $hotel_indiv_details):
+																		?>
+																		<tr>
+																			<td><?php  echo $this->individual_data_obj->getColumn($hotel_indiv_details['individual_id'],'fname'); ?></td>
+																			<td><?php echo $this->individual_data_obj->getColumn($hotel_indiv_details['individual_id'],'passport'); ?></td>
+																		    <td><?php echo $this->roomcatObj->getColumn($hotel_indiv_details['room_cat'],'room_type'); ?></td>
+																			<td><?php echo $hotel_indiv_details['room_preference']; ?></td>
+																			<td><?php echo $hotel_indiv_details['dietary_restric']; ?></td>
+																		</tr><?php 
+																		endforeach;
+																		?>
+																	</tbody>
+																</table><?php 
+															else: ?>
+																<div class="alert alert-info fade in">
+																	Hotel Reservation In Process</h2>
+																</div><?php 
+															endif;?>
+														</div>
+													</div>
+												</div><!--End of Group Hotel Details -->
+														
+											</div>
+											<!------  Start Of Group TRANSPORT  ----->
+											<div class="tab-pane fade" id="trans_tab">
+												<?php 
+													if(sizeof($transport) >0): ?>
+															<b>Transport Details</b>
+													<div class="row">
+														<div class="col-md-12">
+															<div class="table-responsive">
+																<table class="table table-bordered table-hover" id="sample-table-1">
+																	<thead>
+																	<tr>
+																		
+																		<th>From Date</th>
+																		<th>To Date</th>
+																		<th>Driver</th>
+																		<th>Driver Type</th>
+																		<th>Contact</th>
+																		<th>Vehicle No</th>
+																		<th>Vehicle Type</th>
+																		<th>Action</th>
+																		
+																	</tr>
+																	</thead>
+																	 <tbody><?php
+																		foreach($transport as $trans_details): ?>
+																			<tr>
+																				<td><?php echo date('d-m-Y',strtotime($trans_details['fdate']));  ?></td>
+																				<td><?php echo date('d-m-Y',strtotime($trans_details['tdate']));  ?></td>
+																				<td><?php echo $this->dri_obj->getColumn($trans_details['driver'],'fname'); ?></td>
+																				<td><?php 
+																					if($trans_details['dri_type']==0):
+																						echo 'Hired';
+																					else:
+																						echo 'In-house';
+																					endif;?>
+																				</td>
+																				<td><?php echo $this->dri_obj->getColumn($trans_details['driver'],'contact');?></td>
+																				<td><b> <?php echo $this->vect_obj->getColumn($trans_details['driver'],'vec_type'); ?></b></td>
+																				<td><?php echo $this->vecn_obj->getColumn($trans_details['driver'],'vehicle_no');?></td>						
+																				<td><?php
+																				if($group_datas['group_status']==0):
+																					if($trans_details['transport_cancel']==0):
+																						echo $this->button(6,$trans_details['id'],'','671');
+																					else:?>
+																						<span class='btn btn-danger btn-xs'>Sent for changes</span><?php
+																					endif;
+																				endif;?>
+																				</td>
+																			</tr><?php 
+																		endforeach; ?>
+																	</tbody>
+																</table>
+															</div>
+														</div>
+													</div>
+												<?php else:?>
+													<div class="row">
+														<div class="col-md-12">
+															<div class="panel panel-transparent">
+																<div class="alert alert-block alert-info fade in">
+																	<p>Transport Reservation In Process</p>
+																</div>	
+															</div>
+														</div>
+													</div>
+												<?php endif;?>
+											
+									
+											</div><!--- Start of Group GUIDE DETAILS----->
+											<div class="tab-pane fade " id="guide_tab">
+												<?php if(sizeof($assign_guide) > 0):?>
+													<div class="table-responsive">
+														<table class="table table-bordered table-hover" id="sample-table-1">
+															<thead>
+																<tr>
+																<th>Guide Name</th>
+																<th>Guide Type</th>
+																<th>License</th>
+																<th>Contact</th>
+																<th>From Date</th>
+																<th>To Date</th>
+																<th>Days</th>
+																<th>Status</th>
+																<th>Action </th>
+																</tr>
+															</thead>
+															<tbody><?php
+																foreach($assign_guide as $assign_guides):?>
+																<tr><?php 
+																	$guide=$this->guide_obj->get(array('id'=>$assign_guides['app_guide_id']) ); 
+																	foreach ($guide as $guides):?>
+																	<td><?php echo $guides['fname'].' '.$guides['mname'].' '.$guides['lname']; ?></td>
+																	<td><?php echo $this->guide_type_obj->getColumn($guides['tm_guide_type_id'],'guide_type'); ?></td>
+																	<td><?php echo $guides['license']; ?></td>
+																	<td><?php echo $guides['contact']; ?></td>
+																	<td><?php echo $assign_guides['from_date'];?></td>
+																	<td><?php echo $assign_guides['to_date'];?></td>
+																	<td><?php echo $assign_guides['no_of_days'];?></td>
+																	<td><?php if($group_datas['guide_status']==2):?>
+																			   <span class='label label-success'>Confirmed</span><?php
+																			else:
+																			 echo 'Not assigned';
+																			endif;?></td>
+																<!--	<td><?php //echo $this->status($assign_guides['status']); ?> </td>-->
+																	<td></td><?php
+																	endforeach;?>
+																</tr><?php 
+																endforeach; 
+																?>
+															</tbody>
+														</table>
+													</div>
+												<?php else:?>
+													<div class="row">
+														<div class="col-md-12">
+															<div class="panel panel-transparent">
+																<div class="alert alert-block alert-info fade in">
+																	<p>Guide Reservation In Process</p>
+																</div>
+															</div>
+														</div>
+													</div>
+												<?php endif;?>
+											</div>
+												<!---- Start Of GRoup Hotel  Details ----------->
+											<div class="tab-pane fade" id="trek_tab">
+												<div class="row"> 
+													<div class="col-md-12">
+														<div class="table-responsive"><?php		
+															if(sizeof($trek_detail) > 0):?>
+															<b>Group Trek Details</b>
+															<table class="table table-bordered table-hover" id="sample-table-4">
+																<thead>
+																	<tr>
+																		<th>Date</th>
+																		<th>Dzongkhag</th>
+																		<th>Camp</th>
+																		<th>No.of horses</th>
+																		<th>Camp Manager Name</th>
+																		<th>Contact</th>
+																		<th>Tents</th>
+																		<th>Action</th>
+																	</tr>
+																</thead>
+																<tbody><?php
+																	//echo '<pre>'; print_r($hotel_detail); 
+																	foreach($trek_detail as $trek_details):?>
+																	<tr class="<?php// echo ($trek_details['status'] == 2)?'danger':''; ?>">
+																		<td><?php echo date('d-m-Y',strtotime($trek_details['date']));  ?></td>
+																		<td><?php echo $this->dzo_obj->getColumn($trek_details['dzongkhag_id'],'district'); ?></td>
+																		<td><?php echo $this->csiteObj->getColumn($trek_details['tm_camp_id'],'name'); ?></td>
+																		<td><?php echo $trek_details['no_of_horses'];  ?></td>
+																		<td><?php echo $this->campmanagerObj->getColumn($trek_details['camp_manager'],'camp_manager');  ?></td>
+																		<td><?php echo $this->campmanagerObj->getColumn($trek_details['camp_manager'],'contact_no');  ?></td>
+																		<td><?php echo $trek_details['room_arrangement'];  ?></td>
+																		<td><?php 
+																		if($group_datas['group_status']==0):
+																			if($trek_details['trek_cancel']==0):
+																				echo $this->button(6,$trek_details['id'],'','858');
+																			else:?>
+																				<span class='btn btn-danger btn-xs'>Sent for changes</span><?php
+																			endif;
+																		endif;?>
+																		</td>
+																	</tr><?php 
+																	endforeach; 
+																	?>
+																</tbody>
+															</table>
+															<b>Individual Trek Details</b>
+															<table class="table table-bordered table-hover">
+																<thead>
+																	<tr>
+																		<th>Name</th>
+																		<th>Passport Number</th>
+																		<th>Dietary Restriction</th>
+																		<th>Health Conditions</th>
+																		<th>Special Requirements</th>
+																		<th>Remarks</th>
+																	</tr>
+																</thead>
+																<tbody><?php
+																//if(sizeof($onGoingHotel) > 0):
+																	foreach($trek_indiv_detail as $trek_indiv_details):
+																	?>
+																	<tr>
+																		<td><?php  echo $this->individual_data_obj->getColumn($trek_indiv_details['individual_id'],'fname'); ?></td>
+																		<td><?php echo $this->individual_data_obj->getColumn($trek_indiv_details['individual_id'],'passport'); ?></td>
+																		<td><?php echo $trek_indiv_details['dietary_restric']; ?></td>
+																		<td><?php echo $trek_indiv_details['health_condition']; ?></td>
+																		<td><?php echo $trek_indiv_details['treking_equip']; ?></td>
+																		<td><?php echo $trek_indiv_details['trek_remarks']; ?></td>
+																	</tr><?php 
+																	endforeach;
+																	//else:
+																	//endif;?>
+																</tbody>
+															</table><?php 
+															else: ?>
+																<div class="alert alert-info fade in">
+																	Trekking Reservation In Process</h2>
+																</div><?php 
+															endif;?>
+														</div>
+													</div>
+												</div><!--End of Group Trekking Details -->
+														
+											</div>
+											<!---------- Start Of Visa Details    ----------->
+										<div class="tab-pane fade " id="visa_tab">
+											<?php if(sizeof($individual_data) > 0):?>
+													<div class="table-responsive">
+														<table class="table table-bordered table-hover" id="sample-table-1">
+															<thead>
+																<tr>
+																	<th>Name</th>
+																	<th>Gender</th>
+																	<th>Nationality</th>
+																	<th>Passport No </th>
+																</tr>
+															</thead>
+															<tbody><?php
+																 foreach($individual_data as $individual_datas):?>
+																	<tr>
+																		<td><?php echo $individual_datas['fname'].' '.$individual_datas['mname']. ' '.$individual_datas['lname']; ?></td>
+																		<td><?php 
+																			if($individual_datas['gender']==0):
+																				echo 'Male';
+																			else:
+																				echo 'Female';
+																			endif;?>
+																		 </td>
+																		<td><?php 
+																			foreach($this->nationality_obj->get(array('id'=>$individual_datas['nationality_birth'])) as $nationality):
+																				echo $nationality['nationality'];
+																			endforeach; ?>
+																		</td>
+																		
+																		<td><?php echo $individual_datas['passport']; ?></td>
+																		<td> 
+																			<?php //echo $this->button(6, $individual_datas['id'],'','654');?>
+																		</td>
+																			
+																	</tr><?php 
+																endforeach;?>
+															</tbody>
+														</table>
+													</div>	
+												<?php else:?>
+													<div class="row">
+														<div class="col-md-12">
+															<div class="panel panel-transparent">
+																<div class="alert alert-block alert-info fade in">
+																	<p>Visa not Done</p>
+																</div>
+															</div>
+														</div>
+													</div>
+												<?php endif;?>
+										</div>	 
+										<div class="tab-pane fade " id="attach_tab">
+											<?php
+												foreach($attachmentObj->get(['process' => 60, 'process_id' => $id, 'original_filename' => $attach_folder]) as $attach){
+													//echo '<pre>'; print_r($attach);
+													$attachTo = explode(',', $attach['attach_to']);
+													if(in_array(6, $attachTo)){
+														?>
+														<li><?php echo $attach['description']; ?> &nbsp;
+															<a href="<?php echo $this->url('tour', array('action'=>'render', 'id'=>$attach['id'])); ?>"> 
+																<i class="blue fa fa-download bigger-120"> </i> Download
+															</a> &nbsp;
+															<a href="<?php echo $this->basePath().'/upload/tour_group/'.$attach['file_folder'].'/'.$attach['attachment']; ?>" target="_blank"> 
+																<i class="red fa fa-plus bigger-120"></i><span class="red"> View</span>
+															</a>
+														</li>
+														<?php
+													}
+												}
+											?>	
+										</div>
+									</div>
+
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog modal-md">
+		<div class="modal-content">
+		</div><!-- /.modal-content -->
+	</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<div id="bmodal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog modal-lg">
+		<div class="modal-content">
+		</div><!-- /.modal-content -->
+	</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<script>
+$( document ).ready(function() {
+	$('form select').chosen();
+	$('#edate').datepicker();
+	$('#exdate').datepicker();
+	
+	var row = 0;
+	$(function() {
+	  $('#').click(function(e) {
+		e.preventDefault();
+		var template = $('#template')
+		  .clone()                        // CLONE THE TEMPLATE
+		  .appendTo($('#myTable tbody'))  // APPEND TO THE TABLE
+		  .show();                        // SHOW IT
+	  });
+	});
+	
+	$(window).on('load',function(){
+		var selectedExitmode = $("select#exmode option:selected").val();
+		if(selectedExitmode == 0){$('div#exclass').show();}else{$('div#exclass').hide();}
+	});
+	
+	$('#exmode').change(function() {
+		$mode = $(this).val();
+		if($mode == 0){
+			$('div#exclass').show();
+		}else{
+			$('div#exclass').hide();
+		}
+		$.post(
+			"<?php echo $this->url('tour', ['action'=>'getexitsector']); ?>",
+			{
+				exmode: $(this).val()
+			},
+			function(data){
+				console.log(data);
+				$('#exsector').html(data.exsector);
+				$('#exsector').trigger('chosen:updated');
+			},'json'
+		);
+	});
+});
+		$('select#dzos').on('change',function(){
+					$.post(
+						"<?php echo $this->url('tour', array('action' => ' gethotel'));?>",
+						{
+							dzoId: $(this).val(),
+						},
+						function(data){
+							$('select#hotel').html(data.hotel);
+							$('select#hotel').trigger('chosen:updated');
+						},
+						'json'
+					);
+				});
+</script>
+

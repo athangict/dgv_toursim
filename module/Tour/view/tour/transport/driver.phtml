@@ -1,0 +1,69 @@
+<?php
+/**
+ * 
+ * View -- of Hr/MasterController/driverAction
+ * 
+ */
+	$this->headTitle($this->title);
+?>
+<?php echo $this->tabs_helper(array(3293,3296,3302)); ?>
+<div class="card">
+    <div class="card-header">
+        <div class="btn-group pull-right">
+            <?php echo $this->button(2);?>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table card-table text-nowrap" id="dataTables">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>License</th>
+                    <?php if($this->button(1)!=""):?>
+                    <th class="no-sort no-printpdf">Action</th>
+                    <?php endif;?>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+					$i=1;
+					foreach ($this->driver as $drivers):?>
+                <tr>
+                    <td><b><?php echo $i++; ?></b></td>
+                    <td><b><?php echo $drivers['fname'].' '.$drivers['mname'].' '.$drivers['lname']; ?></b></td>
+                    <td><?php 
+									if($drivers['gender']==1):?>
+                        <span>Male</span><?php
+									else:?>
+                        <span>Female </span><?php
+									endif;?>
+                    </td>
+                    <td><?php echo date($drivers['contact']);?></td>
+                    <td><?php echo ($drivers['email']);?></td>
+                    <td><?php echo ($drivers['license']);?></td>
+                    <?php if($this->button(1)!=""):?>
+                    <td><b><?php echo $this->button(1, $drivers['id']);?></td>
+                    <?php endif;?>
+                </tr><?php 
+                    endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+$('document').ready(function() {
+    $('#dataTables').DataTable({
+        "paging": true,
+    });
+});
+</script>

@@ -1,0 +1,40 @@
+<?php
+	//miscellaneous partial
+	$arriving = ($active == 'arrivingM')?'active':'';
+	$ongoing = ($active == 'ongoingM')?'active':'';
+	$exit = ($active == 'exitM')?'active':'';
+?>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="tabbable">
+			<ul id="myTab2" class="nav nav-tabs nav-justified">
+				<li class="<?php echo $arriving; ?>">
+					<a href="<?php echo $this->url('tour', array('action' => 'miscellaneous')); ?>" >
+						<span class="hidden-xs">Arriving Miscellaneous Group List</span>
+					</a>
+				</li>
+				<li class="<?php echo $ongoing; ?>">
+					<a href="<?php echo $this->url('tour', array('action' => 'misongoing')); ?>" >
+						<span class="hidden-xs">On Going Miscellaneous Group List</span>
+					</a>
+				</li>
+				<li class="<?php echo $exit; ?>">
+					<a href="<?php echo $this->url('tour', array('action' => 'misexitgroup')); ?>" >
+						<span class="hidden-xs">Exit Miscellaneous Group List</span>
+					</a>
+				</li>
+			</ul>
+			<!--div class="tab-content">
+				<div class="tab-pane fade in active" id="arrivingGroup">
+					
+				</div>
+				<div class="tab-pane fade" id="ongoingGroup">
+					
+				</div>
+				<div class="tab-pane fade" id="exitGroup">
+					
+				</div>
+			</div-->
+		</div>
+	</div>
+</div>

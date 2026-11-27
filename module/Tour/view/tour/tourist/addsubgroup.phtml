@@ -1,0 +1,64 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/addsubgroupAction
+ * 
+ */
+    foreach($groupDetail as $groupDetails):
+        extract($groupDetails);
+    endforeach;
+?>
+<form method="post" action="<?php echo $this->url('tour', array('action' => 'addsubgroup')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Sub Group</h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<input type="hidden" name="application_date" id="application_date" value="<?php echo date('Y-m-d');?>">
+				<input type="hidden" name="groupid" id="groupid" value="<?php echo $groupDetails['id'];?>">
+				<div class="row">
+					<div class="form-group col-lg-6">
+						<label for="tg_no" class="control-label">Tour Group Name</label>
+						<input class="form-control" id="gname" name="gname" value="<?php echo $groupDetails['group_name']; ?>" readonly  >
+					</div>
+					<div class="form-group col-lg-6">
+						<label for="g_type" class="control-label">Tour Group Type</label>
+						<input class="form-control" id="g_type" name="g_type" value="<?php echo $this->trans_obj->getColumn($groupDetails['tm_transaction_id'],'transaction'); ?>" readonly  >
+					</div>
+				</div>
+				<div class="row"> 
+					<div class="form-group col-lg-6">
+						<label for="tg_no" class="control-label">Tour Group No.</label>
+						<input class="form-control" id="tg_no" name="tg_no" value="<?php echo $groupDetails['tg_no']; ?>" readonly >
+					</div> 
+					<div class="form-group col-lg-6">
+						<label for="ppax" class="control-label">Previous Pax</label>
+						<input class="form-control" id="ppax" name="ppax" value="<?php echo $groupDetails['pax']; ?>" readonly >
+					</div> 
+				</div>	
+				<div class="row"> 
+					<div class="form-group col-lg-6">
+						<label for="sgname" class="control-label">Sub Group Name</label>
+						<input class="form-control" placeholder="Enter Sub group name" id="sgname" name="sgname" value="" required >
+					</div> 
+					<div class="form-group col-lg-6">
+						<label for="pax" class="control-label">Pax</label>
+						<input type="number" class="form-control" placeholder="Enter new pax" id="pax" name="pax" value="" required >
+					</div> 
+				</div>	
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+	});
+</script>

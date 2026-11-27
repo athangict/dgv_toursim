@@ -1,0 +1,56 @@
+<?php /*** partial in Tour Report ***/
+      $groupreport  = ($this->active == "groupreport")?"active":"";    	  
+      $filereport  = ($this->active == "filereport")?"active":"";    	  
+      $guidereport  = ($this->active == "guidereport")?"active":"";    	  
+      $driverreport  = ($this->active == "driverreport")?"active":"";    	  
+      $hotelreport  = ($this->active == "hotelreport")?"active":"";    	  
+      $flightreport  = ($this->active == "flightreport")?"active":"";    	  
+    
+      $individualreport  = ($this->active == "individualreport")?"active":"";    	  
+       
+      	  
+?>
+<br/>
+<div class="tabbable" style="text:bold">
+	<ul class="nav nav-tabs nav-justified " id="myTab">
+	  <li class="<?php echo $groupreport; ?>">
+			<a href="<?php echo $this->url('report', array('action' => 'groupreport')); ?>">
+				<strong>Group Report</strong>
+			</a>
+		</li>
+		<!---<li class="<?php// echo $filereport; ?>">
+			<a href="<?php //echo $this->url('report', array('action' => 'filemanagerreport')); ?>">
+				<strong>File Manager Report</strong>
+			</a>
+		</li>--->
+		<li class="<?php echo $guidereport; ?>">
+			<a href="<?php echo $this->url('report', array('action' => 'guidereport')); ?>">
+				<strong>Guide Report</strong>
+			</a>
+		</li>
+		
+		<li class="<?php echo $hotelreport; ?>">
+			<a href="<?php echo $this->url('report', array('action' => 'hotelreport')); ?>">
+				<strong>Hotel Report</strong>
+			</a>
+		</li>
+		<li class="<?php echo $flightreport; ?>">
+			<a href="<?php echo $this->url('report', array('action' => 'flightreport')); ?>">
+				<strong>Flight Report</strong>
+			</a>
+		</li>
+		
+		<li class="<?php echo $driverreport; ?>">
+			<a href="<?php echo $this->url('report', array('action' => 'driverreport')); ?>">
+				<strong>Transport Report</strong>
+			</a>
+		</li>
+		<li class="<?php echo $individualreport; ?>">
+			<a href="<?php echo $this->url('report', array('action' => 'individualreport')); ?>">
+				<strong>Individual Tourist Report</strong>
+			</a>
+		</li>
+		
+	</ul>
+</div>
+<div class="space-12"></div>

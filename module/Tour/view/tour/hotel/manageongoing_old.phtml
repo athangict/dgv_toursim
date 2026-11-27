@@ -1,0 +1,382 @@
+<?php 
+/**
+ * 
+ * View -- of Tour/ReservationController/hotelresAction
+ * 
+ */
+	$this->headTitle($title);
+	foreach($onGoingHotel as $onGoingHotels):
+		extract($onGoingHotels);
+	endforeach;
+	
+
+	foreach($subgroupdata as $subgroupdatas):
+		extract($subgroupdatas);
+	endforeach;
+?><?php
+if($onGoingHotels['sub_group_status']==0): ?>
+<div class="widget-body">
+	<div class="widget-main padding-24">
+		<div class="row" id="convert-tb0">
+			<div class="col-lg-4" id="convert-tb1">
+				<ul class="list-unstyled spaced">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $onGoingHotels['group_name']; ?> </b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $onGoingHotels['tg_no']; ?></b>
+					</li>
+				</ul>
+			</div>
+			<div class="col-lg-4" id="convert-tb2">
+				<ul class="list-unstyled spaced pull-center">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Entry Date:</b> &nbsp;<b class="blue"><?php echo date('d-m-Y', strtotime($entry_date));?></b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Exit Date:</b> &nbsp;<b class="blue"><?php echo date('d-m-Y', strtotime($exit_date));?></b>
+					</li>
+				
+				</ul>
+			</div>
+			<div class="col-lg-4" id="convert-tb2">
+				<ul class="list-unstyled spaced pull-center">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Nights:</b> &nbsp;<b class="blue"><?php echo $onGoingHotels['no_of_nights']; ?></b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax:</b> &nbsp;<b class="blue"><?php echo $onGoingHotels['pax']; ?></b>
+					</li>
+				</ul>
+			</div>
+			<div class="col-lg-4" id="convert-tb2">
+				<ul class="list-unstyled spaced pull-center">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Transaction Type:</b> &nbsp;<b class="blue"><?php echo $this->trans_obj->getColumn($onGoingHotels['tm_transaction_id'],'transaction');?></b>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="space-6"></div>
+	<h5><span class="red"><i class="fa fa-envelope" > </i> </span> Message from File Manager</h5>
+	<div class="alert alert-info fade in">
+		<?php echo $onGoingHotels['hotel_msg'];?>
+	</div>
+<fieldset>
+	<legend>
+		Hotel Details
+	</legend>
+	<div class="row">
+		<div class="col-md-12">
+			<?php if($no_of_nights != $total_night): ?>
+			<a class="btn btn-o btn-primary" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+				title="Add hotel Details" href="<?php echo $this->url('hotel', array('action'=>'addongoinghotel','id'=>$id));?>">
+				<span class="red"><i class="fa fa-plus"></i></span> Add Hotel Details  <!--span class="badge badge-inverse"><?php //echo $counts; ?></span-->
+			</a>
+			<a class="btn btn-o btn-primary disabled" data-tooltip="tooltip" data-toggle="" data-target="#"
+				title="Notify the File Manager" href="#">
+				<span class="green"><i class="fa fa-send"></i></span> Notify to File Manager 
+			</a>
+			<?php else:?>
+			<a class="btn btn-o btn-primary disabled" data-tooltip="tooltip" data-toggle="" data-target="#"
+				title="Add hotel Details" href="#">
+				<span class="red"><i class="fa fa-plus"></i></span> Add Hotel Details  <!--span class="badge badge-inverse"><?php //echo $counts; ?></span-->
+			</a>
+			<?php if($onGoingHotels['hotel_status'] == 1){ // && $make_notify_flag == 0?>
+			<a class="btn btn-o btn-primary" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+				title="Notify the File Manager" href="<?php echo $this->url('hotel', array('action'=>'hotelnotifyfile','id'=>$id));?>">
+				<span class="green"><i class="fa fa-send"></i></span> Notify to File Manager 
+			</a>
+			<?php }else{?>
+			<a class="btn btn-o btn-primary disabled" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+				title="Notify the File Manager" href="<?php echo $this->url('hotel', array('action'=>'hotelnotifyfile','id'=>$id));?>">
+				<span class="green"><i class="fa fa-send"></i></span> Notify to File Manager 
+			</a>
+			<?php }?>
+			<?php endif;?>
+		</div>
+	</div>
+	<div class="space-4"></div>
+	<?php if(sizeof($hotel_detail) > 0): ?>
+	<div class="alert alert-info fade in">
+		Hotel reservation done for <?php echo '<span class="red"><b>'.$total_night.'</b></span>'; ?> nights.
+		<?php if($no_of_nights != $total_night): 
+			$res_left = $no_of_nights - $total_night;
+		?>
+		Left with <?php echo '<span class="red"><b>'.$res_left.'</b></span>'; ?> more reservation.
+		<?php endif; ?>
+	</div>
+	<?php else:?>
+	<div class="alert alert-warning fade in">
+		No reservation is made.
+	</div>
+	<?php endif;?>
+	<div class="space-6"></div>
+	<div class="row">
+		<div class="col-md-12">
+			<div class="table-responsive"><?php		
+				if(sizeof($hotel_detail) > 0):?>
+					<table class="table table-bordered table-hover" id="sample-table-1">
+						<thead>
+							<tr>
+								<th>From Date</th>
+								<th>To Date</th>
+								<th>No. of Nights</th>
+								<th>Dzongkhag</th>
+								<th>Hotel Name</th>
+								<th>No. of Room</th>
+								<th>Booking Status</th>
+								<th>Action </th>
+							</tr>
+						</thead>
+						<tbody><?php
+							foreach($hotel_detail as $hotel_details):?>
+							<tr class="<?php echo ($hotel_details['booking_status'] == 2)?'danger':''; ?>">
+								<td><?php echo date('d M Y',strtotime($hotel_details['from_date'])); ?></td>
+								<td><?php echo date('d M Y',strtotime($hotel_details['to_date']));  ?></td>
+								<td><?php echo $hotel_details['no_of_nights'];  ?></td>
+								<td><?php echo $this->dzo_obj->getColumn($hotel_details['dzongkhag_id'],'name'); ?></td>
+								<td><?php echo $this->sp_hotel_obj->getColumn($hotel_details['sp_hotel_id'],'hotel_name'); ?></td>
+								<td><?php echo $hotel_details['no_of_room']; ?></td>
+								<td><?php
+									switch($hotel_details['booking_status']){
+										case 1: $bookingStatus = 'Reserved'; $label='success'; break;
+										case 2: $bookingStatus = 'Cancel'; $label='danger'; break;
+										case 3: $bookingStatus = 'Return'; $label='info'; break;
+										default: $bookingStatus = 'Unreserved'; $label='warning'; break;
+									}
+									?>
+									<span class='label label-<?php echo $label;?>'><?php echo $bookingStatus; ?></span>
+								</td>
+								<td><?php 
+									if($onGoingHotels['hotel_status'] == 1 && $hotel_details['booking_status'] != 2):
+										echo $this->button(1, $hotel_details['id']).'&nbsp';
+									?>
+										<div class="btn-group">
+											<a class="btn btn-xs btn-primary" href="<?php echo $this->url("hotel",["action" => "removehoteldtl", "id"=>$hotel_details['id'].'-'.$id]); ?>" onClick="return confirm('Are you sure to delete?')"><span class="red"><i class="fa fa-trash bigger-120"></i></span></a>
+										</div>
+									<?php else:?>
+										<span class='label label-warning'>Read only</span><?php
+									endif;?>
+								</td>
+							</tr><?php 
+							endforeach; 
+							?>
+						</tbody>
+					</table><?php 
+				endif;?>
+			</div>
+		</div>
+	</div>
+</fieldset><!-- End of hotel group reservation  -->
+<!--  Sub group hotel  reservation  --><?php
+else: 
+	foreach($subgroupdata as $subgroupdatas):
+		extract($subgroupdatas);
+	endforeach;
+	 
+	foreach($subgrouphotel as $subgrouphotels):
+		extract($subgrouphotels);
+	endforeach;?>
+	<div class="widget-body">
+		<div class="widget-main padding-24">
+			<div class="row" id="convert-tb0">
+				<div class="col-lg-6" id="convert-tb1">
+					<ul class="list-unstyled spaced">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $this->group_obj->getColumn($subgroupdatas['app_group_id'], 'group_name'); ?> </b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $subgroupdatas['tg_no']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-6" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Sub Group Name:</b> &nbsp;<b class="blue"><?php echo $subgroupdatas['sub_group_name'];?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Sub Group Pax:</b> &nbsp;<b class="blue"><?php echo  $subgroupdatas['pax'];?></b>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+<div class="space-6"></div>
+	<h5><span class="red"><i class="fa fa-envelope" > </i> </span> Message from File Manager</h5>
+	<div class="alert alert-info fade in">
+		<?php echo $onGoingHotels['hotel_msg'];?>
+	</div>
+<fieldset>
+	<legend>
+		Hotel Details
+	</legend>
+	    <h5><strong><i>History Recording</i></strong>
+		<div class="row">
+		<div class="col-md-12">
+			<div class="table-responsive"><?php		
+				if(sizeof($hotel_detail) > 0):?>
+					<table class="table table-bordered table-hover" id="sample-table-1">
+						<thead>
+							<tr>
+								<th>From Date</th>
+								<th>To Date</th>
+								<th>No. of Nights</th>
+								<th>Dzongkhag</th>
+								<th>Hotel Name</th>
+								<th>No. of Room</th>
+								<th>Booking Status</th>
+							<!--	<th>Action </th>-->
+							</tr>
+						</thead>
+						<tbody><?php
+							foreach($hotel_detail as $hotel_details):?>
+							<tr class="<?php echo ($hotel_details['booking_status'] == 2)?'danger':''; ?>">
+								<td><?php echo date('d M Y',strtotime($hotel_details['from_date'])); ?></td>
+								<td><?php echo date('d M Y',strtotime($hotel_details['to_date']));  ?></td>
+								<td><?php echo $hotel_details['no_of_nights'];  ?></td>
+								<td><?php echo $this->dzo_obj->getColumn($hotel_details['dzongkhag_id'],'name'); ?></td>
+								<td><?php echo $this->sp_hotel_obj->getColumn($hotel_details['sp_hotel_id'],'hotel_name'); ?></td>
+								<td><?php echo $hotel_details['no_of_room']; ?></td>
+								<td><?php
+									switch($hotel_details['booking_status']){
+										case 1: $bookingStatus = 'Reserved'; $label='success'; break;
+										case 2: $bookingStatus = 'Cancel'; $label='danger'; break;
+										case 3: $bookingStatus = 'Return'; $label='info'; break;
+										default: $bookingStatus = 'Unreserved'; $label='warning'; break;
+									}
+									?>
+									<span class='label label-<?php echo $label;?>'><?php echo $bookingStatus; ?></span>
+								</td>
+								<!--<td><?php 
+								//	if($onGoingHotels['hotel_status'] == 1 && $hotel_details['booking_status'] != 2):
+									?><div class="btn-group">
+											<a class="btn btn-xs btn-primary" data-tooltip="tooltip" data-toggle="modal" data-target="#modal" href="<?php // echo $this->url("hotel",["action" => "editsubhisongoinghotel", "id"=>$hotel_details['id'].'-'.$id]); ?>"><span class="white"><i class="fa fa-pencil bigger-120"></i></span></a>
+										</div>
+										<div class="btn-group">
+											<a class="btn btn-xs btn-primary" href="<?php //echo $this->url("hotel",["action" => "removehoteldtl", "id"=>$hotel_details['id'].'-'.$id]); ?>" onClick="return confirm('Are you sure to delete?')"><span class="red"><i class="fa fa-trash bigger-120"></i></span></a>
+										</div>
+									<?php //else:?>
+										<span class='label label-warning'>Read only</span><?php
+									//endif;?>
+								</td>-->
+							</tr><?php 
+							endforeach; 
+							?>
+						</tbody>
+					</table><?php 
+				endif;?>
+			</div>
+		</div>
+	</div>
+	    <h5><strong><i>Current Recording</i></strong>
+	<div class="row">
+			<div class="col-md-12">
+			<?php if($subgroupdatas['hotel_status'] == 1): ?>
+			<a class="btn btn-o btn-primary" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+				title="Add hotel Details" href="<?php echo $this->url('hotel', array('action'=>'addsubongoinghotel','id'=>$onGoingHotels['id']));?>">
+				<span class="red"><i class="fa fa-plus"></i></span> Add Hotel Details  
+			</a>
+			<a class="btn btn-o btn-primary" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+				title="Notify the File Manager" href="<?php echo $this->url('hotel', array('action'=>'subnotifyfile','id'=>$onGoingHotels['id']));?>">
+				<span class="green"><i class="fa fa-send"></i></span> Notify to File Manager 
+			</a>
+			
+			<?php else:?>
+			<a class="btn btn-o btn-primary disabled" data-tooltip="tooltip" data-toggle="" data-target="#"
+				title="Add hotel Details" href="#">
+				<span class="red"><i class="fa fa-plus"></i></span> Add Hotel Details  
+			</a>
+			<a class="btn btn-o btn-primary disabled" data-tooltip="tooltip" data-toggle="" data-target="#"
+				title="Notify the File Manager" href="#">
+				<span class="green"><i class="fa fa-send"></i></span> Notify to File Manager 
+			</a>
+			<?php endif;?>
+		</div>
+	</div>
+	<div class="space-4"></div>
+	<?php //if(sizeof($subgrouphotel) > 0): ?>
+<!--	<div class="alert alert-info fade in">
+		Hotel reservation done for <?php //echo '<span class="red"><b>'.$subtotal_night.'</b></span>'; ?> nights.
+		<?php //if($no_of_nights != $subtotal_night): 
+			//$res_left = $no_of_nights - $subtotal_night;
+		?>
+		Left with <?php //echo '<span class="red"><b>'.$res_left.'</b></span>'; ?> more reservation.
+		<?php //endif; ?>
+	</div>
+	<?php //else:?>
+	<div class="alert alert-warning fade in">
+		No reservation is made.
+	</div>-->
+	<?php //endif;?>
+	
+	<div class="space-6"></div>
+	<div class="row">
+		<div class="col-md-12">
+			<div class="table-responsive"><?php		
+				if(sizeof($subgrouphotel) > 0):?>
+					<table class="table table-bordered table-hover" id="sample-table-1">
+						<thead>
+							<tr>
+								<th>From Date</th>
+								<th>To Date</th>
+								<th>No. of Nights</th>
+								<th>Dzongkhag</th>
+								<th>Hotel Name</th>
+								<th>No. of Room</th>
+								<th>Booking Status</th>
+								<th>Action </th>
+							</tr>
+						</thead>
+						<tbody><?php
+							foreach($subgrouphotel as $subgrouphotels):?>
+							<tr class="<?php echo ($subgrouphotels['booking_status'] == 2)?'danger':''; ?>">
+								<td><?php echo date('d M Y',strtotime($subgrouphotels['from_date']));  ?></td>
+								<td><?php echo date('d M Y',strtotime($subgrouphotels['to_date']));  ?></td>
+								<td><?php echo $subgrouphotels['no_of_nights'];  ?></td>
+								<td><?php echo $this->dzo_obj->getColumn($subgrouphotels['dzongkhag_id'],'name'); ?></td>
+								<td><?php echo $this->sp_hotel_obj->getColumn($subgrouphotels['sp_hotel_id'],'hotel_name'); ?></td>
+								<td><?php echo $subgrouphotels['no_of_room']; ?></td>
+								<td><?php
+									switch($subgrouphotels['booking_status']){
+										case 1: $bookingStatus = 'Reserved'; $label='success'; break;
+										case 2: $bookingStatus = 'Cancel'; $label='danger'; break;
+										case 3: $bookingStatus = 'Return'; $label='info'; break;
+										default: $bookingStatus = 'Unreserved'; $label='warning'; break;
+									}
+									?>
+									<span class='label label-<?php echo $label;?>'><?php echo $bookingStatus; ?></span>
+								</td>
+								<td><?php 
+									if($subgroupdatas['hotel_status'] == 1 && $subgrouphotels['booking_status'] != 2):?>
+										<div class="btn-group">
+											<a class="btn btn-xs btn-primary" data-tooltip="tooltip" data-toggle="modal" data-target="#modal" href="<?php echo $this->url("hotel",["action" => "subeditongoinghotel", "id"=>$subgrouphotels['id']]); ?>"><span class="white"><i class="fa fa-pencil bigger-120"></i></span></a>
+										</div>
+										<div class="btn-group">
+											<a class="btn btn-xs btn-primary" href="<?php echo $this->url("hotel",["action" => "subremovehoteldtl", 'id'=>$subgrouphotels['id'].'-'.$id]); ?>" onClick="return confirm('Are you sure to delete?')"><span class="red"><i class="fa fa-trash bigger-120"></i></span></a>
+										</div>
+									<?php else:?>
+										<span class='label label-warning'>Read only</span><?php
+									endif;?>
+								</td>
+							</tr><?php 
+							endforeach; 
+							?>
+						</tbody>
+					</table><?php 
+				endif;?>
+			</div>
+		</div>
+	</div>
+</fieldset><?php 
+endif;?>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content"> </div>
+    </div>
+</div>

@@ -1,0 +1,239 @@
+              <?php 
+/**
+ * 
+ * View -- of Tour/TransportController/grouptransportAction
+ * 
+ */
+foreach($onGoingHotel as $onGoingHotels):
+	extract($onGoingHotels);
+endforeach;
+// foreach($grouphotel as $hotel_details);
+// 	echo '<pre>'; print_r($hotel_details); exit;
+$subGroupID = $groupObj->getColumn(['id' => $id],'parent');
+foreach($groupObj->get($subGroupID) as $subGroup);
+//echo '<pre>';print_r($subGroup); exit;
+
+foreach($subgroupdata as $subgroupdatas);
+$hotel_status=$group_obj->getColumn($id,'hotel_status');
+	
+?>
+<div class="widget-body">
+	<div class="widget-main padding-24">
+		<div class="row" id="convert-tb0">
+		<div class="row" id="convert-tb0">
+			<!-- <div class="col-lg-4" id="convert-tb1">
+				<ul class="list-unstyled spaced">
+					<?php if($onGoingHotels['parent']!=0):?>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Sub Group Name:</b>&nbsp; <b class="grey"><?php echo $onGoingHotels['group_name']; ?> </b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $subGroup['group_name']; ?> </b>
+						</li>
+						<?php else:?>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $onGoingHotels['group_name']; ?> </b>
+						</li><?php 
+						endif;?>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $onGoingHotels['tg_no']; ?></b>
+					</li>
+				</ul>
+			</div> -->
+			<div class="col-lg-4" id="convert-tb2">
+				<ul class="list-unstyled spaced pull-center">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Entry Date:</b> &nbsp;<b class="blue"><?php echo date('d-M-Y', strtotime($entry_date));?></b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Exit Date:</b> &nbsp;<b class="blue"><?php echo date('d-M-Y', strtotime($exit_date));?></b>
+					</li>
+				
+				</ul>
+			</div>
+			<div class="col-lg-4" id="convert-tb2">
+				<ul class="list-unstyled spaced pull-center">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Nights:</b> &nbsp;<b class="blue"><?php echo $onGoingHotels['no_of_nights']; ?></b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax:</b> &nbsp;<b class="blue"><?php echo $onGoingHotels['pax']; ?></b>
+					</li>
+				</ul>
+			</div>
+			<div class="col-lg-4" id="convert-tb2">
+				<ul class="list-unstyled spaced pull-center">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Transaction Type:</b> &nbsp;<b class="blue"><?php echo $this->trans_obj->getColumn($onGoingHotels['tm_transaction_id'],'transaction');?></b>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+<!-- <div class="space-6"></div>
+	<h5><span class="red"><i class="fa fa-envelope" > </i> </span> Message from File Manager</h5>
+	<div class="alert alert-warning fade in">
+		<?php $notification = $notificationObj->get(['action' => 'manageongoing', 'key' => $id]);
+			foreach($notification as $notfns){
+				$user = $notifyObj->get(['notification' => $notfns['id'], 'user' => $user_id]);
+				//echo $user.'/'.$user_id; 
+				if($user){
+					echo "<span class='blue'><b>".$notfns['message']."</b></span>" . "&nbsp;&nbsp;<i>" . date('d-M-Y h:i a',strtotime($notfns['created'])) . "</i>";
+					echo "</br>";
+				}
+			}
+		?>
+		<?php 
+			foreach($attachmentObj->get(['process' => 60, 'process_id' => $id, 'file_folder' => $attach_folder]) as $attach){
+				$attachTo = explode(',', $attach['attach_to']);
+				if(in_array(1, $attachTo)){ //1 for hotel
+				echo "<span class='blue'><b>".$attach['message']."</b></span>" . "&nbsp;&nbsp;<i>" . date('d-M-Y h:i a',strtotime($attach['created'])) . "</i>";
+					echo "</br>";
+				}
+			}
+		?>
+	</div>
+	<h5><span class="red"><i class="fa fa-paperclip" > </i> </span> Attach Files from File Manager</h5>
+	<div class="alert alert-info fade in">
+		<?php 
+			foreach($attachmentObj->get(['process' => 60, 'process_id' => $id, 'file_folder' => $attach_folder]) as $attach){
+				$attachTo = explode(',', $attach['attach_to']);
+				if(in_array(1, $attachTo)){ //1 for hotel
+					?>
+					<li><?php echo $attach['description']; ?> &nbsp;
+						<a href="<?php echo $this->url('hotel', array('action'=>'render', 'id'=>$attach['id'])); ?>"> 
+							<i class="blue fa fa-download bigger-120"> </i> Download
+						</a> &nbsp;
+						<a href="<?php echo $this->basePath().'/upload/tour_group/'.$attach['file_folder'].'/'.$attach['attachment']; ?>" target="_blank"> 
+							<i class="red fa fa-plus bigger-120"></i><span class="red"> View</span>
+						</a>
+					</li>
+					<?php
+				}
+			}
+		?>
+	</div> -->
+
+	<fieldset>
+	<legend>
+	Group Hotel Details
+	</legend>
+	
+	<div class="space-6"></div>
+	<div class="row">
+		<?php if($hotel_status!=4 ):?>
+	<div class="space-9"><?php echo $this->button(2,$id);?></div>
+	<?php endif;?>
+				<div class="space-6"></div>
+		<table class="table table-bordered table-hover" id="trprograms">
+			<thead>
+				<tr>
+				<!-- <th>Date</th> -->
+				<th>From Date</th>
+				<th>To Date</th>
+				<th>Dzongkhag</th>
+				<th>Hotel Name</th>
+				<th>Meal Plan</th>
+				<th>Number of pax</th>
+				<th>Room Type</th>
+				<th>Room Category</th>
+				<th>No.of Rooms</th>
+				<th>No.of Nights</th>
+				<th>Rate</th>
+				<th>published Rate</th>
+				<th>Contact</th>
+				<th>Remarks</th>
+				<th>Status</th>
+				<th>Action</th>
+				</tr>
+			</thead>
+			<tbody><?php
+				foreach($grouphotel as $hotel_details): //print_r($hotel_details['dzongkhag']);?>	
+					<!-- <td><?php echo $hotel_details['res_date']; ?></td> -->
+					<td><?php echo $hotel_details['from_date']; ?></td>
+					<td><?php echo $hotel_details['to_date']; ?></td>
+					<td><?php echo $dzo_obj->getColumn($hotel_details['dzongkhag'], 'district'); ?></td>
+					<td><?php echo $hotel_obj->getColumn($hotel_details['hotel'], 'hotel_name'); ?></td>
+					<td><?php echo $mealObj->getColumn($hotel_details['meal_plan'], 'meal'); ?></td>
+					<td><?php echo $hotel_details['no_pax']; ?></td>
+	<td>
+    <?php 
+    echo ($hotel_details['room_type'] == 0) 
+        ? '-' 
+        : $rommcatObj->getColumn($hotel_details['room_type'], 'room_type'); 
+    ?>
+</td>
+
+
+					<td><?php echo ($hotel_details['room_cat']==1)?'Single':'Double'; ?></td>
+					<td><?php echo $hotel_details['no_of_room']; ?></td>
+					<td><?php echo $hotel_details['no_of_night']; ?></td>
+					<td><?php echo $hotel_details['room_rate']; ?></td>
+					<td><?php echo $hotel_details['published_rate']; ?></td> 
+					<td><?php echo $hotel_details['contact'];?></td>
+					<td><?php echo $hotel_details['remarks'];?></td>
+					<td><?php echo ($hotel_details['status']==1)?'Booked':'Not Booked'; ?></td>
+					 <td><?php if($hotel_details['status']==1 && $hotel_status!=4 && $user_id==$author){echo $this->button(1,$hotel_details['id']);echo ' ' . $this->button(6, $hotel_details['id'], '', '3413');}else{echo "";}?></td>
+					
+				</tr>
+				<?php endforeach;?>
+			</tbody>
+		</table>
+	</div>
+	<?php if($hotel_status!=4 && $user_id==$author):?>
+	<div class="row"><a href="<?php echo $this->url('hotel', array('action'=>'confirmhotel','id'=>$id));?>" class="btn btn-success pull-right"> <i class="fa fa-thumbs-up"></i> Confirm Hotel</a></div>
+	<?php endif;?>
+</fieldset>
+<hr>
+<fieldset>
+<legend>
+	Individual	Hotel Details
+</legend>
+<div class="row">	
+	<table class="table table-bordered table-hover">
+		<thead>
+			<tr>
+				<th>Name</th>
+				<th>Passport Number</th>
+				<th>Room Category</th>
+				<th>Room Preference</th>
+				<th>Dietary Restriction</th>
+				<th>Action</th>
+			</tr>
+		</thead>
+		<tbody><?php
+		//if(sizeof($onGoingHotel) > 0):
+			foreach($hotel_indiv_detail as $hotel_indiv_details):
+			?>
+			<tr>
+				<td><?php  echo $this->individualObj->getColumn($hotel_indiv_details['individual_id'],'fname'); ?></td>
+				<td><?php echo $this->individualObj->getColumn($hotel_indiv_details['individual_id'],'passport'); ?></td>
+				<td><?php if(!empty($hotel_indiv_details['room_cat'])):echo $this->rommcatObj->getColumn($hotel_indiv_details['room_cat'],'room_type');endif; ?></td>
+				<td><?php echo $hotel_indiv_details['room_preference']; ?></td>
+				<td><?php echo $hotel_indiv_details['dietary_restric']; ?></td>
+				<td><?php echo ($user_id==$author)?$this->button(6,$hotel_indiv_details['id'],'','3261'):''; ?></td>
+			</tr><?php 
+			endforeach;
+			//else:
+			//endif;?>
+		</tbody>
+	</table>
+</div>
+</fieldset>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+$(function(){
+	$('select').chosen();
+	$('.date').datepicker();
+	
+
+	put[data-fv-field]').each(function() {
+		$('form').formValidation('resetField',$(this));
+});
+
+</script>

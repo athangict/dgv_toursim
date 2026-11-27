@@ -1,0 +1,40 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/addtransactionAction
+ * 
+ */
+  foreach($flightno as $edit_flightnos):
+		extract($edit_flightnos);
+	endforeach;
+?>
+
+<form method="post" action="<?php echo $this->url('flight', array('action' => 'editsector')); ?>" enctype="multipart/form-data">
+<input type="hidden" name="id"  value="<?php echo $edit_flightnos['id'];?>">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Entry Sector </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+			<div  class="form-group">
+					<label for="flight_no" class="control-label">Flight Sector</label>
+					<input class="form-control" type="text" name="flight_no" id="flight_no"  value="<?php echo $edit_flightnos['flight_no']; ?>"   required />
+				</div>
+				
+			</div>
+		</div>
+	</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		
+	});
+</script>

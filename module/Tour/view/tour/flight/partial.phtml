@@ -1,0 +1,21 @@
+<?php /*** partial in tourmaster ***/
+      $flightres  = ($this->active == "flightres")?"active":"";                  
+      $miscflightres  = ($this->active == "miscflightres")?"active":"";                  
+                      
+?>
+<br/>
+<div class="tabbable" style="text:bold">
+	<ul class="nav nav-tabs nav-justified " id="myTab">
+		<li class="<?php echo $flightres; ?>">
+			<a href="<?php echo $this->url('flight', array('action' => 'flightres')); ?>">
+				<strong>Ongoing Regular Application</strong>
+			</a>
+		</li>
+		<li class="<?php echo $miscflightres; ?>">
+			<a href="<?php echo $this->url('flight', array('action' => 'miscflightres')); ?>">
+				<strong>Ongoing Miscellaneous Application</strong>
+			</a>
+		</li>
+	</ul>
+</div>
+<div class="space-12"></div>

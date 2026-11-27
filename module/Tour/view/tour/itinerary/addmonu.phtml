@@ -1,0 +1,78 @@
+<?php
+/**
+ * View -- of Tour/MasteractionController/addactivityAction
+ */
+?>
+<form method="post" action="<?php echo $this->url('iti', array('action' => 'addmonu')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Primary Code </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div  class="form-group">
+					<label for="dzongkhag_id" class="control-label">Dzongkhag </label>
+					<select type="text" placeholder="Enter Activity type" class="form-control" name="dzongkhag_id" id="dzongkhag_id">
+						<option value=""></option>
+						<?php foreach($dzo as $dzos):?>
+						<option value="<?php echo $dzos['id']; ?>">
+							<?php echo $dzos['district']; ?>
+						</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div  class="form-group">
+					<label for="monuments" class="control-label">Monument site</label>
+					<input class="form-control" type="text" name="monuments" id="monuments"  placeholder="Enter Camp Site"  required />
+				</div>
+                <div class="form-group">
+					<label for="fee" class="control-label">Fees</label>
+					<input class="form-control" type="name" name="fee"  placeholder="Enter fee"  />
+				</div>
+				<div class="form-group">
+					<label for="description" class="control-label">Description</label>
+					<input class="form-control" type="name" name="description"  placeholder="Enter description"  />
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				activity_type_id: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						
+					}
+				},
+				activities_name: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						/* remote: {
+                        message: 'The name is already in used',
+                        url: '<?php echo $this->url('tour', array('action' => 'checkactivity'));?>',
+                        type: 'POST',
+						}, */
+						
+					}
+				},
+				
+			}
+		});
+	});
+</script>

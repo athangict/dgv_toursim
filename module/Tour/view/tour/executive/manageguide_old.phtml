@@ -1,0 +1,517 @@
+<?php 
+/**
+ * 
+ * View -- of Tour/ExecutiveController/manageguideAction
+ * 
+ */
+	$this->headTitle($title);
+	$minYear = date('Y', strtotime($minYear));
+	foreach($onGoingHotel as $onGoingHotels):
+		extract($onGoingHotels);
+	endforeach;
+	foreach($subgroupdata as $subgroupdatas):
+		extract($subgroupdatas);
+	endforeach;
+
+?>
+<?php
+if($onGoingHotels['sub_group_status']==0): ?>
+<div class="widget-body">
+	<div class="widget-main padding-24">
+		<div class="row" id="convert-tb0">
+			<div class="col-lg-4" id="convert-tb1">
+				<ul class="list-unstyled spaced">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $onGoingHotels['group_name']; ?> </b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $onGoingHotels['tg_no']; ?></b>
+					</li>
+				</ul>
+			</div>
+			<div class="col-lg-4" id="convert-tb2">
+				<ul class="list-unstyled spaced pull-center">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Entry Date:</b> &nbsp;<b class="blue"><?php echo date('d-m-Y', strtotime($entry_date));?></b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Transaction Type:</b> &nbsp;<b class="blue"><?php echo $this->trans_obj->getColumn($onGoingHotels['tm_transaction_id'],'transaction');?></b>
+					</li>
+				</ul>
+			</div>
+			<div class="col-lg-4" id="convert-tb2">
+				<ul class="list-unstyled spaced pull-center">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Nights:</b> &nbsp;<b class="blue"><?php echo $onGoingHotels['no_of_nights']; ?></b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax:</b> &nbsp;<b class="blue"><?php echo $onGoingHotels['pax']; ?></b>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="space-6"></div>
+	<h5><span class="red"><i class="fa fa-envelope" > </i> </span> Message from File Manager</h5>
+	<div class="alert alert-info fade in">
+		<?php echo $onGoingHotels['guide_msg'];?>
+	</div>
+<fieldset>
+	<div class="row">
+		<div class="col-md-12">
+			<div class="tabbable">
+				<ul id="myTab1" class="nav nav-tabs">
+					<li class="active">
+						<a href="#gdetails" data-toggle="tab">
+							Guide Information
+						</a>
+					</li>
+					<li>
+						<a href="#aguide" data-toggle="tab">
+							Assign Guide
+						</a>
+					</li>
+				</ul>
+				<div class="tab-content">
+					<div class="tab-pane fade in active" id="gdetails">
+						<form method="post" action="<?php echo $this->url('exe', array('action'=>'manageguide', 'id' =>$onGoingHotels['id'])); ?>"  enctype="multipart/form-data" >
+							<div class="form-group col-lg-2">
+								<label class="control-label" for="year">Year</label>
+								<select class="form-control" id="year" name="year" data-placeholder="Select"  onchange='this.form.submit()'>
+									<option value=""></option>
+										<?php
+										for($year=date('Y');$year>=$minYear;$year--):
+											$selected = ($year == $data['year'])?"selected":"";?>
+											<option value="<?php echo $year;?>" <?php echo $selected;?> >
+												<?php echo $year;?>
+											</option><?php 
+										endfor; ?>
+								</select>
+							</div>
+							<div class="form-group col-lg-2">
+								<label class="control-label" for="month">Month</label>
+								<select class="form-control" id="month" name="month" data-placeholder="Select" onchange='this.form.submit()'>
+									<option value="-1" <?php echo ($data['month']=='-1')?'selected':'';?>>All</option>
+									<?php for($month=1; $month<=12; $month++):?>
+										<?php $selected = ($month == $data['month'])?'selected':'';?>
+										<option value="<?php echo $month;?>" <?php echo $selected; ?>>
+											<?php echo DateTime::createFromFormat('!m', $month)->format('F');?>
+										</option>
+									<?php endfor;?>
+								</select>
+							</div>
+						</form>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive">
+									<table class="table table-bordered table-hover" id="sample-table-1">
+										<thead>
+											<tr>
+												<th>#</th>
+												<th>Group Name</th>
+												<th>Entry Date</th>
+												<th>Exit  Date</th>
+												<th>Guide Name</th>
+												<th>Guide Type</th>
+												<th>License</th>
+												<th>Contact</th>
+											</tr>
+										</thead><?php
+										if(sizeof($g_info) > 0): ?>
+										<tbody><?php
+											$i=1;
+											foreach($g_info as $g_infos): ?>
+												<tr>
+													<td><?php echo $i++; ?></td>
+													<td><?php echo $this->group_obj->getColumn($g_infos['app_group_id'],'group_name'); ?></td>
+													<td><?php echo $this->flight_obj->getGroupColumn($g_infos['app_group_id'],'entry_date'); ?></td>
+													<td><?php echo $this->flight_obj->getGroupColumn($g_infos['app_group_id'],'exit_date'); ?></td>
+													<td><?php echo $this->guide_obj->getColumn($g_infos['app_guide_id'],'fname').' '.$this->guide_obj->getColumn($g_infos['app_guide_id'],'mname'). ' '. $this->guide_obj->getColumn($g_infos['app_guide_id'],'lname'); ?></td>
+													<td><?php echo $this->guide_type_obj->getColumn($this->guide_obj->getColumn($g_infos['app_guide_id'],'tm_guide_type_id'),'guide_type'); ?></td>
+													<td><?php echo $this->guide_obj->getColumn($g_infos['app_guide_id'],'license');?></td>
+													<td><?php echo $this->guide_obj->getColumn($g_infos['app_guide_id'],'contact');?></td>
+													
+												</tr><?php 
+											endforeach; ?>
+										</tbody><?php 
+										endif;?>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="tab-pane fade " id="aguide">
+						<div class="row">
+							<div class="col-md-12"><?php 
+								if($onGoingHotels['guide_status'] == 11): ?>
+									<a class="btn btn-o btn-success" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+										title="Assign Guide" href="<?php echo $this->url('exe', array('action'=>'assignguide','id'=>$id));?>">
+										<i class="fa fa-plus"></i> Assign Guide
+									</a>
+									
+									<a class="btn btn-o btn-info" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+										title="Notify the File manager" href="<?php echo $this->url('exe', array('action'=>'exenotifyfile','id'=>$id));?>">
+										<i class="fa fa-send"></i> Send to  File Manager
+									</a><?php 
+								else: ?>
+									<a class="btn btn-o btn-success">
+										<i class="fa fa-plus"></i> Assign Guide
+									</a>
+									<a class="btn btn-o btn-info">
+										<i class="fa fa-send"></i> Send to  File Manager
+									</a><?php 
+								endif; ?>
+							</div>
+						</div>
+						<div class="space-6"></div>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive"><?php 
+									if(sizeof($guide_detail) > 0): ?>
+										<table class="table table-bordered table-hover" id="sample-table-1">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Guide Name</th>
+													<th>Guide Type</th>
+													<th>License</th>
+													<th>Contact</th>
+													<th>From Date</th>
+													<th>To Date</th>
+													<th>Status</th>
+													<th>Action </th>
+												</tr>
+											</thead>
+											<tbody><?php
+												$i=1;
+												foreach($guide_detail as $guide_details): ?>
+													<tr>
+														<td><?php echo $i++; ?></td>
+														<td><?php echo $this->guide_obj->getColumn($guide_details['app_guide_id'],'fname').' '.$this->guide_obj->getColumn($guide_details['app_guide_id'],'mname'). ' '. $this->guide_obj->getColumn($guide_details['app_guide_id'],'lname'); ?></td>
+														<td><?php echo $this->guide_type_obj->getColumn($this->guide_obj->getColumn($guide_details['app_guide_id'],'tm_guide_type_id'),'guide_type'); ?></td>
+														<td><?php echo $this->guide_obj->getColumn($guide_details['app_guide_id'],'license');?></td>
+														<td><?php echo $this->guide_obj->getColumn($guide_details['app_guide_id'],'contact');?></td>
+														<td><?php echo $guide_details['from_date'];?></td>
+														<td><?php echo $guide_details['to_date'];?></td>
+														<td><?php
+															switch($guide_details['guide_assign']){
+																case 1: $bookingStatus = 'Reserved'; $label='success'; break;
+																case 2: $bookingStatus = 'Cancel'; $label='danger'; break;
+																case 3: $bookingStatus = 'Return'; $label='info'; break;
+																default: $bookingStatus = 'Unreserved'; $label='warning'; break;
+															}
+															?>
+															<span class='label label-<?php echo $label;?>'><?php echo $bookingStatus; ?></span>
+														</td>
+														<td><?php 
+																if($onGoingHotels['status']== 8 && $guide_details['guide_assign'] !=2 ):
+																echo $this->button(1, $guide_details['id']);
+															else:?>
+																<span class='label label-success'>Read Only </span><?php
+															endif;?>
+														</td>
+													</tr><?php 
+												endforeach; ?>
+											</tbody>
+										</table><?php 
+									else: ?>
+										<div class="alert alert-info fade in">
+											Please assign guide</h2>
+										</div><?php 
+									endif;?>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>	
+</fieldset>
+<?php else:
+foreach($subgroupdata as $subgroupdatas):
+		extract($subgroupdatas);
+	endforeach;?><!-- Manage guide for Subgroup :Date 19/07/19-->
+<div class="widget-body">
+	<div class="widget-main padding-24">
+		<div class="row" id="convert-tb0">
+			<div class="col-lg-4" id="convert-tb1">
+				<ul class="list-unstyled spaced">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $onGoingHotels['group_name']; ?> </b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Sub Group Name:</b> &nbsp;<b class="blue"><?php echo $subgroupdatas['sub_group_name'];?></b>
+					</li>
+				</ul>
+			</div>
+			<div class="col-lg-4" id="convert-tb2">
+				<ul class="list-unstyled spaced pull-center">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Entry Date:</b> &nbsp;<b class="blue"><?php echo date('d-m-Y', strtotime($entry_date));?></b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Exit Date:</b> &nbsp;<b class="blue"><?php echo date('d-m-Y', strtotime($exit_date));?></b>
+					</li>
+				</ul>
+			</div>
+			<div class="col-lg-4" id="convert-tb2">
+				<ul class="list-unstyled spaced pull-center">
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $onGoingHotels['tg_no']; ?></b>
+					</li>
+					<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Sub Group Pax:</b> &nbsp;<b class="blue"><?php echo  $subgroupdatas['pax'];?></b>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="space-6"></div>
+	<h5><span class="red"><i class="fa fa-envelope" > </i> </span> Message from File Manager</h5>
+	<div class="alert alert-info fade in">
+		<?php echo $onGoingHotels['guide_msg'];?>
+	</div>
+<fieldset>
+	<div class="row">
+		<div class="col-md-12">
+			<div class="tabbable">
+				<ul id="myTab1" class="nav nav-tabs">
+					<li class="active">
+						<a href="#gdetails" data-toggle="tab">
+							Guide Information
+						</a>
+					</li>
+					<li>
+						<a href="#aguide" data-toggle="tab">
+							Assign Guide
+						</a>
+					</li>
+				</ul>
+				<div class="tab-content">
+					<div class="tab-pane fade in active" id="gdetails">
+						<form method="post" action="<?php echo $this->url('exe', array('action'=>'manageguide', 'id' =>$onGoingHotels['id'])); ?>"  enctype="multipart/form-data" >
+							<div class="form-group col-lg-2">
+								<label class="control-label" for="year">Year</label>
+								<select class="form-control" id="year" name="year" data-placeholder="Select"  onchange='this.form.submit()'>
+									<option value=""></option>
+										<?php
+										for($year=date('Y');$year>=$minYear;$year--):
+											$selected = ($year == $data['year'])?"selected":"";?>
+											<option value="<?php echo $year;?>" <?php echo $selected;?> >
+												<?php echo $year;?>
+											</option><?php 
+										endfor; ?>
+								</select>
+							</div>
+							<div class="form-group col-lg-2">
+								<label class="control-label" for="month">Month</label>
+								<select class="form-control" id="month" name="month" data-placeholder="Select" onchange='this.form.submit()'>
+									<option value="-1" <?php echo ($data['month']=='-1')?'selected':'';?>>All</option>
+									<?php for($month=1; $month<=12; $month++):?>
+										<?php $selected = ($month == $data['month'])?'selected':'';?>
+										<option value="<?php echo $month;?>" <?php echo $selected; ?>>
+											<?php echo DateTime::createFromFormat('!m', $month)->format('F');?>
+										</option>
+									<?php endfor;?>
+								</select>
+							</div>
+						</form>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive">
+									<table class="table table-bordered table-hover" id="sample-table-1">
+										<thead>
+											<tr>
+												<th>#</th>
+												<th>Group Name</th>
+												<th>Entry Date</th>
+												<th>Exit  Date</th>
+												<th>Guide Name</th>
+												<th>Guide Type</th>
+												<th>License</th>
+												<th>Contact</th>
+											</tr>
+										</thead><?php
+										if(sizeof($g_info) > 0): ?>
+										<tbody><?php
+											$i=1;
+											foreach($g_info as $g_infos): ?>
+												<tr>
+													<td><?php echo $i++; ?></td>
+													<td><?php echo $this->group_obj->getColumn($g_infos['app_group_id'],'group_name'); ?></td>
+													<td><?php echo $this->flight_obj->getGroupColumn($g_infos['app_group_id'],'entry_date'); ?></td>
+													<td><?php echo $this->flight_obj->getGroupColumn($g_infos['app_group_id'],'exit_date'); ?></td>
+													<td><?php echo $this->guide_obj->getColumn($g_infos['app_guide_id'],'fname').' '.$this->guide_obj->getColumn($g_infos['app_guide_id'],'mname'). ' '. $this->guide_obj->getColumn($g_infos['app_guide_id'],'lname'); ?></td>
+													<td><?php echo $this->guide_type_obj->getColumn($this->guide_obj->getColumn($g_infos['app_guide_id'],'tm_guide_type_id'),'guide_type'); ?></td>
+													<td><?php echo $this->guide_obj->getColumn($g_infos['app_guide_id'],'license');?></td>
+													<td><?php echo $this->guide_obj->getColumn($g_infos['app_guide_id'],'contact');?></td>
+													
+												</tr><?php 
+											endforeach; ?>
+										</tbody><?php 
+										endif;?>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="tab-pane fade " id="aguide">
+						<caption><span class="text-danger"><b>Group Guide History</b></span></caption>
+						<div class="space-6"></div>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive"><?php 
+									if(sizeof($guide_detail) > 0): ?>
+										<table class="table table-bordered table-hover" id="sample-table-1">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Guide Name</th>
+													<th>Guide Type</th>
+													<th>License</th>
+													<th>Contact</th>
+													<th>From Date</th>
+													<th>To Date</th>
+													<th>Status</th>
+													<th>Action </th>
+												</tr>
+											</thead>
+											<tbody><?php
+												$i=1;
+												foreach($guide_detail as $guide_details): ?>
+													<tr>
+														<td><?php echo $i++; ?></td>
+														<td><?php echo $this->guide_obj->getColumn($guide_details['app_guide_id'],'fname').' '.$this->guide_obj->getColumn($guide_details['app_guide_id'],'mname'). ' '. $this->guide_obj->getColumn($guide_details['app_guide_id'],'lname'); ?></td>
+														<td><?php echo $this->guide_type_obj->getColumn($this->guide_obj->getColumn($guide_details['app_guide_id'],'tm_guide_type_id'),'guide_type'); ?></td>
+														<td><?php echo $this->guide_obj->getColumn($guide_details['app_guide_id'],'license');?></td>
+														<td><?php echo $this->guide_obj->getColumn($guide_details['app_guide_id'],'contact');?></td>
+														<td><?php echo $guide_details['from_date'];?></td>
+														<td><?php echo $guide_details['to_date'];?></td>
+														<td><?php
+															switch($guide_details['guide_assign']){
+																case 1: $bookingStatus = 'Reserved'; $label='success'; break;
+																case 2: $bookingStatus = 'Cancel'; $label='danger'; break;
+																case 3: $bookingStatus = 'Return'; $label='info'; break;
+																default: $bookingStatus = 'Unreserved'; $label='warning'; break;
+															}
+															?>
+															<span class='label label-<?php echo $label;?>'><?php echo $bookingStatus; ?></span>
+														</td>
+														<td><?php 
+																if($onGoingHotels['status']== 8 && $guide_details['guide_assign'] !=2 ):
+																echo $this->button(1, $guide_details['id']);
+															else:?>
+																<span class='label label-success'>Read Only </span><?php
+															endif;?>
+														</td>
+													</tr><?php 
+												endforeach; ?>
+											</tbody>
+										</table><?php 
+									else: ?>
+										<div class="alert alert-info fade in">
+											Please assign guide</h2>
+										</div><?php 
+									endif;?>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12"><?php 
+								if($onGoingHotels['guide_status'] ==11): ?>
+									<a class="btn btn-o btn-success" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+										title="Add hotel Details" href="<?php echo $this->url('exe', array('action'=>'subassignguide','id'=>$onGoingHotels['id']));?>">
+										<i class="fa fa-plus"></i> Assign Guide
+									</a>
+									
+									<a class="btn btn-o btn-info" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+										title="Notify the File manager" href="<?php echo $this->url('exe', array('action'=>'subexenotifyfile','id'=>$onGoingHotels['id']));?>">
+										<i class="fa fa-send"></i> Send to  File Manager
+									</a><?php 
+								else: ?>
+									<a class="btn btn-o btn-success">
+										<i class="fa fa-plus"></i> Assign Guide
+									</a>
+									
+									<a class="btn btn-o btn-info">
+										<i class="fa fa-send"></i> Send to  File Manager
+									</a><?php 
+								endif; ?>
+							</div>
+						</div>
+						<div class="space-6"></div>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive"><?php 
+									if(sizeof($subgroupguide) > 0): ?>
+										<table class="table table-bordered table-hover" id="sample-table-1">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Guide Name</th>
+													<th>Guide Type</th>
+													<th>License</th>
+													<th>Contact</th>
+													<th>From Date</th>
+													<th>To Date</th>
+													<th>Status</th>
+													<th>Action </th>
+												</tr>
+											</thead>
+											<tbody><?php
+												$i=1;
+												foreach($subgroupguide as $subgroupguides): ?>
+													<tr>
+														<td><?php echo $i++; ?></td>
+														<td><?php echo $this->guide_obj->getColumn($subgroupguides['app_guide_id'],'fname').' '.$this->guide_obj->getColumn($guide_details['app_guide_id'],'mname'). ' '. $this->guide_obj->getColumn($guide_details['app_guide_id'],'lname'); ?></td>
+														<td><?php echo $this->guide_type_obj->getColumn($this->guide_obj->getColumn($subgroupguides['app_guide_id'],'tm_guide_type_id'),'guide_type'); ?></td>
+														<td><?php echo $this->guide_obj->getColumn($subgroupguides['app_guide_id'],'license');?></td>
+														<td><?php echo $this->guide_obj->getColumn($subgroupguides['app_guide_id'],'contact');?></td>
+														<td><?php echo $subgroupguides['from_date'];?></td>
+														<td><?php echo $subgroupguides['to_date'];?></td>
+														<td><?php
+															switch($subgroupguides['guide_assign']){
+																case 1: $bookingStatus = 'Reserved'; $label='success'; break;
+																case 2: $bookingStatus = 'Cancel'; $label='danger'; break;
+																case 3: $bookingStatus = 'Return'; $label='info'; break;
+																default: $bookingStatus = 'Unreserved'; $label='warning'; break;
+															}
+															?>
+															<span class='label label-<?php echo $label;?>'><?php echo $bookingStatus; ?></span>
+														</td>
+														<td><?php 
+																if($subgroupdatas['guide_status']== 1 && $subgroupguides['guide_assign'] !=2 ):?>
+																	<div class="btn-group">
+																		<a class="btn btn-xs btn-danger" href="<?php echo $this->url("exe",["action" => "subremoveguide", 'id'=>$subgroupguides['id']]); ?>" onClick="return confirm('Are you sure to delete?')"><span class="white"><i class="fa fa-trash bigger-120"></i></span></a>
+																	</div><?php
+																else:?>
+																	<span class='label label-success'>Read Only </span><?php
+																endif;?>
+														</td>
+													</tr><?php 
+												endforeach; ?>
+											</tbody>
+										</table><?php 
+									else: ?>
+										<div class="alert alert-info fade in">
+											Please assign guide</h2>
+										</div><?php 
+									endif;?>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+<?php endif;?>	
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content"> </div>
+    </div>
+</div>

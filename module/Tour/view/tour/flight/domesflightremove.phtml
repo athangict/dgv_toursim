@@ -1,0 +1,28 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/delindividualAction
+ * 
+ */
+foreach($domesflight as $domesflights):
+		extract($domesflights);
+	endforeach;
+	//echo'<pre>';print_r($datas);exit;
+?>
+<form method="post" id ="form" action="<?php echo $this->url('flight', array('action' => 'domesflightremove')); ?>"  enctype="multipart/form-data" >                 
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"><i class="fa fa-plus"></i> <b>Domestic Flight</b></h4> 
+    </div><!-- /modal-header -->
+    <div class="modal-body">
+		<input type="hidden" name="id"  value="<?php echo $domesflights['id'];?>">
+	
+		<div class="alert alert-danger fade in">
+			Do you want remove Domestic Flight?
+		</div>
+    </div><!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-danger"><i class="fa fa-check"></i> Yes </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> No </button> 
+    </div><!-- /modal-footer -->
+</form>

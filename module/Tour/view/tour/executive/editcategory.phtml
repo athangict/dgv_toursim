@@ -1,0 +1,39 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/addtransactionAction
+ * 
+ */
+ foreach($guidetype as $guidetypes):
+		extract($guidetypes);
+	endforeach;
+?>
+
+<form method="post" action="<?php echo $this->url('exe', array('action' => 'editcategory')); ?>" enctype="multipart/form-data">
+<input type="hidden" name="id"  value="<?php echo $guidetypes['id'];?>">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Guide Type  </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div  class="form-group">
+					<label for="guide_type" class="control-label">Guide Type</label>
+					<input class="form-control" type="text" name="guide_type" id="guide_type"  value="<?php echo $guidetypes['guide_type']; ?>"   required />
+				</div>
+			</div>
+		</div>
+	</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		
+	});
+</script>

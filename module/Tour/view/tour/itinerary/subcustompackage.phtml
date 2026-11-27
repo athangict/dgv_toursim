@@ -1,0 +1,172 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/subcustompackageAction
+ * 
+ */
+ //echo $group_name; exit;
+?>
+<style>
+	 .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+                 
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"><i class="fa fa-plus"></i> <b>Create Custom Package</b></h4> 
+    </div><!-- /modal-header -->
+	<form method="post" id ="form" action="<?php echo $this->url('iti', array('action' => 'subcustompackage')); ?>"  enctype="multipart/form-data" >
+		<div class="modal-body">
+			<h5><strong><i>Package Details</i></strong></h5> <hr style="border-top:1px solid #c1bdbd;margin-top:5px;margin-bottom:10px;">
+			<div class="row">
+				<input type="hidden" name="group_id"  value="<?php echo $group_id;?>">
+				<div class="form-group col-lg-6">
+					<label for="type" class="control-label">Tour Type </i></label>
+					<select class="form-control" name="type" id="type" data-placeholder="Select" required >
+						<option value=""></option><?php 
+						foreach($Activity_type as $Activity_types):?>
+						<option value="<?php echo $Activity_types['id']; ?>">
+							<?php echo $Activity_types['name']; ?>
+						</option><?php 
+						endforeach; ?>
+					</select>						   
+				</div>
+				<div class="form-group col-lg-6">
+					<label for="package" class="control-label">Packages</i></label>
+					<input class="form-control" type="text" name="package" id="package" placeholder="Enter package name" required >						   
+				</div>
+			</div>
+			<h5><strong><i>Itinary Details</i></strong></h5> <hr style="border-top:1px solid #c1bdbd;margin-top:5px;margin-bottom:10px;">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="table-responsive">
+						<table id="Activity" class="table table-bordered table-hover">
+							<thead>
+								<tr>
+									<th>Date</th>
+									<th>Activity Type</th>
+									<th>Activity</th>
+									<th>Dzongkhag</th>
+									<th>Camp Site</th>
+									<th>Park</th>
+								</tr>
+							</thead>
+							<tbody><?php
+								function dateRange( $first, $last, $step = '+1 day', $format = 'Y-m-d' ) {
+									$dates = array();
+									$current = strtotime( $first );
+									$last = strtotime( $last );
+
+									while( $current <= $last ) {
+
+										$dates[] = date( $format, $current );
+										$current = strtotime( $step, $current );
+									}
+
+									return $dates;
+								}
+								$range = dateRange($entrydate,$exitdate);
+								$i = 0;
+								 foreach($range as $ranges):?>
+									<tr>
+										<td><?php echo date('d-m-Y', strtotime($ranges));?></td>
+										<td>
+											<select class="form-control activity" name="ActivityId[]" id="ActivityId<?php echo $i;?>" data-placeholder="Select" required >
+												<option value=""></option><?php 
+												foreach($Activity_type as $Activity_types):?>
+												<option value="<?php echo $Activity_types['id']; ?>">
+													<?php echo $Activity_types['name']; ?>
+												</option><?php 
+												endforeach; ?>
+											</select>
+										</td>
+										<td>
+											<select class="form-control subactivity" name="SubActivityId[]" id="SubActivityId<?php echo $i;?>" data-placeholder="Select" required >
+												<option value=""></option>
+											</select>
+										</td>
+										<td>
+											<select class="form-control dzongkhagId" name="dzongkhagId[]" id="dzongkhagId<?php echo $i;?>" data-placeholder="Select" required >
+												<option value=""></option><?php 
+												foreach($Dzo as $Dzos):?>
+												<option value="<?php echo $Dzos['id']; ?>">
+													<?php echo $Dzos['name']; ?>
+												</option><?php 
+												endforeach; ?>
+											</select>
+										</td>
+										<td>
+											<select class="form-control subactivity" name="camsiteId[]" id="camsiteId<?php echo $i;?>" data-placeholder="Select"  >
+												<option value=""></option>
+											</select>
+										</td>
+										<td>
+											<select class="form-control parkId" name="parkId[]" id="parkId<?php echo $i;?>" data-placeholder="Select"  >
+												<option value=""></option>
+											</select>
+										</td>
+									</tr><?php
+									$i++;
+								endforeach;  ?>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div> 
+		</div><!-- /modal-body -->
+		<div class="modal-footer">
+			<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+			<button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+		</div><!-- /modal-footer -->
+	</form>
+
+<script type="text/javascript"> 	
+$(function() {
+	
+	$('#ttype').change(function() {
+		$('#package').load("<?php echo $this->url('tour', array('action' => 'getpackage')); ?>/"+ $('#ttype').val(), function() {
+			$('#package').trigger('chosen:updated');
+		});
+	});
+
+	$('.activity').change(function() {
+		var id = this.id;
+		var row = id.match(/(\d+)$/)[0];
+		//alert(row);
+		var Activity = $('#ActivityId' + row);
+		var SubActivity = $('#SubActivityId' + row);
+		$(SubActivity).load("<?php echo $this->url('iti', array('action' => 'getactivity')); ?>/"+ $(Activity).val(), function() {
+			$(SubActivity).trigger('chosen:updated');
+		});
+	});
+	$('.dzongkhagId').change(function() {
+		var id = this.id;
+		//alert(id);
+		var row = id.match(/(\d+)$/)[0];
+		
+		var Dzongkhag = $('#dzongkhagId' + row);
+		var Camsite   = $('#camsiteId' + row);
+		$(Camsite).load("<?php echo $this->url('tour', array('action' => 'getcampsite')); ?>/"+ $(Dzongkhag).val(), function() {
+			$(Camsite).trigger('chosen:updated');
+		});
+	});
+	$('.dzongkhagId').change(function() {
+		var id = this.id;
+		//alert(id);
+		var row = id.match(/(\d+)$/)[0];
+		
+		var Dzongkhag = $('#dzongkhagId' + row);
+		var Park      = $('#parkId' + row);
+		$(Park).load("<?php echo $this->url('tour', array('action' => 'getpark')); ?>/"+ $(Dzongkhag).val(), function() {
+			$(Park).trigger('chosen:updated');
+		});
+	});
+	
+	$('form select').chosen();
+	$('#edate').datepicker();
+	$('#exdate').datepicker();
+	
+	
+});  
+</script>

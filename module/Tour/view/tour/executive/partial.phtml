@@ -1,0 +1,21 @@
+<?php /*** partial in tourmaster ***/
+      $executive  = ($this->active == "executive")?"active":"";                  
+      $guidelist  = ($this->active == "glist")?"active":"";                  
+                      
+?>
+<br/>
+<div class="tabbable" style="text:bold">
+	<ul class="nav nav-tabs nav-justified " id="myTab">
+		<li class="<?php echo $executive; ?>">
+			<a href="<?php echo $this->url('exe', array('action' => 'executive')); ?>">
+				<span class="hidden-xs"><strong> Unassigned Guide List</strong></span>
+			</a>
+		</li>
+		<li class="<?php echo $guidelist; ?>">
+			<a href="<?php echo $this->url('exe', array('action' => 'guidelist')); ?>">
+				<span class="hidden-xs"><strong> Guide Assigned List</strong></span>
+			</a>
+		</li>
+	</ul>
+</div>
+<div class="space-12"></div>

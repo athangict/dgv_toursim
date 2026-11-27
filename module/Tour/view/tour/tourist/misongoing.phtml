@@ -1,0 +1,93 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/groupAction
+ * 
+ */
+ $this->headTitle($title);
+
+ //echo '<pre>'; print_r($tourist_type);
+?>
+<?php echo $this->partial('tour/tourist/mispartial.phtml',['active'=>'ongoingM']); ?>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="clearfix">
+			<div class="pull-right tableTools-container"></div>
+			<?php echo $this->button(2);?>
+		</div>
+		<div class="space-6"></div>
+		<div class="table-responsive">
+			<table class="table table-striped table-bordered table-hover " id="dataTables">
+				<thead>
+					<tr>
+						<th>Tour Group No</th>
+						<th>Group Name</th>
+					    <th>Date</th>
+					    <th>Transaction Type</th>
+					    <th>Author</th>
+					    <th>Status</th>
+					    <th>Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php
+					foreach ($group_data as $group_datas):?>
+						<tr>
+							<td><b><?php echo $group_datas['tg_no']; ?></b></td>
+							<td><b><?php echo $group_datas['group_name'];?></b></td>   
+							<td><b><?php echo $group_datas['application_date'];?></b></td>     
+							<td><b><?php echo $this->trans_obj->getColumn($group_datas['tm_transaction_id'],'transaction');?></b></td>     
+							<td><b><?php echo $this->user_obj->getColumn($group_datas['author'], 'name');?></b></td>
+							<td><?php echo $this->status($group_datas['status']); ?> </td>
+							<td><?php
+								if($group_datas['hotel_status']==0 or $group_datas['flight_status']==0):
+									echo $this->button(1, $group_datas['id']);
+								endif;?>
+								<?php
+								if($group_datas['tm_transaction_id']==3):?>
+									<a class="btn btn-xs btn-primary"  onclick= "window.location.href='<?php echo $this->url('misc', array('action' => 'miscservice', 'id' => $group_datas['id'])); ?>'" >
+										<i class="ace-icon fa fa-eye bigger-120" > Preview</i>  
+									</a><?php 
+								elseif($group_datas['tm_transaction_id']==3 && $group_datas['group_status']==1):?>
+								   <span class='label label-success'>Cancelled</span>
+								<?php 
+								endif; ?>
+								<?php
+								if($group_datas['max_step']==1 && $group_datas['tm_transaction_id']!=3):?>
+									<a class="btn btn-xs btn-primary"  onclick= "window.location.href='<?php echo $this->url('tour', array('action' => 'pax', 'id' => $group_datas['id'])); ?>'" >
+										<i class="ace-icon fa fa-eye bigger-120" > Preview</i>  
+									</a><?php 
+								endif; ?>
+								<?php
+								if($group_datas['max_step']==2 && $group_datas['tm_transaction_id']!=3) :?>
+									<a class="btn btn-xs btn-primary"  onclick= "window.location.href='<?php echo $this->url('tour', array('action' => 'flight', 'id' => $group_datas['id'])); ?>'" >
+										<i class="ace-icon fa fa-eye bigger-120" > Preview</i>  
+									</a><?php 
+								endif; ?>
+								<?php
+								if($group_datas['max_step']==3 && $group_datas['tm_transaction_id']!=3):?>
+									<a class="btn btn-xs btn-primary"  onclick= "window.location.href='<?php echo $this->url('tour', array('action' => 'program', 'id' => $group_datas['id'])); ?>'" >
+										<i class="ace-icon fa fa-eye bigger-120" > Preview</i>  
+									</a><?php 
+								endif; ?>
+								<?php
+								if($group_datas['max_step']==4 && $group_datas['tm_transaction_id']!=3):?>
+									<a class="btn btn-xs btn-primary"  onclick= "window.location.href='<?php echo $this->url('tour', array('action' => 'overview', 'id' => $group_datas['id'])); ?>'" >
+										<i class="ace-icon fa fa-eye bigger-120" > Preview</i>  
+									</a><?php 
+								endif; ?>
+							</td>
+
+						</tr><?php 
+					endforeach; ?> 	
+				</tbody>
+			</table>
+		</div>
+    </div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content"> </div>
+    </div>
+</div>

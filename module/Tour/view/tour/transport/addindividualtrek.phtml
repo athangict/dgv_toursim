@@ -1,0 +1,58 @@
+<?php
+/**
+ * 
+ * View -- of Tour/FlightController/addongoingentryflightAction
+ * 
+ */
+	foreach ($indiv_trek as $indiv_treks);
+	//echo '<pre>'; print_r($indiv_treks); exit;
+?>
+
+<form method="post" action="<?php echo $this->url('trans', array('action' => 'addindividualtrek')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Individual hotel details</h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<input type="hidden" name="id" id="id" value="<?php echo $id;?>">
+				<input type="hidden" name="group_id" id="group_id" value="<?php echo $indiv_treks['app_group_id'];?>">
+				<input type="hidden" name="room_cat" id="room_cat" value="<?php echo $indiv_treks['room_cat'];?>">
+				<input type="hidden" name="room_preference" id="room_preference" value="<?php echo $indiv_treks['room_preference'];?>">
+					<div class="form-group col-lg-4">
+						<label for="health_condition" class="control-label">Health Conditions</label>
+						<div class="form-group">
+							<input type="text" name="health_condition" class="form-control" value="<?php echo $indiv_treks['health_condition']; ?>">
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="dietary_restric" class="control-label">Dietary Restrictions</label>
+						<div class="form-group">
+							<input type="text" name="dietary_restric" class="form-control" value="<?php echo $indiv_treks['dietary_restric']; ?>">
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="treking_equip" class="control-label">Special Requirements</label>
+						<div class="form-group">
+							<input type="text" name="treking_equip" class="form-control" value="<?php echo $indiv_treks['treking_equip']; ?>">
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="trek_remarks" class="control-label">Remarks</label>
+						<div class="form-group">
+							<input type="text" name="trek_remarks" class="form-control" value="<?php echo $indiv_treks['trek_remarks']; ?>">
+						</div>
+					</div>
+				</div>	
+	  <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+	});
+</script>

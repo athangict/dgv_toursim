@@ -1,0 +1,371 @@
+<?php
+/**
+ * 
+ * View -- of Tour/FlightController/addongoingentryflightAction
+ * 
+ */
+   // foreach ($flight as $flights);
+	foreach ($indiv_flight as $indiv_flights);
+	//echo '<pre>'; print_r($flights); exit;
+?>
+
+<form method="post" action="<?php echo $this->url('flight', array('action' => 'adddomesticflight')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h5 class="modal-title"> <i class="fa fa-asterisk"></i>Arrival </h5>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<input type="hidden" name="flight_id" id="flight_id" value="<?php echo $flight_id;?>">
+				<input type="hidden" name="group_id" id="group_id" value="<?php echo $indiv_flights['app_group_id'];?>">
+				<div class="row">
+					<div class="form-group col-lg-4">
+						<label for="entry_date" class="control-label">Date</label>
+					    <div class="date input-group" id="entry_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+							<input class="form-control span2" name="entry_date" id="entry_date" type="text" placeholder="entry date" value="<?php if($indiv_flights['entry_date'] != '0000-00-00') echo date('d M Y', strtotime($indiv_flights['entry_date'])); ?>"  required />
+							<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="emode" class="control-label">Mode</label>
+						<select class="form-control" name="emode" id="emode" data-placeholder="Select"  >
+							<option value=""></option>
+							<?php $selectEntAir = ($indiv_flights['entry_mode'] == '1')?'selected':''; ?>
+							<?php $selectEntLand = ($indiv_flights['entry_mode'] == '2')?'selected':''; ?>
+							<option value="1" <?php echo $selectEntAir; ?>> Air</option>
+							<option value="2" <?php echo $selectEntLand; ?>> Land</option>
+						</select>						   
+					</div>
+					<div class="form-group col-lg-4" id="eclass">
+						<label for="fname" class="control-label">Flight Name</label>
+						<select class="form-control" name="fname" id="fname" data-placeholder="Select"  >
+							<option value=""></option><?php
+							foreach($flight_name as $flight_names): 
+							$selected =($flight_names['id']==$indiv_flights['entry_fname'])?'selected':'';?>
+							<option value="<?php echo $flight_names['id']; ?>" <?php echo $selected; ?>>
+								<?php echo $flight_names['flight_name']; ?>
+							</option><?php 
+							endforeach; ?>
+						</select>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group col-lg-4">
+						<label for="esector" class="control-label"> Point</i></label>
+						<select class="form-control" name="esector" id="esector" data-placeholder="Select" required >
+							<option value=""></option>
+							<?php foreach($entry_sector_obj->get(['mode'=>$indiv_flights['entry_mode']]) as $sector):
+								$selected = ($indiv_flights['entry_sector'] == $sector['id'])?'selected':'';
+							?>
+							<option value="<?php echo $sector['id']; ?>" <?php echo $selected; ?>>
+								<?php echo $sector['sector']; ?>
+							</option>
+							<?php endforeach; ?>
+						</select>						   
+					</div>	
+					<div class="form-group col-lg-4" "eclass">
+						<label for="eflight_no" class="control-label"> Flight No.</label>
+						<select class="form-control" name="eflight_no" id="eflight_no" data-placeholder="Select"  >
+							<option value=""></option><?php
+							foreach($flight_no as $flight_nos):
+								$selected =($flight_nos['id']==$indiv_flights['eflight_no'])?'selected':'';?>
+							<option value="<?php echo $flight_nos['id']; ?>" <?php echo $selected; ?>>
+								<?php echo $flight_nos['flight_no']; ?>
+							</option><?php 
+							endforeach; ?>
+						</select>
+					</div>
+					<div class="form-group col-lg-4" id="eclass">
+						<label for="entryclass" class="control-label"> Flight Class</i></label>
+						<select class="form-control" name="entryclass" id="entryclass" data-placeholder="Select" >
+							<option value=""></option>
+							<?php $selectEntClsEco = ($indiv_flights['entry_class'] == 'economy')?'selected':''; ?>
+							<?php $selectEntClsBus = ($indiv_flights['entry_class'] == 'business')?'selected':''; ?>
+							<option value="economy" <?php echo $selectEntClsEco; ?>>Economy</option>
+							<option value="business" <?php echo $selectEntClsBus; ?>>Business</option>
+						</select>						   
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group col-lg-4" id="eclass">
+						<label for="entryfare" class="control-label"> Fare Type</i></label>
+							<select class="form-control" name="entryfare" id="entryfare" data-placeholder="Select"  >
+								<option value=""></option><?php
+								foreach($fare_type as $fare_types):
+									$selected =($fare_types['id']==$indiv_flights['efare_type'])?'selected':'';?>
+								<option value="<?php echo $fare_types['id']; ?>" <?php echo $selected; ?>>
+									<?php echo $fare_types['flight_fare']; ?>
+								</option><?php 
+								endforeach; ?>
+							</select>		   
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="earrang" class="control-label"> Arrangement</i></label>
+						<select class="form-control" name="earrang" id="earrang" data-placeholder="Select"  >
+							<option value=""></option>
+							<?php $selectEntArrangeTO = ($indiv_flights['entry_arrangement'] == '1')?'selected':''; ?>
+							<?php $selectEntArrangeG = ($indiv_flights['entry_arrangement'] == '2')?'selected':''; ?>
+							<?php $selectEntArrangeA = ($indiv_flights['entry_arrangement'] == '3')?'selected':''; ?>
+							<option value="1" <?php echo $selectEntArrangeTO; ?>> Tour Operator</option>
+							<option value="2" <?php echo $selectEntArrangeG; ?>> Guest</option>
+							<option value="3" <?php echo $selectEntArrangeA; ?>> Agent</option>
+						</select>						   
+					</div>
+					<div class="form-group col-lg-4" id="select">
+							<label for="res" class="control-label">Entry Reservation</label>
+								<select class="form-control " name="eres" id="type" data-placeholder="Select"  >
+								<option value=""></option>
+								<?php 
+									foreach($flightStatusObj->getAll() as $ts):
+										$selected = ($ts['id'] == $indiv_flights['entry_res'])?'selected':'';
+										$status = explode(',', $ts['mapped']);
+										if(in_array(2, $status)){
+								?>
+								<option value="<?php echo $ts['id']; ?>"<?php echo $selected; ?>><?php echo $ts['status']; ?></option>
+										<?php } endforeach;?>
+							</select>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group col-lg-4">
+						<label for="entry_fare_cost" class="control-label">Entry Fare Cost($USD)</label>
+						<div class="form-group">
+							<input type="text" name="entry_fare_cost" class="form-control limited" value="<?php echo $indiv_flights['entry_fare_cost']; ?>">
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="exit_fare_cost" class="control-label">Entry Flight Details</label>
+						<div class="form-group">
+							<input type="text" name="eflight_details" class="form-control limited" value="<?php echo $indiv_flights['eflight_details']; ?>">
+						</div>
+					</div>
+				</div>
+	 <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h5 class="modal-title"> <i class="fa fa-asterisk"></i>Exit Reservation</h5>
+      </div> 
+			<div class="row">
+					<div class="form-group col-lg-4">
+						<label for="exit_date" class="control-label">Exit Date</label>
+						   <div class="date input-group" id="exit_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+							<input class="form-control span2" name="exit_date" id="exit_date" type="text" placeholder="exit date" value="<?php if($indiv_flights['exit_date'] != '0000-00-00') echo date('d M Y', strtotime($indiv_flights['exit_date'])); ?>"  />
+							<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="exmode" class="control-label">Exit Mode </label>
+						<select class="form-control" name="exmode" id="exmode" data-placeholder="Select"  >
+							<option value=""></option>
+							<?php $selectExtAir = ($indiv_flights['exit_mode'] == '1')?'selected':''; ?>
+							<?php $selectExtLand = ($indiv_flights['exit_mode'] == '2')?'selected':''; ?>
+							<option value="1" <?php echo $selectExtAir; ?>> Air</option>
+							<option value="2" <?php echo $selectExtLand; ?>> Land</option>
+						</select>						   
+					</div>
+					<div class="form-group col-lg-4" id="exclass">
+						<label for="fname" class="control-label">Exit Flight Name</label>
+						<select class="form-control" name="fname" id="fname" data-placeholder="Select"  >
+							<option value=""></option><?php
+							foreach($flight_name as $flight_names):
+								$selected =($flight_names['id']==$indiv_flights['exit_fname'])?'selected':'';?>
+							<option value="<?php echo $flight_names['id']; ?>" <?php echo $selected; ?>>
+								<?php echo $flight_names['flight_name']; ?>
+							</option><?php 
+							endforeach; ?>
+						</select>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group col-lg-4">
+						<label for="exsector" class="control-label">Exit Point</label>
+						<select class="form-control" name="exsector" id="exsector" data-placeholder="Select"  >
+							<option value=""></option>
+							<?php foreach($exit_sector_obj->get(['mode'=>$indiv_flights['exit_mode']]) as $sector):
+								$selected = ($indiv_flights['exit_sector'] == $sector['id'])?'selected':'';
+							?>
+							<option value="<?php echo $sector['id']; ?>" <?php echo $selected; ?>>
+								<?php echo $sector['sector']; ?>
+							</option>
+							<?php endforeach; ?>
+						</select>						   
+					</div>	
+					<div class="form-group col-lg-4"  id="exclass">
+						<label for="exflight_no" class="control-label">Exit Flight No.</label>
+						<select class="form-control" name="exflight_no" id="exflight_no" data-placeholder="Select"  >
+							<option value=""></option><?php
+							foreach($flight_no as $flight_nos):
+								$selected =($flight_nos['id']==$indiv_flights['exflight_no'])?'selected':'';?>
+							<option value="<?php echo $flight_nos['id']; ?>" <?php echo $selected; ?>>
+								<?php echo $flight_nos['flight_no']; ?>
+							</option><?php 
+							endforeach; ?>
+						</select>
+					</div>
+					<div class="form-group col-lg-4" id="exclass">
+						<label for="exitclass" class="control-label">Exit Flight Class</i></label>
+						<select class="form-control" name="exitclass" id="exitclass" data-placeholder="Select" >
+							<option value=""></option>
+							<?php $selectExtClsEco = ($indiv_flights['exit_class'] == 'economy')?'selected':''; ?>
+							<?php $selectExtClsBus = ($indiv_flights['exit_class'] == 'business')?'selected':''; ?>
+							<option value="economy" <?php echo $selectExtClsEco; ?>>Economy</option>
+							<option value="business" <?php echo $selectExtClsBus; ?>>Business</option>
+						</select>						   
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group col-lg-4" >
+						<label for="exitfare" class="control-label">Exit Fare Type</i></label>
+						    <select class="form-control" name="exitfare" id="exitfare" data-placeholder="Select"  >
+								<option value=""></option><?php
+								foreach($fare_type as $fare_types):
+									$selected =($fare_types['id']==$indiv_flights['exfare_type'])?'selected':'';?>
+								<option value="<?php echo $fare_types['id']; ?>" <?php echo $selected; ?>>
+									<?php echo $fare_types['flight_fare']; ?>
+								</option><?php 
+								endforeach; ?>
+							</select>
+					</div>							
+					<div class="form-group col-lg-4">
+						<label for="exarrang" class="control-label"> Exit Arrangement</label>
+						<select class="form-control" name="exarrang" id="exarrang" data-placeholder="Select"  >
+							<option value=""></option>
+							<?php $selectExtArrangeTO = ($indiv_flights['entry_arrangement'] == '1')?'selected':''; ?>
+							<?php $selectExtArrangeG = ($indiv_flights['entry_arrangement'] == '2')?'selected':''; ?>
+							<?php $selectExtArrangeA = ($indiv_flights['entry_arrangement'] == '3')?'selected':''; ?>
+							<option value="1" <?php echo $selectExtArrangeTO; ?>> Tour Operator</option>
+							<option value="2" <?php echo $selectExtArrangeG; ?>> Guest</option>
+							<option value="3" <?php echo $selectExtArrangeA; ?>> Agent</option>
+						</select>						   
+					</div>
+					<div class="form-group col-lg-4" id="select">
+							<label for="res" class="control-label">Exit Reservation</label>
+								<select class="form-control " name="exres" id="type" data-placeholder="Select"  >
+								<option value=""></option>
+								<?php 
+									foreach($flightStatusObj->getAll() as $ts):
+										$selected = ($ts['id'] == $indiv_flights['exit_res'])?'selected':'';
+										$status = explode(',', $ts['mapped']);
+										if(in_array(2, $status)){
+								?>
+								<option value="<?php echo $ts['id']; ?>"<?php echo $selected; ?>><?php echo $ts['status']; ?></option>
+										<?php } endforeach;?>
+							</select>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group col-lg-4">
+						<label for="exit_fare_cost" class="control-label">Exit Fare Cost($USD)</label>
+						<div class="form-group">
+							<input type="text" name="exit_fare_cost" class="form-control limited" value="<?php echo $indiv_flights['exit_fare_cost']; ?>">
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="exit_fare_cost" class="control-label">Exit Flight Details</label>
+						<div class="form-group">
+							<input type="text" name="exflight_details" class="form-control limited" value="<?php echo $indiv_flights['exflight_details']; ?>">
+						</div>
+					</div>
+				</div> 
+				<div class="row">
+					<div class="form-group col-lg-4">
+						<label for="ttl" class="control-label">TTL</label>
+						<div class="date input-group" id="ttl" data-date="" data-date-format="yyyy-mm-dd" >
+							<input class="form-control span2" name="ttl" id="ttl" type="text" placeholder="exit date" value="<?php if($indiv_flights['ttl'] != '0000-00-00') echo date('d M Y', strtotime($indiv_flights['ttl'])); ?>"  />
+							<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+						</div>
+					</div>
+					<div class="form-group col-lg-4" id="eclass">
+						<label for="remarks" class="control-label">Remarks</label>
+						<div class="form-group">
+							<input type="text" name="remarks" class="form-control limited" value="<?php echo $indiv_flights['remarks']; ?>">
+						</div>
+					</div>
+				</div> 
+	   <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+
+<script>
+$( document ).ready(function() {
+	$('#modal').on('hidden.bs.modal', function () {
+		  $(this).removeData('bs.modal');
+	});
+	
+	$('form select').chosen();
+	$('#entry_date').datepicker();
+	$('#exit_date').datepicker();
+	$('#ttl').datepicker();
+	
+	var row = 0;
+	$(function() {
+	  $('#').click(function(e) {
+		e.preventDefault();
+		var template = $('#template')
+		  .clone()                        // CLONE THE TEMPLATE
+		  .appendTo($('#myTable tbody'))  // APPEND TO THE TABLE
+		  .show();                        // SHOW IT
+	  });
+	});
+	
+	$(window).on('load',function(){
+		var selectedEntrymode = $("select#emode option:selected").val();
+		var selectedExitmode = $("select#exmode option:selected").val();
+		//alert(selectedEntrymode);
+		if(selectedEntrymode == 0){$('div#eclass').show();}else{$('div#eclass').hide();}
+		if(selectedExitmode == 0){$('div#exclass').show();}else{$('div#exclass').hide();}
+	});
+		
+	$('#emode').on('change', function() {
+		// $('#esector').load("<?php echo $this->url('tour', array('action' => 'getentrysector')); ?>/"+ $('#emode').val(), function() {
+			// $('#esector').trigger('chosen:updated');
+		// });
+		$mode = $(this).val();
+		if($mode == 1){
+			$('div#eclass').show();
+		}else{
+			$('div#eclass').hide();
+		}
+		$.post(
+			"<?php echo $this->url('tour', ['action'=>'getentrysector']); ?>",
+			{
+				emode: $(this).val()
+			},
+			function(data){
+				console.log(data);
+				$('#esector').html(data.sector);
+				$('#esector').trigger('chosen:updated');
+			},'json'
+		);
+	});
+	
+	$('#exmode').change(function() {
+		// $('#exsector').load("<?php echo $this->url('tour', array('action' => 'getexitsector')); ?>/"+ $('#exmode').val(), function() {
+			// $('#exsector').trigger('chosen:updated');
+		// });
+		$mode = $(this).val();
+		if($mode == 1){
+			$('div#exclass').show();
+		}else{
+			$('div#exclass').hide();
+		}
+		$.post(
+			"<?php echo $this->url('tour', ['action'=>'getexitsector']); ?>",
+			{
+				exmode: $(this).val()
+			},
+			function(data){
+				console.log(data);
+				$('#exsector').html(data.exsector);
+				$('#exsector').trigger('chosen:updated');
+			},'json'
+		);
+	});
+	
+	
+});
+</script>

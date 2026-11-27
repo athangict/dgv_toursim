@@ -1,0 +1,141 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/individualAction
+ * 
+ */
+	$this->headTitle($title);
+
+	foreach($group_data as $group_datas):
+		extract($group_datas);
+	endforeach;
+	//echo '<pre>'; print_r($group_datas); exit;
+?>
+<div class="container-fluid bg-white">
+	<div id="wizard" class="swMain">
+		<?php echo $this->partial('tour/tourist/stepper.phtml', ['active' => 'step1','id'=>$group_datas['id'],'step' => '1','maxstep'=>$maxstep]); ?>
+	</div>
+	<div class="widget-body">
+		<div class="widget-main padding-24">
+			<div class="row" id="convert-tb0">
+				<div class="col-lg-6" id="convert-tb1">
+					<ul class="list-unstyled spaced">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $group_datas['group_name']; ?> </b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $group_datas['tg_no']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-6" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax</b> &nbsp;<b class="blue"><?php echo $group_datas['pax']; ?></b>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="space-6"></div>
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-12">
+					<fieldset>
+						<legend>
+							Group Individual Details
+						</legend>
+						<div class="row">
+							<div class="col-md-12"><?php
+								if($group_datas['hotel_status']==0 or $group_datas['flight_status']==0 ):?>
+								<a class="btn btn-o btn-success" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+									title="Add Individual Details" href="<?php echo $this->url('tour', array('action'=>'addindividual','id'=>$id));?>">
+									<i class="fa fa-plus"></i> Add Individual Details
+								</a>
+								<?php endif;?>
+							</div>
+						</div>
+						<div class="space-6"></div>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive"><?php
+								    if(sizeof($individual_data) > 0):?>
+										<table class="table table-bordered table-hover" id="sample-table-1">
+											<thead>
+												<tr>
+													<th>Name</th>
+													<th>Gender</th>
+													<th>Nationality</th>
+													<th>Is Student</th>
+													<th>Passport </th>
+													<th>Action </th>
+												</tr>
+											</thead>
+											<tbody><?php
+												foreach($individual_data as $individual_datas):?>
+													<tr>
+														<td><?php echo $individual_datas['fname'].' '.$individual_datas['mname']. ' '.$individual_datas['lname']; ?></td>
+														<td><?php 
+															if($individual_datas['gender']==0):
+																echo 'Male';
+															else:
+																echo 'Female';
+															endif;?>
+														 </td>
+														<td><?php 
+															foreach($this->nationality_obj->get(array('id'=>$individual_datas['nationality'])) as $nationality):
+																echo $nationality['nationality'];
+															endforeach; ?>
+														</td>
+														<td><?php
+															if($individual_datas['is_student'] ==0):
+																echo 'Not Student';
+															else: 
+																echo 'Student';
+															endif;?>
+														</td>
+														<td><?php echo $individual_datas['passport']; ?></td>
+														<td><?php
+															if($group_datas['hotel_status']==0 or $group_datas['flight_status']==0 ):
+																echo $this->button(1, $individual_datas['id']);
+															else:?>
+																<span class='label label-success'>Read only </span><?php
+															endif;?>
+														</td>
+													</tr><?php 
+												endforeach;?>
+											</tbody>
+										</table><?php 
+									else: ?>
+										<div class="alert alert-info fade in">
+											Please add individual details</h2>
+										</div><?php 
+									endif;?>
+								</div>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="form-group">
+		 <?php if(sizeof($individual_data) > 0):?>
+			<a href="<?php echo $this->url('tour',array('action' => 'flight','id'=>$group_datas['id']));?>" class="btn btn-primary btn-o next-step btn-wide pull-right">
+				Next <i class="fa fa-arrow-circle-right"></i>
+			</a>
+		<?php endif; ?>
+	</div>
+	
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog modal-lg">
+		<div class="modal-content">
+		</div><!-- /.modal-content -->
+	</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+

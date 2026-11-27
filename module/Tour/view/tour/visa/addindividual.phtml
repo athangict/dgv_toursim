@@ -1,0 +1,222 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/addindividualAction
+ * 
+ */
+?>
+<style>
+	.input-error {
+    border: 1px solid red !important;
+}
+.error-message {
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+</style>
+<form method="post" id ="form" action="<?php echo $this->url('visa', array('action' => 'addindividual')); ?>"  enctype="multipart/form-data" >                 
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"><i class="fa fa-plus"></i> <b>Add Individual Details</b></h4> 
+    </div><!-- /modal-header -->
+    <div class="modal-body">
+		<input type="hidden" name="group_id" id="group_id" value="<?php echo $group_id;?>">
+		
+		<h5><strong><i>Personal Information</i></strong></h5> <hr style="border-top:1px solid #c1bdbd;margin-top:5px;margin-bottom:10px;">
+		<div class="row" >
+			<div class="form-group col-lg-4">
+				<label for="fname" class="control-label">First Name</i><span style="color:red;">*</span></label>
+				<input class="form-control" type="text" name="fname" id="fname" placeholder=" Enter first name"  />						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="mname" class="control-label">Middle Name</i><span> &nbsp; (Optional)</span></label>
+				<input class="form-control" type="text" name="mname" id="mname" placeholder=" Enter middle name" />						   
+			</div>
+			<div class="form-group col-lg-4"> 
+				<label for="lname" class="control-label">Last Name</i><span style="color:red;">*</span></label>
+				<input class="form-control" type="text" name="lname" id="lname" placeholder=" Enter last name" />						   
+			</div>						
+		</div> 
+		<div class="row">  
+			<div class="form-group col-lg-4">
+				<label for="email" class="control-label">Email</i><span style="color:red;">*</span></label>
+				<input class="form-control" type="text" name="email" id="email" placeholder=" Enter Email"  />						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="dob" class="control-label">Date Of Birth</i></label>	
+				<span class="block input-icon input-icon-right">
+					<div class="date input-group" id="dob" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+						<input class="form-control" name="dob" id="dob" type="text" placeholder="Choose  date"  >
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</span>
+			</div>
+			
+			<div class="form-group col-lg-4">
+				<label for="nationality_birth" class="control-label">Nationality</i><span style="color:red;">*</span></label>
+				<select class="form-control" name="nationality_birth" id="nationality_birth" data-placeholder="Select"  >
+					<option value=""></option><?php
+					foreach($nationality as $nationalitys):?>
+						<option value="<?php echo $nationalitys['id'];?>" >
+							<?php echo $nationalitys['nationality'];?>
+						</option><?php 
+					endforeach; ?>
+				</select>						   
+			</div>
+        </div> 
+		<div class="row">
+			<div class="form-group col-lg-4">
+				<label for="gender" class="control-label">Gender</i><span style="color:red;">*</span></label>
+				<select class="form-control" name="gender" id="gender" data-placeholder="Select"  >
+					<option value=""></option>
+					<option value="0"> Male</option>
+					<option value="1"> Female</option>
+				</select>						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="plc_of_birth" class="control-label">Country of residence</i><span style="color:red;">*</span></label>
+				<select class="form-control" name="plc_of_birth" id="plc_of_birth" data-placeholder="Select"  >
+					<option value="-1"></option><?php
+					foreach($country as $countrys):?>
+						<option value="<?php echo $countrys['id'];?>" >
+							<?php echo $countrys['name'];?>
+						</option><?php 
+					endforeach; ?>
+				</select>						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="city" class="control-label">City</i></label>
+				<div class="form-group">
+					<input id="city"type="text" name="city" class="form-control">
+			    </div>		   
+			</div>
+		</div> 
+		<div class="row">
+			<div class="form-group col-lg-4">
+				<label for="passport" class="control-label">Passport No</i></label>
+				<input class="form-control" type="text" name="passport" id="passport" placeholder=" Enter passport no." />						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="country_of_issue" class="control-label">Place of issue</i></label>
+				<select class="form-control" name="country_of_issue" id="country_of_issue" data-placeholder="Select"  >
+					<option value="-1"></option><?php
+					foreach($country as $countrys):?>
+						<option value="<?php echo $countrys['id'];?>" >
+							<?php echo $countrys['name'];?>
+						</option><?php 
+					endforeach; ?>
+				</select>						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="issue_date" class="control-label">Date of issue</i></label>	
+				<span class="block input-icon input-icon-right">
+					<div class="date input-group" id="issue_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+						<input class="form-control" name="issue_date" id="issue_date" type="text" placeholder="Choose  date"  >
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</span>
+			</div>
+		</div> 
+		<div class="row">
+			<div class="form-group col-lg-4">
+				<label for="expiry_date" class="control-label">Expiry Date</i></label>	
+				<span class="block input-icon input-icon-right">
+					<div class="date input-group" id="expiry_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+						<input class="form-control" name="expiry_date" id="expiry_date" type="text" placeholder="Choose  date"  >
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</span>
+			</div>
+			<div class="form-group col-lg-4" id="exclass">
+				<label for="document_type" class="control-label"> Type of passport</i></label>
+				<select class="form-control" name="document_type" id="document_type" data-placeholder="Select"  >
+					<option value="0">Ordinary</option>
+					<option value="1">Official</option>
+					<option value="2">Diplomatic</option>
+					<option value="3">UN Laissez-p.as</option>
+				</select>						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="entry" class="control-label">Entry Point</i></label>
+				<select class="form-control" name="entry" id="entry" data-placeholder="Select"  >
+					<option value="-1"></option>
+				<?php foreach($esector as $es):?>
+					<option value="<?php echo $es['id'];?>"><?php echo $es['sector'];?></option>
+					<?php endforeach;?>
+				</select>					   
+			</div>
+		</div>
+		<div class="row">
+			<div class="form-group col-lg-4">
+				<label for="exit" class="control-label">Exit Point</i></label>
+				<select class="form-control" name="exit" id="exit" data-placeholder="Select"  >
+					<option value="-1"></option>
+				<?php foreach($esector as $es):?>
+					<option value="<?php echo $es['id'];?>"><?php echo $es['sector'];?></option>
+					<?php endforeach;?>
+				</select>					   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="visit_bhutan" class="control-label">Is this your first visit to Bhutan?<span style="color:red;">*</span></label>
+				<div>
+					<label>
+						<input type="radio" name="visit_bhutan" value="0"> Yes
+					</label>
+					<label>
+						<input type="radio" name="visit_bhutan" value="1"> No
+					</label>
+				</div>  
+			</div>
+		</div>
+		</div>
+<br>
+    <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+	<button type="button" class="btn btn-warning" onclick="javascript:history.back();" ><i class="fa fa-times"></i> Cancel </button> 
+</form>
+<script type="text/javascript"> 	
+$(function() {
+
+	$('form select').chosen();
+	$('#dob').datepicker();	
+	$('#issue_date').datepicker();	
+	$('#expiry_date').datepicker();
+	$('#visa_fdate').datepicker();
+	$('#visa_tdate').datepicker();
+	
+	$('#form').submit(function(e) {
+        let isValid = true;
+        $('.error-message').remove(); // clear old errors
+        $('.input-error').removeClass('input-error'); // clear red borders
+
+        const requiredFields = [
+            { id: 'fname', msg: 'Please enter first name' },
+            { id: 'lname', msg: 'Please enter last name' },
+            { id: 'email', msg: 'Please enter email' },
+            { id: 'nationality_birth', msg: 'Please select nationality' },
+            { id: 'gender', msg: 'Please select gender' },
+            { id: 'plc_of_birth', msg: 'Please select country of residence' }
+        ];
+
+        requiredFields.forEach(function(field) {
+            let $input = $('#' + field.id);
+            let value = $input.val();
+
+            if (!value || value.trim() === '' || value === '-1') {
+                isValid = false;
+                $input.addClass('input-error');
+                if (!$input.next('.error-message').length) {
+                    $input.after('<div class="error-message">' + field.msg + '</div>');
+                }
+            }
+        });
+
+        if (!isValid) {
+            e.preventDefault(); // stop form from submitting
+            $('html, body').animate({ scrollTop: $('.input-error:first').offset().top - 100 }, 500);
+        }
+    });
+
+});
+</script>

@@ -1,0 +1,109 @@
+<?php  ini_set('max_execution_time', 300); //300 seconds = 5 minutes
+ $time_start = microtime(true);
+
+ ?>
+<?php 
+?>
+<div class="card">
+	<div class="card-header">
+		<div class="row">
+			<form method="post" action="<?php echo $this->url('profit', array('action' => 'profit')); ?>"  enctype="multipart/form-data" >    
+				<div class="form-group col-lg-2">
+					<label class="control-label" for="start_date">Start Date</label>
+					<div class="date input-group" id="start_date" data-date="<?php echo $data['start_date'];?>" data-date-format="yyyy-mm-dd" >
+						<input class="form-control span2" name="start_date" id="start_date" type="text" placeholder="Start Date" value="<?php echo $data['start_date'];?>"  required>
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</div>
+				<div class="form-group col-lg-2">
+					<label class="control-label" for="end_date">End Date</label>
+					<div class="date input-group" id="end_date" data-date="<?php echo $data['end_date'];?>" data-date-format="yyyy-mm-dd" >
+						<input class="form-control span2" name="end_date" id="end_date" type="text" placeholder="End Date" value="<?php echo $data['end_date'];?>"  required>
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</div>
+				<div class="form-group col-lg-2">
+					<label for="tourgroup" class="control-label">Tour Group</label>
+					<select class="form-control" id="tourgroup_name" name="tourgroup" data-placeholder="Select" required >
+							<option value="-1" <?php echo ($data['tourgroup'] == '-1')?'selected':'';?>>All</option><?php
+							foreach($tourGroup as $tourGroups):
+								$selected = ($data['tourgroup']==$tourGroups['id'])?'selected':'';?>
+								<option value="<?php echo $tourGroups['id']; ?>" <?php echo $selected?>>
+								<?php echo $tourGroups['name']; ?>
+								</option><?php
+							endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-1">
+					<label for="sub" class="control-label">Generate</label>
+					<button type="submit" class="btn btn-primary form-control" id="sub"><i class="fa fa-refresh"></i></button>
+				</div>
+			</form>
+		</div>
+	</div>
+		<div>
+			  <table class="table card-table text-nowrap" id="dataTables">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>Group Name</th>
+						<th>Costing Head</th>
+						<th>Revenue</th>
+						<th>Expense</th>
+						<th>Net($)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php $i = 1;$tot_re=0;$tot_ex=0;$tot_net=0;
+					$group = $this->group_obj->getGroupReport($data); 
+					
+					
+					foreach($group as $groups):
+					$exchange_rate=($groups['exchange_rate']!=0)?$groups['exchange_rate']:85;
+					$total=($groups['currency']==1)?$groups['total']/$exchange_rate:$groups['total'];
+					$net=$groups['amount_p']-$total;
+					?>
+						<tr>
+							<td><?php echo $i++; ?>  </td>
+							<td><?php echo $tourGroupObj->getColumn($groups['tm_tour_group_no_id'],'name'); ?>  </td>
+							<td><?php echo $costmasterObj->getColumn($groups['costing_master'],'name'); ?>  </td>
+							<td><?php echo number_format($groups['amount_p'], 2, '.', ','); ?>  </td>
+							<td><?php echo number_format($total, 2, '.', ','); ?>  </td>
+							<td><?php echo number_format($net, 2, '.', ','); ?>  </td>
+						</tr><?php $tot_re+=$groups['amount_p'];$tot_ex+=$total;$tot_net+=$net;
+					endforeach; ?>
+					<tr>
+						<td></td>
+						<td></td>
+						<td><b>Total</b></td>
+						<td><b><?php echo number_format($tot_re, 2, '.', ','); ?> </b></td>
+						<td><b><?php echo number_format($tot_ex, 2, '.', ','); ?> </b></td>
+						<td><b><?php echo  number_format($tot_net, 2, '.', ','); ?></b> </td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+<?php  $time_end = microtime(true);
+//$time = $time_end - $time_start;
+//echo 'Script took ',number_format($time,2,'.',''),' seconds'; ?>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#start_date').datepicker();
+		$('#end_date').datepicker();
+		$('#dataTables').DataTable({
+			"paging":   true,
+		});
+		$("tr[data-href]").each(function(){
+			$(this).find('td').not('td.action').each(function(){
+				$(this).css('cursor','pointer');
+				$(this).bind('click',function() {
+					window.document.location = $(this).closest('tr').attr("data-href");
+				});
+			});
+		});
+		var title_table = $('#year_name').val()+'_'+$('#tourgroup_name').val();
+		
+	} );
+</script>

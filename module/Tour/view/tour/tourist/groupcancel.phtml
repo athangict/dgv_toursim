@@ -1,0 +1,29 @@
+<?php
+/**
+ * View -- of Tour/TouristController/groupcancelAction
+ */
+?>
+
+<form method="post" action="<?php echo $this->url('tour', array('action' => 'groupcancel')); ?>" enctype="multipart/form-data">
+<input type="hidden"  name="id" value="<?php echo $id;?>" />
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    </div>  <!-- /modal-header -->
+	<div class="modal-body">                       
+		<div class="panel-body"> 
+			<div class="alert alert-info fade in" style="margin-top:10px;">
+				<span class="text-danger">Note:</span> The cancellation of group will freeze the application and  message will be notified to all, you may rewrite the default message and Send.
+				You can write down the cause of the cancellation.
+			</div><?php foreach($group_detail as $group_details);  //echo '<pre>'; print_r($group_details);	?>
+			<div class="form-group">
+				<label for="message" class="control-label">Message</label>
+				<textarea class="form-control" id="message" rows="6" name="message" placeholder=""><?php echo $group_details['group_name'];?> TG number <?php echo $group_details['tg_no']; ?> has been canceled.
+				</textarea>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+        <button type="submit" class="btn btn-danger"><i class="fa fa-check"></i> Group Cancellation </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Return </button> 
+    </div>	
+</form>

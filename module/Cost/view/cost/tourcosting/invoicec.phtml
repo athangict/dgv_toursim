@@ -1,0 +1,183 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+$this->headTitle($this->title);
+foreach($group as $groups); // This seems unusual — are you trying to get the last element?
+?>
+<?php echo $this->tabs_helper(array(3330,3363), $id); ?>
+
+<div class="widget widget-box">
+    <div class="widget-header">
+        <div class="widget-toolbar hidden-xs">
+            <div class="btn-list">
+                <span   title='PDF Print'> 
+                    <a class='btn btn-danger btn-xs'  data-toggle="modal" data-target="#client_invoice"id="print" >
+                        <i class="ace-icon fa fa-file-pdf-o bigger-120"></i> 
+                    </a>
+                </span>
+            </div> 
+        </div>
+    </div>
+    <div class="widget-body" >
+        <div class="widget-main padding-12">
+            <div id="report-print">
+                <div class="space-6"></div>
+                <div class="row">
+                    <?php if($groups['invoice_status']!=4): ?>
+                        <div class="col-md-12">
+                        <?php echo $this->button(6,$id,'','3415').' '. $this->button(6,$id,'','3416'); ?>
+                    </div>
+                    <?php endif; ?>
+                </div>
+                <div class="row" id="print-content">
+                    <div class="col-lg-12">
+                        <?php if(!empty($cost)){foreach($cost as $costs);
+                        $invoice=$costs['invoice'];
+                        $date=$costs['date'];
+                        $bill_to=$costs['bill_to'];
+                        $company=$costs['company'];
+                        $address=$costs['address'];
+                        $subject=$costs['subject'];
+                        }
+                        else{
+                        $invoice='';
+                        $date='';
+                        $bill_to='';
+                        $company='';
+                        $address='';
+                        $subject='';
+                        }?>
+                        <p class="bill">Invoice # <?php echo $invoice;?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Date <?php echo $date;?></p>
+        
+                            <p class="bill">Bill To<br><?php echo $bill_to.'<br>'.$company.'<br>'.$address.'<br>';?>Subject: <u><b><?php echo $subject;?></b></u></p>
+              
+                        <p class="bill">Tour date: <?php 
+                            $entimestamp = strtotime($groups['entry_date']);
+                            $enformattedDate = date('jS F', $entimestamp);
+                      
+
+                            $extimestamp = strtotime($groups['exit_date']);
+                            $exformattedDate = date('jS F', $extimestamp);
+                          
+                            echo $enformattedDate.' to '.$exformattedDate?></p>
+                        <table class="table table-bordered table-hover" >
+                            <thead >
+                                <tr style="background-color:#c4c3c2; ">
+                                    <th >Item Description</th>
+                                    <th >QTY/DAYS</th>
+                                    <th >Amount (USD)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php
+                                $i = 1;
+                                $tot = 0;
+                                foreach ($costings as $row):
+								if($row['costing_master']==5){$unit=' days';}elseif($row['costing_master']==10){$unit='%';}else{$unit=' times';}
+                                $amount=($row['costing_master']==10)?$row['percentage']:$row['no_nights'];?>
+                                    
+										<tr>
+                                            <td><?php echo ($row['costing_master']==5)?$this->subheadObj->getColumn($row['subhead'],'name').','.$costmasterObj->getColumn($row['costing_master'], 'name'):$costmasterObj->getColumn($row['costing_master'], 'name'); ?></td>
+                                            <td><?php echo '$ '.$row['amount'].' x '.$amount.$unit;?></td>
+                                            <td><?php echo '$ ' .$row['grand_tot'] .'/-'; ?></td>
+                                        </tr>
+                                    <?php $tot += $row['total'];
+                                endforeach; ?>
+                                <tr>
+                                    <td >Total Payable in USD </td>
+                                    <td ></td>
+                                    <td><?php echo '$ ' . $tot.'/-'; ?></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>Pls note our Payment Policy:</p>
+                        <ul style="list-style-type:circle;">
+                            <li>30% Advance Payment: A 30% advance payment is required to confirm the tour, due upon receipt of the tour confirmation letter.</li>
+                            <li>70% Balance Payment: The remaining 70% balance is due 3 months prior to the travel date.</li>
+                            <li>For tours booked within one month of the travel date, 100% payment is required at the time of booking to confirm the tour.</li>
+                        </ul>
+                        <p>Our cancellation policy:</p>
+                        <ul style="list-style-type:circle;">
+                            <li>10% of the total tour cost is non-refundable on all cancelled tours.</li>
+                            <li>If cancelled prior to 3 months, 90% of the total tour cost is refundable.</li>
+                            <li>If cancelled prior to 2 months, 60% of the total tour cost is refundable.</li>
+                            <li>If cancelled prior to 1 month, 40% of the total tour cost is refundable.</li>
+                            <li>If cancelled prior to 2 weeks, 20% of the total tour is refundable.</li>
+                            <li>If cancelled less than 2 weeks, No Refund.</li>
+                            <li>No Refund after arrival in Bhutan.</li>
+                            <li>Bank transfer fees will be deducted from the refund amount.</li>
+                            <li>Any cancellation fee or changes on air ticket will be subject to their airline’s policy.</li>
+                        </ul>
+                       
+                        <ol>
+                           <b> <li>Banking detail for payment transfer:</li></b>
+                            <p>To transfer money to Bhutan National Bank from any place outside Bhutan and India. Please request your bank to remit money through Bhutan National Bank ltd. Correspondent bank as follows</p>
+                                <table>
+                                    <tr>
+                                    <td>Bank Address (correspondent bank) :<br>
+                                            Standard Chartered Bank Ltd</td>
+                                            <td>: 1095 Avenue of The Americas<br>
+                                                : New york, NY 10036<br>
+                                                : Swift Code: SCBLUS33<br>
+                                                : CHIPS ABA: 0256<br>
+                                                : FED ABA: 026002561</td>
+                            </tr>
+                              <tr>
+                                    <td>Beneficiary Bank :</td>
+                                            <td>: Bhutan National Bank,<br>
+                                    : P.O Box 439<br>
+                                    : GPO Building Chang Lam, Thimphu<br>
+                                    : SWIFT Code: BNBTBTBT</td>
+                            </tr>
+                             <tr>
+                                    <td>Beneficiary/Ultimate Beneficiary account no</td>
+                                            <td>: Bhutan National Bank,
+                                   640138011<br>
+                                : Dheyma Travels</td>
+                            </tr>
+                            </table>
+                            <b> <li>For crypto payment with Binance app please use the below QR code.</li></b><br>
+                       
+                        <img  height='200' width='150' src="<?php echo $this->basePath() . '/images/dheyma_qr.jpg' ?>"><br>
+                        
+                        </ol>
+                    </div> <!-- close col-lg-12 (table) -->
+                    <table>
+                        <tr>
+                          
+                        <td style="width:150px;" class="qr">Should you need any <br>reach the undersigned,<br><br><br><br>Thanking you,<br><br>Mrs. Pema Choki</td>
+                       <td style="width:100px;">
+                        <img height="100" width="100" src="<?php echo $this->basePath() . '/images/seal.jpg' ?>" />
+                        <td  style="width:400px;">additional information please feel free to</td>
+                            </tr>
+                            </table>
+                </div> <!-- close row (table) -->           
+            </div> <!-- close report-print -->
+        </div> <!-- close widget-main -->
+    </div> <!-- close widget-body -->
+</div> <!-- close widget-box -->
+
+<div class="space-6"></div>
+<div class="row">
+    <?php if($groups['invoice_status']!=4): ?>
+    <div class="col-md-12">
+        <?php echo $this->button(2, $id); ?>
+    </div>
+    <?php endif; ?>
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function(){
+        $('#print').gentcpdf({
+            content: '#print-content',
+            src: "<?php echo $this->url('print', array('action' => 'index')); ?>",
+            orentation: "P",
+            size: 'A4',
+        });
+    });
+</script>

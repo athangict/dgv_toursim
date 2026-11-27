@@ -1,0 +1,48 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/addtransactionAction
+ * 
+ */
+ foreach($esec as $esecs):
+		extract($esecs);
+	endforeach;
+?>
+
+<form method="post" action="<?php echo $this->url('visa', array('action' => 'editentrysec')); ?>" enctype="multipart/form-data">
+<input type="hidden" name="id"  value="<?php echo $esecs['id'];?>">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Entry Sector </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div  class="form-group">
+					<label for="sector" class="control-label">Sector</label>
+					<input class="form-control" type="text" name="sector" id="sector"  value="<?php echo $esecs['sector']; ?>"   required />
+				</div>
+				<div class="form-group">
+					<label for="mode" class="control-label">Mode</label>
+					<select class="form-control" type="text" name="mode"   required >
+						<?php $selected = ($esecs['mode']==2)?'selected':'';?>
+						<?php $selected1 = ($esecs['mode']==1)?'selected':'';?>
+						<option value="2"<?php echo $selected; ?>> Land</option>
+						<option value="1"<?php echo $selected1; ?>>Air</option>
+				   </select>	
+				</div>
+			</div>
+		</div>
+	</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		
+	});
+</script>

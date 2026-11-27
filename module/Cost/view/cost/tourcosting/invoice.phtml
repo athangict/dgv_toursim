@@ -1,0 +1,136 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+  foreach($group as $groups);
+   echo $this->tabs_helper(array(3330,3362,3363),$id);
+?>
+
+<div class="widget-body">
+	<div class="widget-main padding-24">
+		<div class="row" id="convert-tb0">
+			<div class="col-lg-4" id="convert-tb1">
+					<ul class="list-unstyled spaced">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $groups['group_name']; ?> </b>
+						</li>
+						
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $groups['tg_no']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-4" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Transaction Type:</b> &nbsp;<b class="blue"><?php echo $this->trans_obj->getColumn($groups['tm_transaction_id'],'transaction');?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax:</b> &nbsp;<b class="blue"><?php echo $groups['pax']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-4" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Nights:</b> &nbsp;<b class="blue"><?php echo $groups['no_of_nights'];?></b>
+						</li>
+						<!-- <li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax:</b> &nbsp;<b class="blue"><?php echo $groups['pax']; ?></b>
+						</li> -->
+					</ul>
+				</div>
+		</div>
+	</div>
+</div>
+<div class="space-6"></div>
+
+<fieldset>
+	<legend>
+		Invoice Details
+	</legend>
+	<div class="space-6"></div>
+	<form method="post" id ="form" action="<?php echo $this->url('cost', array('action' => 'sendfinance')); ?>"  enctype="multipart/form-data">
+		<input type="hidden" name="id" id="id" value="<?php echo $id;?>">	
+		<div class="row">
+			<div class="form-group col-lg-3">
+				<label for="billing_date" class="control-label">Date</label>
+				<div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd">
+					<input class="form-control span2" name="date" id="date" type="text" placeholder="Date" value="<?php echo date('Y-m-d'); ?>" readonly required>
+					<span class="input-group-addon add-on"><i class="fa fa-calendar"></i> </span>
+				</div>
+			</div>
+			<div class="col-md-12">
+				<table class="table table-bordered table-hover" id="cost_field">
+					<thead>
+						<tr>
+							<th>select</th>
+							<th>Cost Name</th>
+							<th>Quantity</th>
+							<th>No. of Nights</th>
+							<th>Currency</th>
+							<th>Exchange Rate</th>
+							<th>Rate</th>
+							<th>Total</th>
+							<th>Remarks</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+						$i=1;$tot=0;
+						foreach($costings as $row): ?>
+							<tr>
+								<td><?php if($row['status']!=4):?><input type="checkbox" id="cost_id" name="cost_id[]" value="<?php echo $row['id'];?>"><?php else: echo '';endif;?></td>
+								 <td><?php echo ($row['costing_master']==5)?$this->subheadObj->getColumn($row['subhead'],'name').','.$costmasterObj->getColumn($row['costing_master'], 'name'):$costmasterObj->getColumn($row['costing_master'], 'name'); ?></td>
+								<td><?php echo $row['unit'];?></td>
+								<td><?php echo $row['no_nights'];?></td>
+								<td> <?php echo $currenciesObj->getCOlumn($row['currency'],'code');?></td>
+								<td><?php echo $row['exchange_rate'];?></td>
+								<td><?php echo $row['amount'];?></td>
+								<td><?php echo $row['total'];?></td>
+								<td> <?php echo $row['remarks'];?></td>
+							  
+							</tr><?php $tot+=$row['total'];
+						endforeach; ?>
+						<tr>
+							<td></td>
+							<td></td>
+							<td></td>
+							<td></td>
+							<td></td>
+							<td></td>
+							<td><b>Total</b></td>
+							<td><b><?php echo $tot;?></b></td>
+							<td> </td>
+							
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		<div class="form-group col-lg-12">
+			<label for="remark" class="control-label">Remarks</label>
+				<input class="form-control" name="remark" id="remark" type="text" placeholder="Enter Remark"  >
+		</div>
+	</div>
+	<div class="row"> 	
+		<div class="col-lg-9"> 
+		
+		<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Send to Finance </button>		
+		</div>
+	</div>
+	
+	</form>
+	<div class="space-12"></div>
+</fieldset>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script type="text/javascript">	 
+	$('document').ready(function(){
+		$('#date').datepicker();
+});   
+
+</script>

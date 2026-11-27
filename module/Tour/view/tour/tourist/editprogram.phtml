@@ -1,0 +1,175 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/programAction
+ * 
+ */
+$this->headTitle($title);
+foreach($group_data as $group_datas):
+    extract($group_datas);
+endforeach;
+foreach($program_data as $rows);
+
+?>
+
+<form id="#form" method="post" action="<?php echo $this->url('tour', array('action' => 'editprogram','id'=>$rows['id'])); ?>" enctype="multipart/form-data">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="ace-icon fa fa-plus-square-o"></i> <?php echo $this->title; ?></h4>
+    </div>     
+    <div class="modal-body">    
+		<div class="panel panel-default">                       
+			<div class="panel-body">
+				<div class="form-group">
+				<input name="group" id="group" type="hidden"" value="<?php echo $rows['app_group_id']; ?>" >	
+					<label for="description" class="control-label">Date</i></label>
+					<span class="block input-icon input-icon-right">
+						<div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+							<input class="form-control" name="date" id="date" type="text" placeholder="Select date" value="<?php if($rows['date'] != '0000-00-00') echo $rows['date'];else{echo date('Y-m-d');} ?>" readonly >
+							<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+						</div>
+					</span>				   
+				</div>
+				<div class="form-group">
+					<label for="description" class="control-label">Activity</i></label>
+					<select multiple="" class="form-control" name="activity[]" id="activity" data-placeholder="Select" required >
+					<?php $act_array = explode(',',$rows['activity']);
+						$activitiesMap = [];
+							foreach ($Activities as $activity) {
+								$activitiesMap[$activity['id']] = $activity;
+							}
+							// First, selected in original order
+							foreach ($act_array as $act_id) {
+								if (!isset($activitiesMap[$act_id])) continue;
+								$activity = $activitiesMap[$act_id];
+								?>
+								<option value="<?php echo $activity['id']; ?>" selected>
+									<?php echo $activity['name']; ?>
+								</option>
+							<?php } ?>
+
+							<!-- Then, unselected options -->
+							<?php
+							foreach ($Activities as $activity) {
+								if (in_array($activity['id'], $act_array)) continue;
+								?>
+								<option value="<?php echo $activity['id']; ?>">
+									<?php echo $activity['name']; ?>
+								</option>
+							<?php } ?>
+					</select>			   
+				</div>
+				<input type="hidden" name="activity_ordered" id="activity_ordered">
+				 <div class="form-group">
+					<label for="act_name" class="control-label">Activity Name </i></label>
+					<input class="form-control" type="text" name="act_name" id="act_name" value="<?php echo $rows['act_name']; ?>">				   
+				</div>
+				<div class="form-group">
+					<label for="description" class="control-label">Location</i></label>
+					<label for="place" class="control-label">Place</label>
+					<select multiple="" class="form-control" name="place[]" id="place" data-placeholder="Select" required >
+					<?php $dzo_array = explode(',',$rows['dzongkhag']);
+							foreach($dzong as $dzongs): ?>
+							<option value="<?php echo $dzongs['id']; ?>" <?php echo (in_array($dzongs['id'],$dzo_array))?'selected':'';?>>
+								<?php echo $dzongs['district']; ?>
+							</option><?php 
+						endforeach; ?>
+					</select>				   
+				</div>
+				<div class="form-group">
+					<label for="description" class="control-label">Remarks</i></label>
+					<input class="form-control" name="remarks[]" id="remarks" type="text" placeholder="Enter remarks" value="<?php echo $rows['remarks']; ?>" >			   
+				</div>
+			</div>
+		</div>
+	</div>  
+	<div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>  
+            
+
+<script>
+$(function(){
+	$('select').chosen();
+	$('.date').datepicker();
+	const activitySelect = document.getElementById("activity");
+    const hiddenInput = document.getElementById("activity_ordered");
+    let selectedOrder = [];
+
+    $('#activity').on('change', function(){
+        act=$(this).val();
+        other=0;
+
+        // Update the selection order
+        Array.from(activitySelect.options).forEach(option => {
+            if (option.selected && !selectedOrder.includes(option.value)) {
+                selectedOrder.push(option.value);
+            } else if (!option.selected && selectedOrder.includes(option.value)) {
+                const index = selectedOrder.indexOf(option.value);
+                if (index > -1) selectedOrder.splice(index, 1);
+            }
+        });
+
+        hiddenInput.value = selectedOrder.join(',');
+
+        if(act!=null){
+            for(let i=0;i<act.length;i++){
+                if(act[i]==2){
+                    other=1;
+                    break;
+                } else {
+                    other=0;
+                }
+            }
+            if(other==1){
+                $('#act_name').show();
+            } else {
+                $('#act_name').hide();
+            }
+        }
+    });
+
+    // 💡 Ensure it's updated before submission
+    $('#itemForm').on('submit', function() {
+        hiddenInput.value = selectedOrder.join(',');
+    });
+
+    // FormValidation setup (unchanged)
+    const fv = FormValidation.formValidation(document.getElementById('itemForm'), {
+        fields: {
+            'activity[]': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select at least one activity.'
+                    }
+                }
+            },
+            'place[]': {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select at least one Place.'
+                    }
+                }
+            },
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap3: new FormValidation.plugins.Bootstrap3(),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+        },
+    }).on('core.element.validated', function (e) {
+        if (e.valid) {
+            $('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+            $('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+        } else {
+            $('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+            $('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+        }
+    });
+	
+});
+</script>
+

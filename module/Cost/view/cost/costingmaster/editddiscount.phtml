@@ -1,0 +1,83 @@
+<?php
+/**
+ * View -- of Cost/CostingmasterController/editndtAction
+ */
+	foreach($duration_discount as $duration_discounts):
+		extract($duration_discounts);
+	endforeach;
+?>
+<form method="post" action="<?php echo $this->url('mas', array('action' => 'editddiscount')); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Duration Discount </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">
+				<input class="form-control" type="hidden" name="id"   value="<?php echo $duration_discounts['id']?>"  required />
+				<div class="row">
+					<div  class="form-group col-lg-4" >
+						<label for="discount" class="control-label">Discount</label>
+						<input class="form-control" type="text" name="discount" id="discount"  value="<?php echo $duration_discounts['discount']?>"  required />
+					</div>
+					<div  class="form-group col-lg-4">
+						<label for="percent" class="control-label">percent</label>
+						<input class="form-control" type="text" name="percent" id="percent"  value="<?php echo $duration_discounts['percent']?>"  required />
+					</div>
+					<div  class="form-group col-lg-4">
+						<label for="source" class="control-label">source</label>
+						<input class="form-control" type="text" name="source" id="source"   value="<?php echo $duration_discounts['source']?>"  required />
+					</div>
+				</div>
+				<div class="row">
+					<div  class="form-group col-lg-4">
+						<label for="operator" class="control-label">Operator</label>
+						<input type="text" placeholder="select" class="form-control" name="operator" id="operator" value="<?php echo $duration_discounts['operator']?>"  required />
+					</div>
+					<div  class="form-group col-lg-4">
+						<label for="night" class="control-label">Nights</label>
+						<input class="form-control" type="text" name="night" id="night"  value="<?php echo $duration_discounts['night']?>"  required />
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+	
+			$.post(
+				"<?php echo $this->url('cost', ['action'=>'getcode']); ?>",
+				{
+					code: $(this).val()
+				},
+				function(data){
+					console.log(data);
+					$('#exsector').html(data.exsector);
+					$('#exsector').trigger('chosen:updated');
+				},'json'
+			);
+		});
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				activity_type_id: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						
+					}
+				},
+				
+				
+			}
+		});
+	});
+</script>

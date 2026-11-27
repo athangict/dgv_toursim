@@ -1,0 +1,206 @@
+<?php
+/**
+ * 
+ * View -- of Tour/HotelController/addongoinghotelAction
+ * 
+ */
+
+	foreach($transport_data as $transport_datas);
+?>
+ <style>
+	 .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<div class="row">
+	<div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+            	<h5 class="widget-title lighter smaller">
+				Edit Transport
+				</h5>
+            </div>
+			<div class="widget-body">
+				<div class="widget-main">
+					<form method="post" action="<?php echo $this->url('trans', array('action' => 'editgrouptransport')); ?>" enctype="multipart/form-data">  
+						<input type="hidden" name="id" id="id" value="<?php echo $transport_datas['id'];?>">
+						<input type="hidden" name="group_id" id="group_id" value="<?php echo $transport_datas['app_group_id'];?>">
+						<div class="row">
+							<div class="form-group col-lg-3">
+								<label for="fdate" class="control-label">From Date</label>
+								<span class="block input-icon input-icon-right">
+									<div class="date input-group" id="fdate" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control" name="fdate" id="fdate" type="text" value="<?php echo $transport_datas['fdate']; ?>"  placeholder="Choose date"  required>
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+								</div>
+								</span>
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="tdate" class="control-label">To Date</label>
+								<span class="block input-icon input-icon-right">
+									<div class="date input-group" id="tdate" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+										<input class="form-control" name="tdate" id="tdate" type="text" value="<?php echo $transport_datas['tdate']; ?>"  placeholder="Choose date"  required>
+										<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+								</div>
+								</span>
+							</div>
+						
+							
+							<div class="form-group col-lg-3">
+								<label for="driver" class="control-label">Driver</i></label>
+									<select type="text" class="form-control" id="driver" name="driver"  required>
+										<option value=""></option>
+										<?php foreach($driver as $drivers):?>
+										<option value="<?php echo $drivers['id']; ?>" <?php echo ($drivers['id']==$transport_datas['driver'])?'selected':'';?>>
+										<?php echo $drivers['fname'].' '.$drivers['mname'].' '.$drivers['lname']; ?>
+										</option><?php 
+									endforeach; ?>
+								</select>							   
+							</div>
+							<div class="form-group col-lg-3">
+							<label for="contact" class="control-label">Contact</label>
+							<input class="form-control" type="text" name="contact" value="<?php echo $transport_datas['contact']; ?>"  />
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="dri_type" class="control-label">Driver Type</i></label>
+									<select class="form-control" type="text" name="dri_type"   required >
+									<?php $selected = ($edit_trans['dri_type']==1)?'selected':'';?>
+									<?php $selected1 = ($edit_trans['dri_type']==0)?'selected':'';?>
+									<option value="1"<?php echo $selected; ?>> Inhouse</option>
+									<option value="0"<?php echo $selected1; ?>>Hired</option>
+								</select>							   
+							</div>
+							<div class="form-group col-lg-3">
+									<label for="vec_type" class="control-label">Vehicle Type</i></label>
+										<select  class="form-control " name="vec_type" id="vec_type" data-placeholder="Select"  >
+											<option value=""></option><?php 
+											foreach($vect as $vects): ?>
+											<option value="<?php echo $vects['id']; ?>" <?php echo ($vects['id']==$transport_datas['vec_type'])?'selected':'';?>>
+												<?php echo $vects['vec_type']; ?>
+											</option><?php 
+											endforeach; ?>
+										</select>				   
+								</div>
+								<div class="form-group col-lg-3">
+									<label for="vehicle" class="control-label">Vehicle</i><span style="color:red;">*</span></label>
+										<!-- <select class="form-control " name="vehicle" id="vehicle" data-placeholder="Select"  >
+											<option value=""></option>
+										</select>	 -->
+										<select  class="form-control " name="vehicle" id="vehicle" data-placeholder="Select"  >
+											<option value=""></option><?php 
+											foreach($vehiclee as $vehicles): ?>
+											<option value="<?php echo $vehicles['id']; ?>" <?php echo ($vehicles['id']==$transport_datas['vehicle'])?'selected':'';?>>
+												<?php echo $vehicles['name']; ?>
+											</option><?php 
+											endforeach; ?>
+										</select>			   
+								</div>
+							<div class="form-group col-lg-3">
+								<label for="km" class="control-label">Km</label>
+								<input class="form-control" type="text" name="km" value="<?php echo $transport_datas['km']; ?>"  />
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="rate" class="control-label">Rate</label>
+								<input class="form-control" type="text" name="rate" value="<?php echo $transport_datas['rate']; ?>"  />
+							</div>
+							<div class="form-group col-lg-3">
+									<label for="rate" class="control-label">Rate for Client</i><span style="color:red;">*</span></label>
+									<input  type="text" class="form-control"  name="rate_client" id="rate_client" value="<?php echo $transport_datas['rate_client']; ?>" placeholder="Enter rate for client" >
+								</div>
+						</div>
+						<br/>
+						<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+						<button type="button" class="btn btn-warning" onclick="javascript:history.back();" ><i class="fa fa-times"></i> Cancel </button> 
+					</form>
+				</div>
+			</div>
+    	</div> 
+	</div>
+</div> 
+<script>
+$(function(){
+    $('select').chosen();
+    $('.date').datepicker();
+
+    // Fetch vehicle options based on driver type and vehicle type
+    $('#dri_type,#vec_type').on('change', function(){
+        $.post(
+            "<?php echo $this->url('trans', array('action' => 'getvehicle')); ?>",
+            {
+                drivertype_id: $('#dri_type').val(),
+                vectypeId: $('#vec_type').val(),
+            },
+            function(data){
+                console.log(data);
+                $("#vehicle").html(data.vec);	
+                $("#vehicle").trigger('chosen:updated');
+            },
+            'json'
+        );	
+    });
+
+    // Auto-fill contact based on driver selection
+    $('#driver').on('change', function(){
+        $.post(
+            "<?php echo $this->url('trans', array('action' => 'getcontact')); ?>",
+            {
+                driver_id: $(this).val(),
+            },
+            function(data){
+                console.log(data);
+                $("#contact").val(data.contact);
+            },
+            'json'
+        );	
+    });
+
+    // Auto-calculate rate when vehicle is selected
+    $('#vehicle').on('change', function(){
+        $.post(
+            "<?php echo $this->url('trans', array('action' => 'getrate')); ?>",
+            {
+                rateId: $(this).val(),
+            },
+            function(data){
+                console.log(data);
+                const ratePerDay = parseFloat(data.rate);
+                const km = parseFloat($('#km').val());
+
+                if (!isNaN(km) && km > 0) {
+                    let finalRate = 0;
+                    if (km > 100) {
+                        finalRate = (ratePerDay / 100) * km;
+                    } else {
+                        finalRate = ratePerDay;
+                    }
+                    $('#rate').val(finalRate.toFixed(2));
+                } else {
+                    // KM not entered yet, just display base rate
+                    $('#rate').val(ratePerDay.toFixed(2));
+                }
+
+                // Store base rate in a data attribute for later use
+                $('#rate').data('base-rate', ratePerDay);
+            },
+            'json'
+        );	
+    });
+
+    // Recalculate rate when KM is changed
+    $('#km').on('input', function() {
+        const km = parseFloat($(this).val());
+        const ratePerDay = parseFloat($('#rate').data('base-rate'));
+
+        if (!isNaN(km) && !isNaN(ratePerDay)) {
+            let finalRate = 0;
+            if (km > 100) {
+                finalRate = (ratePerDay / 100) * km;
+            } else {
+                finalRate = ratePerDay;
+            }
+            $('#rate').val(finalRate.toFixed(2));
+        }
+    });
+});
+
+</script>

@@ -1,0 +1,150 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/addtransactionAction
+ * 
+ */
+?>
+
+<form id="form" method="post" action="<?php echo $this->url('hotel', array('action' => 'addhotel')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Hotel </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div class="form-group col-lg-4">
+					<label for="hotel_name" class="control-label">Hotel Name<span style="color:red;">*</span></label>
+					<input class="form-control" type="text" name="hotel_name"  placeholder="Enter Hotel Name"   />
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="location" class="control-label">Location</label>
+					<input class="form-control" type="text" name="location"  placeholder="Enter Hotel Location"   />
+				</div>
+				<div  class="form-group col-lg-4">
+					<label for="dzongkhag_id" class="control-label">Dzongkhag<span style="color:red;">*</span></label>
+					<select class="form-control " name="dzongkhag_id" id="dzongkhag_id" data-placeholder="Select"  >
+						<option value=""></option><?php 
+						foreach($district as $dzos): ?>
+						<option value="<?php echo $dzos['id']; ?>">
+							<?php echo $dzos['district']; ?>
+						</option><?php 
+						endforeach; ?>
+					</select>
+				</div>
+				
+				<div class="form-group col-lg-4">
+					<label for="category_id" class="control-label">Category<span style="color:red;">*</span></label>
+					<select class="form-control " name="category_id" id="category_id" data-placeholder="Select" >
+						<option value=""></option><?php 
+						foreach($cat as $cats): ?>
+						<option value="<?php echo $cats['id']; ?>">
+							<?php echo $cats['category']; ?>
+						</option><?php 
+						endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="status" class="control-label">Status of Operation</label>
+					<select class="form-control" name="status" id="status" data-placeholder="Select"  >
+							<option value=""></option>
+							<option value="1" selected>Active</option>
+							<option value="0">Inactive</option>
+							
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="meal" class="control-label">Meal Plan</label>
+					<select class="form-control" name="meal" id="meal" data-placeholder="Select"  >
+							<option value=""></option>
+							<?php foreach($meal as $meals):?>
+								<option value="<?php echo $meals['id'];?>"><?php echo $meals['meal'];?>
+							<?php endforeach;?>
+							
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="capacity" class="control-label">Occupancy Capacity</label>
+					<input class="form-control" type="text" name="capacity"  placeholder="Enter Occupancy Capacity"  />
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="phone" class="control-label">Contact No<span style="color:red;">*</span></label>
+					<input class="form-control" type="number" name="phone"  placeholder="Enter Phone"   />
+				</div>
+			</div>
+		</div>
+	</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>
+	</form>
+	 <script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		const fv = FormValidation.formValidation(document.getElementById('form'), {
+		fields: {
+			'hotel_name': {
+				validators: {
+					notEmpty: {
+						message: 'Please Enter Hotel Name.'
+					}
+				}
+			},
+			/*'location': {
+				validators: {
+					notEmpty: {
+						message: 'Please select location.'
+					}
+				}
+			},*/
+			'dzongkhag_id': {
+				validators: {
+					notEmpty: {
+						message: 'Please select dzongkhag.'
+					}
+				}
+			},
+			'subhead': {
+				validators: {
+					notEmpty: {
+						message: 'Please select party.'
+					}
+				}
+			},
+			'phone': {
+				validators: {
+					notEmpty: {
+						message: 'Please enter contact No.'
+					}
+				}
+			},
+			'category_id': {
+				validators: {
+					notEmpty: {
+						message: 'Please select Category.'
+					}
+				}
+			},
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	});
+</script> 
+

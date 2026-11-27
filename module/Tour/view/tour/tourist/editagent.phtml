@@ -1,0 +1,130 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/addtransactionAction
+ * 
+ */
+ //print_r($agent);
+  foreach($agent as $agents):
+		extract($agents);
+	endforeach;
+?>
+ <style>
+	 .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<form method="post" id="#form" action="<?php echo $this->url('tour', array('action' => 'editagent','id'=>$id)); ?>" enctype="multipart/form-data">
+<input type="hidden" name="id"  value="<?php echo $agents['id'];?>">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Agent </h4>
+    </div> <!-- /modal-header -->
+	<div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div  class="form-group col-lg-6">
+					<label for="aname" class="control-label">Acroname</label>
+					<input class="form-control" type="text" name="aname" id="aname" placeholder="Enter acroname of agent" value="<?php echo $aname;?>"  />
+				</div>
+				<div class="form-group col-lg-6">
+					<label for="country" class="control-label">Country</label>
+					<select class="form-control" name="country" id="country" data-placeholder="Select"  >
+						<option value=""></option><?php
+						foreach($countrys as $country):?>
+							<option value="<?php echo $country['id'];?>" <?php echo ($country['id']==$country)?'selected':'';?>>
+								<?php echo $country['name'];?>
+							</option><?php endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-6">
+					<label for="c_person" class="control-label">Contact Person</label>
+					<input class="form-control" type="text" name="c_person"  value="<?php echo $c_person;?>"  />
+				</div>
+				<div class="form-group col-lg-6">
+					<label for="phone" class="control-label">Contact Number</label>
+					<input class="form-control" type="text" name="phone" id="phone"  value="<?php echo $phone;?>" />
+				</div>
+				<div class="form-group col-lg-6">
+					<label for="email" class="control-label">Email</label>
+					<input class="form-control" type="text" name="email" id="email"  value="<?php echo $email;?>"  />
+				</div>
+				<div class="form-group col-lg-6">
+					<label for="partnership" class="control-label">Date of Partnership</label>
+					<span class="block input-icon input-icon-right">
+						<div class="date input-group" id="partnership" data-date="<?php echo date('d-m-Y');?>" data-date-format="dd-mm-yyyy" >
+							<input class="form-control" name="partnership" id="partnership" type="text" placeholder="Choose  date" value="<?php echo $partnership;?>" >
+							<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+						</div>
+					</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('#partnership').datepicker();	
+		const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			aname: {
+				validators: {
+					notEmpty: {
+						message: 'Please Enter Acroname.'
+					}
+				}
+			},
+			country: {
+				validators: {
+					notEmpty: {
+						message: 'Please select Country.'
+					}
+				}
+			},
+			aname: {
+				validators: {
+					notEmpty: {
+						message: 'Please Enter Acroname.'
+					}
+				}
+			},
+			c_person: {
+				validators: {
+					notEmpty: {
+						message: 'Please Enter Contact Person.'
+					}
+				}
+			},
+			email: {
+				validators: {
+					notEmpty: {
+						message: 'Please Enter Email.'
+					}
+				}
+			},
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+		
+	});
+</script>

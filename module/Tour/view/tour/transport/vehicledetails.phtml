@@ -1,0 +1,76 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/guidetypeAction
+ * 
+ */
+	$this->headTitle($this->title);
+?>
+<?php echo $this->tabs_helper(array(3293,3296,3302)); ?>
+<div class="card">
+    <div class="card-header">
+        <div class="btn-group pull-right">
+            <?php echo $this->button(2);?>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table card-table text-nowrap" id="dataTables">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Vehicle Name</th>
+                    <th>Hiring Agencies</th>
+                    <th>Vehicle Type</th>
+                    <th>Capacity</th>
+					<th>Rate</th>
+					  <!--<th>Km</th> -->
+                     <!-- <th>AC</th>
+                    <th>Model</th> -->
+                    <?php if($this->button(1)!=""):?>
+                    <th class="no-sort no-printpdf">Action</th>
+                    <?php endif;?>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+					$i=1;
+					foreach ($this->vehicledtl as $vehicledtls):?>
+                 <tr>
+                    <td><b><?php echo $i++; ?></b></td>
+                    <td><b><?php echo $vehicledtls['name']; ?></b></td>
+                     <!-- <td><b><?php //echo $this->ownerObj->getColumn($vehicledtls['oname'],'name'); ?></b></td> -->
+					<td>
+                        <?php if($vehicledtls['hiring_agency'] == 1): ?>
+                            <span>Inhouse</span> 
+                            <?php else: ?>
+                            <span>Hired</span>
+                            <?php endif; ?>
+                    </td>
+                    <td><b> <?php echo $this->vect_obj->getColumn($vehicledtls['tm_vec_type_id'],'vec_type'); ?></b></td>
+                    <td><b><?php echo $vehicledtls['capacity']; ?></b></td>
+                     <!-- <td><b><?php //echo $vehicledtls['vehicle_no']; ?></b></td>
+                    <td><b><?php //echo ($vehicledtls['ac']==0)?'No':'Yes'; ?></b></td>-->
+                    <td><b><?php echo $vehicledtls['rate']; ?></b></td> 
+					 <!-- <td><b><?php echo $vehicledtls['km']; ?></b></td> -->
+                    <?php if($this->button(1)!=""):?>
+                    <td><b><?php echo $this->button(1, $vehicledtls['id']);?></td>
+                    <?php endif;?>
+                </tr><?php  
+					endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+$('document').ready(function() {
+    $('#dataTables').DataTable({
+        "paging": true,
+    });
+});
+</script>

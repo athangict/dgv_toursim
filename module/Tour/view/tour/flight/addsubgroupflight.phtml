@@ -1,0 +1,83 @@
+<?php
+/**
+ * 
+ * View -- of Tour/FlightController/addongoingexitflightAction
+ * 
+ */
+foreach ($subflight as $subflights):
+endforeach;
+?>
+ 
+<form method="post" action="<?php echo $this->url('flight', array('action' => 'addsubgroupflight')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Subgroup Exit Reservation</h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<input type="hidden" name="groupid" id="groupid" value="<?php echo $group_id;?>">
+				<div class="row">
+					<div class="form-group col-lg-6">
+						<label for="fname" class="control-label">Flight Name</label>
+						<select class="form-control" name="fname" id="fname" data-placeholder="Select" required >
+							<option value=""></option><?php
+							foreach($flight_name as $flight_names): ?>
+							<option value="<?php echo $flight_names['id']; ?>">
+								<?php echo $flight_names['flight_name']; ?>
+							</option><?php 
+							endforeach; ?>
+						</select>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="to_date" class="control-label"> Date</label>
+						<div class="date input-group" id="to_date" data-date="" data-date-format="d M yyyy" >
+							<input class="form-control span2" name="to_date" id="to_date" type="text" placeholder="entry date" value="<?php echo date('d M Y', strtotime($subflights['to_date'])); ?>"  required />
+							<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+						</div>
+					</div>
+				<!--	<div class="form-group col-lg-6">
+						<label for="ftime" class="control-label">Time</label>
+						<div class="form-group">
+							<input class="form-control" type="time" name="ftime" id="ftime" placeholder=" Enter time" />
+						</div>
+					</div>-->
+					<div class="form-group col-lg-6">
+						<label for="flight_no" class="control-label">Flight No.</label>
+						<div class="form-group">
+							<input type="text" name="flight_no" class="form-control limited">
+						</div>
+					</div>
+					<div class="form-group col-lg-6" id="select">
+						<label for="res" class="control-label">Reservation</label>
+						<select class="form-control" name="res" id="res" data-placeholder="Select"  >
+							<option value=""></option>
+							<option value="1">Reserved</option>
+							<option value="0">Unreserved</option>
+						</select>
+					</div>
+					 
+				</div>
+			
+				<div class="row">
+					<div class="form-group col-lg-12">
+						<label for="remarks" class="control-label">Remarks</label>
+						<div class="form-group">
+							<textarea maxlength="500" name="remarks" class="form-control limited"></textarea>
+						</div>
+					</div>
+				</div>	
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+	});
+</script>

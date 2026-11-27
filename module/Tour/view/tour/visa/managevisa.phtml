@@ -1,0 +1,242 @@
+<?php 
+/**
+ * 
+ * View -- of Tour/VisaController/manageinterAction
+ * 
+ */
+	$this->headTitle($title);
+?>
+<?php
+	foreach($group_data as $group_datas):
+	extract($group_datas);
+	endforeach;
+	$subGroupID = $groupObj->getColumn(['id' => $id],'parent');
+	foreach($groupObj->get($subGroupID) as $subGroup);
+?>
+<div class="container-fluid bg-white">
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-6">
+				<div class="space-6"></div>
+					<h5><span class="red"><i class="fa fa-envelope" > </i> </span> Message from File Manager</h5>
+					<div class="alert alert-warning fade in">
+						<?php $notification = $notificationObj->get(['action' => 'managevisa', 'key' => $id]);
+							foreach($notification as $notfns){
+								$user = $notifyObj->get(['notification' => $notfns['id'], 'user' => $user_id]);
+								//echo $user.'/'.$user_id; 
+								if($user){
+									echo "<span class='blue'><b>".$notfns['message']."</b></span>" . "&nbsp;&nbsp;<i>" . date('d-M-Y h:i a',strtotime($notfns['created'])) . "</i>";
+									echo "</br>";
+								}
+							}
+							foreach($attachmentObj->get(['process' => 60, 'process_id' => $id, 'file_folder' => $attach_folder]) as $attach){
+								$attachTo = explode(',', $attach['attach_to']);
+								if(in_array(5, $attachTo)){ //1 for hotel
+								echo "<span class='blue'><b>".$attach['created']."</b></span>" . "&nbsp;&nbsp;<i>" . date('d-M-Y h:i a',strtotime($attach['created'])) . "</i>";
+									echo "</br>";
+								}
+							}
+						?>
+					</div>
+					<h5><span class="red"><i class="fa fa-paperclip" > </i> </span> Attach Files from File Manager</h5>
+					<div class="alert alert-info fade in">
+						<?php 
+							foreach($attachmentObj->get(['process' => 60, 'process_id' => $id, 'file_folder' => $attach_folder]) as $attach){
+								$attachTo = explode(',', $attach['attach_to']);
+								if(in_array(5, $attachTo)){ //1 for hotel
+									?>
+									<li><?php echo $attach['description']; ?> &nbsp;
+										<a href="<?php echo $this->url('hotel', array('action'=>'render', 'id'=>$attach['id'])); ?>"> 
+											<i class="blue fa fa-download bigger-120"> </i> Download
+										</a> &nbsp;
+										<a href="<?php echo $this->basePath().'/upload/tour_group/'.$attach['file_folder'].'/'.$attach['attachment']; ?>" target="_blank"> 
+											<i class="red fa fa-plus bigger-120"></i><span class="red"> View</span>
+										</a>
+									</li>
+									<?php
+								}
+							}
+						?>
+					</div>
+					
+					<fieldset>
+						<legend>
+							Group Information
+						</legend>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive">
+									<table class="table table-bordered table-hover" id="sample-table-4">
+										<tbody>
+											<!-- <?php if($group_datas['parent']!=0):?>
+											<tr>
+												<th>Group Name</th>
+												<td><?php echo $subGroup['group_name']; ?></td>
+											</tr>
+											<tr>
+												<th>Sub Group Name</th>
+												<td><?php echo $group_datas['group_name']; ?></td>
+											</tr><?php
+											else:?>
+											<tr>
+												<th>Group Name</th>
+												<td><?php echo $group_datas['group_name']; ?></td>
+											</tr><?php 
+											endif;?> -->
+											<tr>
+												<th>Tour Group Number</th>
+												<td><?php echo $group_datas['tg_no']; ?></td>
+											</tr>
+											<tr>
+												<th>Group Type</th>
+												<td><?php echo $this->trans_obj->getColumn($group_datas['tm_transaction_id'],'transaction'); ?></td>
+											</tr>
+											<tr>
+												<th>Total Pax</th>
+												<td><?php echo $group_datas['pax']; ?></td>
+											</tr>
+											<tr>
+												<th>Tourist Type</th>
+												<td><?php echo $this->tourist_type_obj->getColumn($group_datas['tm_tourist_type_id'],'type'); ?></td>
+											</tr>
+											<tr>
+												<th>Total Nights</th>
+												<td><?php echo $group_datas['no_of_nights']; ?></td>
+											</tr>
+											<tr>
+												<th>Tourist Source</th>
+												<td><?php 
+													if($group_datas['tourist_source']==0):
+														echo 'Direct';
+													else:
+														echo 'Agent';
+													endif; ?>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<div class="col-md-6">	
+					<fieldset>
+						<legend>
+							Application Status
+						</legend>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive">
+									<table class="table table-bordered table-hover" id="sample-table-4">
+										<tbody>
+											<tr>
+												<th>Application Initiated</th>
+												<td><?php echo date('d-M-Y', strtotime($group_datas['application_date'])); ?></td>
+											</tr>
+											<tr>
+												<th>Group Status</th>
+												<td><?php echo $this->status($group_datas['status']); ?> </td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</div>
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-12">
+					<fieldset>
+						<legend>
+							Individual Details
+						</legend>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive">
+								<?php
+										echo $this->button(6, $group_datas['id'],'','3190'); 
+											if($group_datas['parent']!=0):
+											echo $this->button(6, $group_datas['id'],'','3285'); 
+										endif;?>
+									<?php
+									if(sizeof($individual_data) > 0):?>
+										<table class="table table-bordered table-hover" id="sample-table-1">
+											<thead>
+												<tr>
+													<th>Name</th>
+													<th>Gender</th>
+													<th>Nationality</th>
+													<th>Country of Residence</th>
+													<th>Passport No </th>
+													<th>Status </th>
+													<th>Action </th>
+												</tr>
+											</thead>
+											<tbody><?php
+												foreach($individual_data as $individual_datas):?>
+													<tr>
+														<td><?php echo $individual_datas['fname'].' '.$individual_datas['mname']. ' '.$individual_datas['lname']; ?></td>
+														<td><?php 
+															if($individual_datas['gender']==0):
+																echo 'Male';
+															else:
+																echo 'Female';
+															endif;?>
+														 </td>
+														<td><?php 
+															foreach($this->nationality_obj->get(array('id'=>$individual_datas['nationality_birth'])) as $nationality):
+																echo $nationality['nationality'];
+															endforeach; ?>
+														</td>
+														<td><?php 
+															foreach($this->country_obj->get(array('id'=>$individual_datas['plc_of_birth'])) as $country):
+																echo $country['name'];
+															endforeach; ?>
+														</td>
+														<td><?php echo $individual_datas['passport']; ?></td>
+														<td ><span class="label  label-<?php echo $this->visastatus->getColumn( $individual_datas['status'],'label');?>"><?php echo $this->visastatus->getColumn( $individual_datas['status'],'status'); ?></span></td>
+														<td><?php 
+															 if($group_datas['parent']!=0):
+																echo $this->button(6, $individual_datas['id'],'','3286'); 
+															else:
+																echo $this->button(6, $individual_datas['id'],'','3193').' '; 
+																echo $this->button(6, $individual_datas['id'],'','3277').' '; 
+																echo $this->button(6, $individual_datas['id'],'','3195').' '; 
+																echo $this->button(6, $individual_datas['id'],'','3192'); 
+															endif;?>
+															<?php
+															//endif;?>
+														</td>
+													</tr><?php 
+												endforeach;?>
+											</tbody>
+										</table><?php
+									else:?>
+										<div class="alert alert-info fade in">
+											<b>Please enter the individual details</b>
+										</div><?php
+									endif;?>
+										
+								</div>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>

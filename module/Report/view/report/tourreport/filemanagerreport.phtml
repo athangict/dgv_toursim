@@ -1,0 +1,169 @@
+<?php 
+  ini_set('max_execution_time', 300); //300 seconds = 5 minutes
+  $time_start = microtime(true);
+  //echo '<pre>'; print_r($user_data); exit;
+ ?>
+<?php echo $this->partial('report/tourreport/partial.phtml',array('active'=>'filereport'));?>
+<div class="row">
+	<div class="col-lg-12">
+		<form method="post" action="<?php echo $this->url('report', array('action' => 'filemanagerreport')); ?>"  enctype="multipart/form-data" >    
+			<div class="row">
+				<div class="form-group col-lg-3">
+					<label class="control-label" for="year">Year</label>
+					<input type="hidden" id="year_name" value="<?php echo date('Y', strtotime($data['year'])); ?>" >
+					<select class="form-control" id="year" name="year" data-placeholder="Select" >
+						<option value=""></option>
+							<?php
+							for($year=date('Y');$year>=date('Y', strtotime($minYear));$year--):
+								$selected = ($year == $data['year'])?"selected":"";
+						?>
+							<option value="<?php echo $year;?>" <?php echo $selected;?> >
+								<?php echo $year;?>
+							</option>
+						<?php endfor; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-3">
+					<label class="control-label" for="month">Month</label>
+					<input type="hidden" id="month_name" value="<?php if($data['month'] != '-1'){echo date('M', strtotime($data['month']));}else{echo 'All';} ?>" >
+					<select class="form-control" id="month" name="month" data-placeholder="Select" >
+						<option value="-1" <?php echo ($data['month']=='-1')?'selected':'';?>>All</option>
+						<?php for($month=1; $month<=12; $month++):?>
+							<?php $selected = ($month == $data['month'])?'selected':'';?>
+							<option value="<?php echo $month;?>" <?php echo $selected; ?>>
+								<?php echo DateTime::createFromFormat('!m', $month)->format('F');?>
+							</option>
+						<?php endfor;?>
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="file" class="control-label">File Manager</label>
+					<input type="hidden" id="tg" value="<?php if($data['file_manager'] != '-1'){echo $data['file_manager'];}else{echo 'All';} ?>" >
+					<select class="form-control" id="file" name="file" data-placeholder="Select" required >
+							<option value="-1" <?php echo ($data['file_manager'] == '-1')?'selected':'';?>>All</option><?php
+							foreach($user_data as $user_datas):
+								$selected = ($data['file_manager']==$user_datas['id'])?'selected':'';?>
+								<option value="<?php echo $user_datas['id']; ?>" <?php echo $selected?>>
+								<?php echo $user_datas['name']; ?>
+								</option><?php
+							endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-2">
+					<label for="sub" class="control-label">Generate</label>
+					<button type="submit" class="btn btn-primary form-control" id="sub"><i class="fa fa-refresh"></i></button>
+				</div>
+			</div>
+		</form>
+		<div class="space-4"></div>
+		<div>
+			<table class="table table-striped table-condensed table-bordered table-hover" id="example">
+				<thead>
+					<tr>
+						<th>#</th>
+						<!-- <th>Group Name</th> -->
+						<th>Tour Group Number</th>
+						<th>Application Initiated</th>
+						<th>Author</th>
+						<th>Group Arr. Date</th>
+						<th>Group Dep Date</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php $i = 1;
+					$group = $this->group_obj->getFileManagerReport($data['year'],$data['month'],$data['file_manager']); 
+					foreach($group as $groups):?>
+						<tr>
+							
+							<td><?php echo $i++; ?>  </td>
+							<!--<td><?php echo $groups['group_name']; ?>  </td> -->
+							<td><?php echo  $groups['tg_no']; ?>  </td>
+							<td><?php echo date('d-m-Y', strtotime($groups['application_date'])); ?>  </td>
+							<td><?php echo $groups['name']; ?>  </td>
+							<td><?php echo date('d-m-Y', strtotime($groups['entry_date'])); ?>  </td>
+							<td><?php echo date('d-m-Y', strtotime($groups['exit_date'])); ?>  </td>
+							
+						</tr><?php
+					endforeach; ?>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+<?php  $time_end = microtime(true);
+//$time = $time_end - $time_start;
+//echo 'Script took ',number_format($time,2,'.',''),' seconds'; ?>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$("tr[data-href]").each(function(){
+			$(this).find('td').not('td.action').each(function(){
+				$(this).css('cursor','pointer');
+				$(this).bind('click',function() {
+					window.document.location = $(this).closest('tr').attr("data-href");
+				});
+			});
+		});
+		var title_table = $('#year_name').val()+'_'+$('#tourgroup_name').val();
+		
+		$('#example').DataTable( {
+			dom: 'Bfrtip',
+			lengthMenu: [
+				[ 10, 25, 50, -1 ],
+				[ '10 rows', '25 rows', '50 rows', 'Show all' ]
+			],
+			columnDefs: [ {
+				visible: false
+			} ],
+			buttons: [
+				{
+					extend: 'copy',
+					exportOptions: {
+						columns: ':visible'
+					},
+					text: '<i class="fa fa-files-o"></i> Copy',
+					titleAttr: 'Copy'
+				},
+				{
+					extend: 'csv',
+					title: title_table,
+					exportOptions: {
+						columns: ':visible'
+					},
+					text: '<i class="fa fa-file-text-o"></i> Csv',
+					titleAttr: 'CSV'
+				},
+				{
+					extend: 'excel',
+					title: title_table,
+					exportOptions: {
+						columns: ':visible'
+					},
+					text: '<i class="fa fa-file-excel-o"></i> Excel',
+					titleAttr: 'Excel'
+				},
+				{
+					extend: 'pdfHtml5',
+					title: title_table,
+					exportOptions: {
+						columns: ':visible'
+					},
+					orientation: 'landscape',
+					pageSize: 'LEGAL',
+					text: '<i class="fa fa-file-pdf-o"></i> Pdf',
+					titleAttr: 'PDF'
+				},
+				{
+					extend: 'print',
+					title: title_table,
+					exportOptions: {
+						columns: ':visible'
+					},
+					text: '<i class="fa fa-print"></i> Print',
+					titleAttr: 'Print'
+				},
+				'pageLength','colvis'
+			],
+			select:true
+		} );
+	} );
+</script>

@@ -1,0 +1,62 @@
+<?php
+/**
+ * View -- of Tour/FlightController/flightnotifyfileAction
+ */
+?>
+
+<form method="post" action="<?php echo $this->url('flight', array('action' => 'flightnotifyfile')); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		<h4 class="modal-title" > Notify the Executive </h4>
+    </div>  <!-- /modal-header -->
+	<div class="modal-body">
+		<div class="row">
+			<input type="hidden" name="group_id"  value="<?php echo $group_id;?>">
+			<div class="form-group col-lg-12">
+				<label for="notify" class="control-label">Message</label>
+				<div class="form-group">
+					<textarea maxlength="500" name="notify" class="form-control limited"></textarea>
+				</div>
+			</div>
+		</div>
+		<div class="form-group">
+			<label for="uploadfile" class="control-label"> Select Document:</label>
+			<label class="ace-file-input">
+				<input name="image-file" id="uploadfile" data-fv-field="image-file" type="file">
+				<span class="ace-file-container" data-title="Choose">
+					<span class="ace-file-name" data-title="No File ...">
+						<i class=" ace-icon fa fa-upload"></i>
+					</span>
+				</span>
+			</label>
+		</div>
+		<div class="form-group">
+			<label for="description" class="control-label">Attach Description</label>
+			<input type="text" class="form-control" id="description" name="description" placeholder="File Description" />
+		</div>
+	</div>
+	<div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Send </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>	
+</form>
+<script>
+$(function(){
+	$('form select').chosen();
+	$('#uploadfile').ace_file_input({
+		no_file:'No File ...',
+		btn_choose:'Choose',
+		btn_change:'Change',
+		droppable:false,
+		onchange:null,
+		thumbnail: 'small',
+		whitelist:'doc|docx|pdf',
+		//blacklist:'exe|php'
+		//onchange:''
+	});
+	$('.ace-file-input input[type="file"]').change(function(e){
+		$('.ace-file-container').attr( "data-title", 'Change');
+		$('.ace-file-name').attr( "data-title", e.target.files[0].name);
+	});
+});
+</script>

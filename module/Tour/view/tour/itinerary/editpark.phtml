@@ -1,0 +1,83 @@
+<?php
+/**
+ * View -- of Tour/MasteractionController/editparkAction
+ */
+?>
+<?php 
+	foreach($park as $parks):
+	   extract($parks);
+	endforeach; 
+?>
+<form method="post" action="<?php echo $this->url('iti', array('action' => 'editpark')); ?>" enctype="multipart/form-data">
+	<input type="hidden"  name="edit_id" value="<?php echo $parks['id'];?>" />
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Park</h4>
+    </div>  <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div class="form-group">
+					<label for="dzongkhag_id" class="control-label">Dzongkhag </label>
+					<select type="text" class="form-control" id="dzongkhag_id" name="dzongkhag_id"  required>
+						<option value=""></option>
+						<?php foreach($dzo as $dzos):?>
+						<option value="<?php echo $dzos['id']; ?>" <?php echo ($dzos['id']==$parks['dzongkhag_id'])?'selected':'';?>>
+							<?php echo $dzos['district'];?>
+						</option>
+						<?php endforeach;?>
+					</select>
+				</div>
+				<div class="form-group">
+					<label for="name" class="control-label">Park Name</label>
+					<input class="form-control" type="text" name="name"  value="<?php echo $parks['name'];?>"  required />
+				</div>
+				<div class="form-group">
+					<label for="description" class="control-label">Description</label>
+					<input class="form-control" type="text" name="description"  value="<?php echo $parks['description'];?>"   />
+				</div>
+				<div  class="form-group">
+					<label for="fee" class="control-label">Fee</label>
+					<input class="form-control" type="text" name="fee" id="fee"  value="<?php echo $parks['fee'];?>"placeholder="Enter Park Fee"  />
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				activity_type_name: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						
+					}
+				},
+				activities_name: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						/* remote: {
+                        message: 'The name is already in used',
+                        url: '<?php echo $this->url('tour', array('action' => 'checkactivity'));?>',
+                        type: 'POST',
+						}, */
+						
+					}
+				},
+				
+			}
+		});
+	});
+</script>

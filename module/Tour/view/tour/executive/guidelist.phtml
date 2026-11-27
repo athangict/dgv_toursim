@@ -1,0 +1,61 @@
+<?php 
+/**
+ * 
+ * View -- of Tour/ExecutiveController/assignguideAction
+ * 
+ */
+$this->headTitle($title);
+
+?>
+<?php echo $this->partial('tour/executive/partial.phtml',array('active'=>'glist'));?>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="table-responsive">
+			<table class="table table-bordered table-hover " id="dataTables">
+				<thead>
+					<tr style="background-color:#ddd;">
+						<th>Tour Group No</th>
+						<!-- <th>Group Name</th> -->
+					    <th>Date</th>
+					    <th>Transaction Type</th>
+					    <th>Status</th>
+					    <th>Guide</th>
+					</tr>
+				</thead>
+				<tbody><?php
+					foreach($onGoingGroups as $onGoing):?>
+					<tr class="<?php echo $cls = ($onGoing['tm_transaction_id'] == 3)?'warning':'';?>">
+						<td><b><?php echo $onGoing['tg_no']; ?></b></td>
+						<!-- <td><b><?php echo $onGoing['group_name'];?></b></td> -->
+						<td><b><?php echo  date('d-M-Y', strtotime($onGoing['application_date']));?></b></td>
+						<td><b><?php echo $this->transObj->getColumn($onGoing['tm_transaction_id'],'transaction');?></b></td>
+						
+						<td><?php echo $this->status($onGoing['status']);?></td>
+						<td>
+							<div>
+							<div class="space-4"></div>
+							<?php //show guide here
+								foreach($assignguideObj->get(['app_group_id' => $onGoing['id']]) as $ga){
+									$iD = $ga['id'];
+									echo '<b>'.$this->guidesObj->getColumn($ga['app_guide_id'], 'fname').'</b>';
+									echo '&nbsp;<i>'.$ga['from_date'].'</i> -';
+									echo '&nbsp;<i>'.$ga['to_date'].'</i>';
+									//echo "&nbsp;<a class='red' title='Remove' href='". $this->url('exe', ['action' => 'removeguide', 'id' => $iD]) ."'><span class='fa fa-trash'></span></a>";
+									echo '<br>';
+								}
+							?>
+							</div>
+						</td>
+					</tr><?php
+					endforeach; ?>
+				</tbody>
+			</table>
+		</div>
+    </div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content"> </div>
+    </div>
+</div>

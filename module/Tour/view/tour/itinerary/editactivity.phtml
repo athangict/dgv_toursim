@@ -1,0 +1,63 @@
+<?php
+/**
+ * View -- of Tour/MasteractionController/editactivityAction
+ */
+ $this->headTitle($this->title);
+?>
+<?php 
+	foreach($activity as $activitys):
+	   extract($activitys);
+	 //  echo'<pre>';print_r($activity);
+	endforeach; 
+	//exit;
+?>
+<form method="post" action="<?php echo $this->url('iti', array('action' => 'editactivity')); ?>" enctype="multipart/form-data">
+	<input type="hidden"  name="edit_id" value="<?php echo $activitys['id'];?>" />
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Activity</h4>
+    </div>  <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div class="form-group">
+					<label for="activities_name" class="control-label">Activity Name</label>
+					<input class="form-control" type="text" name="activities_name"  value="<?php echo $activitys['name'];?>"  required />
+				</div>
+				<div class="form-group">
+					<label for="fees" class="control-label">Fees</label>
+					<input class="form-control" type="text" name="fees"  value="<?php echo $activitys['fees'];?>"   />
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				activities_name: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						/* remote: {
+                        message: 'The name is already in used',
+                        url: '<?php echo $this->url('tour', array('action' => 'checkactivity'));?>',
+                        type: 'POST',
+						}, */
+						
+					}
+				},
+				
+			}
+		});
+	});
+</script>

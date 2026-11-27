@@ -1,0 +1,21 @@
+<?php /*** partial in tourmaster ***/
+      $transport  = ($this->active == "transport")?"active":"";                  
+      $misctransport  = ($this->active == "misctransport")?"active":"";                  
+                      
+?>
+<br/>
+<div class="tabbable" style="text:bold">
+	<ul class="nav nav-tabs nav-justified " id="myTab">
+		<li class="<?php echo $transport; ?>">
+			<a href="<?php echo $this->url('trans', array('action' => 'transport')); ?>">
+				<strong>Regular Group Transport</strong>
+			</a>
+		</li>
+		<li class="<?php echo $misctransport; ?>">
+			<a href="<?php echo $this->url('trans', array('action' => 'misctransport')); ?>">
+				<strong>Miscellaneous Group  Transport</strong>
+			</a>
+		</li>
+	</ul>
+</div>
+<div class="space-12"></div>

@@ -1,0 +1,51 @@
+<?php
+/**
+ * View -- of Tour/HotelController/hotelcancelAction
+ */
+ 
+?>
+<form method="post" action="<?php echo $this->url('exe', array('action' => 'miscguidereturn', 'id'=>$id)); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		<h4 class="modal-title" > Notify Executive</h4>
+    </div>  <!-- /modal-header -->
+	<div class="modal-body">
+		<div class="panel-body">
+			<div class="form-group">
+				<input type="checkbox" name="status" id="status" value="3" checked  > Return 
+			</div>
+			<div class="form-group">
+				<label for="notify" class="control-label">Notify</label>
+				<textarea maxlength="500" name="notify" id="notify" rows="2" class="form-control limited"></textarea>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Send </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>	
+</form>
+<script>
+	$('document').ready(function(){
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				status: {
+					validators: {
+						notEmpty: {
+							message: 'Please check it.'
+						}
+					}
+				},
+				notify: {
+					validators: {
+						notEmpty: {
+							message: 'Please provide some remarks.'
+						}
+					}
+				},
+			}
+		});
+	});
+</script>

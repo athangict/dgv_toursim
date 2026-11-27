@@ -1,0 +1,62 @@
+<?php
+/**
+ * 
+ * View -- of Hr/MasterController/payheadAction
+ * 
+ */
+	$this->headTitle($this->title);
+?>
+<div class="card">
+	<div class="card-header">
+		<div class="btn-group pull-right">
+			<?php //echo $this->button(2);?>
+		</div>
+	</div>
+	<div class="table-responsive">
+		<table class="table table-bordered table-hover " id="dataTables">
+			<thead>
+				<tr>
+					<th>Tour Group No</th>
+					<th>Group Name</th>
+					<th>Date</th>
+					<th>Visitor Type</th>
+					<th>Author</th>
+					<th>Status</th>
+					<th>Action</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php
+				foreach ($group as $group_datas):?>
+					<tr class="<?php echo $cls = ($group_datas['tm_transaction_id'] == 3)?'warning':'';?>">
+						<td><b><?php echo $group_datas['tg_no']; ?></b></td>
+						<td><b><?php echo $group_datas['group_name'];?></b></td>   
+						<td><b><?php echo $group_datas['application_date'];?></b></td>     
+						<td><b><?php echo $this->trans_obj->getColumn($group_datas['tm_transaction_id'],'transaction');?></b></td>     
+						<td><b><?php echo $this->user_obj->getColumn($group_datas['author'], 'name');?></b></td>
+						<td><?php echo $this->status($group_datas['status']); ?> </td><?php 
+					if( $group_datas['group_status']==0):?>
+						<td>
+							<?php echo $this->button(6,$group_datas['id'],'','3330')?>
+							<?php //echo $this->button(6,$group_datas['id'],'','3362')?>
+						</td><?php 
+					else:?>
+						<td><span class='label label-danger'>Group Cancelled</span></td><?php
+					endif;?>
+					</tr><?php 
+				endforeach; ?> 	
+			</tbody>
+		</table>
+	</div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade " tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+$('document').ready(function(){
+	$('#dataTables').DataTable({"paging":   true,});
+});
+</script>

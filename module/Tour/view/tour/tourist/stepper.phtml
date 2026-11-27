@@ -1,0 +1,211 @@
+<?php
+/**
+ * Stepper -- 1,2,3,4 for LT Form
+ */
+switch($this->step){
+    case "1":
+        $step1 = ($this->step==$this->maxstep)?'selected':'wait selected';
+        $step2 = ($this->maxstep>=2)?'wait done':'disabled';
+        $step3 = ($this->maxstep>=3)?'wait done':'disabled';
+        $step4 = ($this->maxstep>=4)?'wait done':'disabled';
+        break;
+    case "2":
+        $step1 = 'done';
+        $step2 = ($this->step==$this->maxstep)?'selected':'wait selected';
+        $step3 = ($this->maxstep>=3)?'wait done':'disabled';
+        $step4 = ($this->maxstep>=4)?'wait done':'disabled';
+        break;
+    case "3":
+        $step1 = 'done';
+        $step2 = 'done';
+        $step3 = ($this->step==$this->maxstep)?'selected':'wait selected';
+        $step4 = ($this->maxstep>=4)?'wait done':'disabled';
+        break;
+    case "4":
+        $step1 = 'done';
+        $step2 = 'done';
+        $step3 = 'done';
+        $step4 = ($this->step==$this->maxstep)?'selected':'wait selected';
+        break;
+}
+?>
+<div class="stepper-card">
+    <div class="stepper">
+        <ul class="stepper-list">
+            <li class="<?php echo $step1;?>">
+                <a href="<?php echo ($step1=='disabled')?'#':$this->url('tour', array('action' => 'pax','id'=>$this->id));?>">
+                    <div class="stepNumber">1</div>
+                    <span class="stepDesc"><small>Pax Information</small></span>
+                </a>
+            </li>
+            <li class="<?php echo $step2;?>">
+                <a href="<?php echo ($step2=='disabled')?'#':$this->url('tour', array('action' => 'flight','id'=>$this->id));?>">
+                    <div class="stepNumber">2</div>
+                    <span class="stepDesc"><small>Entry/Exit Information</small></span>
+                </a>
+            </li>
+            <li class="<?php echo $step3;?>">
+                <a href="<?php echo ($step3=='disabled')?'#':$this->url('tour', array('action' => 'program','id'=>$this->id));?>">
+                    <div class="stepNumber">3</div>
+                    <span class="stepDesc"><small>Program</small></span>
+                </a>
+            </li>
+            <li class="<?php echo $step4;?>">
+                <a href="<?php echo ($step4=='disabled')?'#':$this->url('tour', array('action' => 'overview','id'=>$this->id));?>">
+                    <div class="stepNumber">4</div>
+                    <span class="stepDesc"><small>Overview</small></span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+<style>
+    .stepper-card {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .stepper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    .stepper-list {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    .stepper-list li {
+        position: relative;
+        flex: 1;
+        text-align: center;
+    }
+
+    .stepper-list li::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 0;
+        width: 100%;
+        height: 3px;
+        margin-top: -7px;
+        background-color: #ccc;
+        z-index: 0;
+    }
+
+    .stepper-list li:first-child::before {
+        left: 50%;
+    }
+
+    .stepper-list li:last-child::before {
+        width: 50%;
+    }
+
+    .stepper-list li .stepNumber {
+        position: relative;
+        z-index: 1;
+        background-color: #fff;
+        border: 2px solid #007bff;
+        border-radius: 50%;
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        line-height: 36px;
+        text-align: center;
+        font-weight: bold;
+        color: #007bff;
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    .stepper-list li.done .stepNumber,
+    .stepper-list li.selected .stepNumber {
+        background-color: #007bff;
+        color: #fff;
+    }
+
+    .stepper-list li.done::before,
+    .stepper-list li.selected::before {
+        background-color: #007bff;
+    }
+
+    .stepper-list li.disabled .stepNumber {
+        border-color: #ccc;
+        color: #ccc;
+    }
+
+    .stepper-list li.disabled::before {
+        background-color: #ccc;
+    }
+
+    .stepper-list li .stepDesc {
+        margin-top: 5px;
+        display: block;
+    }
+
+    .stepper-list li .stepDesc small {
+        font-size: 12px;
+        color: #666;
+        display: block;
+        margin-top: 5px;
+    }
+
+    .stepper-list li a {
+        text-decoration: none;
+    }
+
+    .stepper-list li a:hover .stepNumber {
+        background-color: #0056b3;
+        color: #fff;
+        border-color: #0056b3;
+    }
+
+    .stepper-list li a:hover .stepDesc small {
+        color: #0056b3;
+    }
+
+    .stepper-list li:not(.selected):not(:hover) .stepNumber {
+        background-color: #fff;
+        border: 2px solid #007bff;
+        color: #007bff;
+    }
+
+    .stepper-list li.selected .stepNumber,
+    .stepper-list li.selected a:hover .stepNumber {
+        background-color: #0056b3;
+        color: #fff;
+        border-color: #0056b3;
+    }
+
+    
+	@media (max-width: 768px) {
+    .stepper::before {
+        width: 0;
+    }
+    .stepper-list {
+        margin-bottom: 20px;
+    }
+    .stepper-list::after {
+        display: none;
+    }
+    .stepNumber {
+        width: 30px;
+        height: 30px;
+        line-height: 28px;
+    }
+    .stepDesc {
+        font-size: 12px;
+    }
+}
+</style>
+

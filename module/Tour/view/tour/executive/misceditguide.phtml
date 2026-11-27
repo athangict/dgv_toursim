@@ -1,0 +1,53 @@
+<?php
+/**
+ * 
+ * View -- of Tour/ExecutiveController/assignguideAction
+ * 
+ */
+
+?>
+ 
+<form method="post" action="<?php echo $this->url('exe', array('action' => 'misceditguide')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Guide Details </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<input type="hidden" name="group_id" id="group_id" value="<?php echo $group_id;?>">
+				<div class="row">
+					<div class="form-group col-lg-12">
+						<label for="guide" class="control-label">Guide</label>
+						<select class="form-control" name="guide" id="guide" data-placeholder="Select" required >
+							<option value=""></option><?php 
+							foreach($guide as $guides): ?>
+								<option value="<?php echo $guides['id']?>">
+									<?php echo $guides['fname'].' '.$guides['mname'].' '.$guides['lname'].' '. '|'.' '.$this->guide_type_obj->getColumn($guides['tm_guide_type_id'],'guide_type'); ?>
+								</option><?php 
+							endforeach; ?>
+						</select>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group col-lg-12 ">
+						<label for="remarks" class="control-label">Remarks</label>
+						<div class="form-group">
+							<textarea maxlength="500" name="remarks" class="form-control limited"></textarea>
+						</div>
+					</div>
+				</div>	
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+	});
+</script>

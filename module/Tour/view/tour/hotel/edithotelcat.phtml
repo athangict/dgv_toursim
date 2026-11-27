@@ -1,0 +1,39 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/addtransactionAction
+ * 
+ */
+ foreach($hotel_cat as $hotel_cats):
+		extract($hotel_cats);
+	endforeach;
+?>
+
+<form method="post" action="<?php echo $this->url('hotel', array('action' => 'edithotelcat')); ?>" enctype="multipart/form-data">
+<input type="hidden" name="id"  value="<?php echo $hotel_cats['id'];?>">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Hotel Category </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div  class="form-group">
+					<label for="category" class="control-label">Hotel Category</label>
+					<input class="form-control" type="text" name="category" id="category"  value="<?php echo $hotel_cats['category']; ?>"   required />
+				</div>
+			</div>
+		</div>
+	</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		
+	});
+</script>

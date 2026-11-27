@@ -1,0 +1,193 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/flightAction
+ * 
+ */
+	$this->headTitle($title);
+
+	foreach($group_data as $group_datas):
+		extract($group_datas);
+	endforeach;
+	
+	foreach($flight_data as $flight);
+	//print_r($flight_data);exit;
+	
+?>
+<div class="container-fluid bg-white">
+	<div id="wizard" class="swMain">
+		<?php echo $this->partial('tour/tourist/stepper.phtml', ['active' => 'step2','id'=>$id,'step' => '2','maxstep'=>$maxstep]); ?>
+	</div>
+	<div class="widget-body">
+		<div class="widget-main padding-24">
+			<div class="row" id="convert-tb0">
+				<div class="col-lg-6" id="convert-tb1">
+					<ul class="list-unstyled spaced">
+						<!-- <li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $group_datas['group_name']; ?> </b>
+						</li> -->
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $group_datas['tg_no']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-6" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax</b> &nbsp;<b class="blue"><?php echo $group_datas['pax']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Nights</b> &nbsp;<b class="blue"><?php echo $group_datas['no_of_nights']; ?></b>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="space-6"></div>
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-12">
+					<fieldset>
+						<legend>
+							Group Flight | Transport Details
+						</legend>
+						
+						<div class="space-6"></div>
+						<div class="row">
+							<div class="col-md-12">
+								<form method="post" id ="form" action="<?php echo $this->url('tour', array('action' => 'flight', 'id'=>$id)); ?>"  enctype="multipart/form-data" >                 
+									<div class="">
+										<h5><strong>Entry Details</strong></h5>
+										<div class="row">
+											<input type="hidden" name="group_id"  value="<?php echo $group_id;?>">
+											<div class="form-group col-lg-4">
+												<label for="edate" class="control-label">Entry Date <span style="color:red;">*</span></label>	
+												<span class="block input-icon input-icon-right">
+													<div class="date input-group" id="edate" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+														<input class="form-control" name="edate" id="edate" type="text" placeholder="Choose date" value="<?php if(sizeof($flight_data)){echo $flight['entry_date'];}else{ echo '';}?>" required readonly >
+														<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+													</div>
+												</span>
+											</div>	
+											<div class="form-group col-lg-4">
+												<label for="exdate" class="control-label">Exit Date <span style="color:red;">*</span></label>	
+												<span class="block input-icon input-icon-right">
+													<div class="date input-group" id="exdate" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+														<input class="form-control" name="exdate" id="exdate" type="text" placeholder="Choose date" value="<?php if(sizeof($flight_data)){echo $flight['exit_date'];}else{echo '';}?>" required readonly >
+														<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+													</div>
+												</span>
+											</div>	
+											<div class="form-group col-lg-4">
+												<label for="remarks" class="control-label">Remarks</label>
+													
+														<input class="form-control" name="remarks" id="remarks" type="text" value="<?php if(sizeof($flight_data)){echo $flight['remarks'];}else{echo '';}?>"  >
+											</div>	
+										</div> 
+									</div>
+									<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+								</form>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="form-group">
+		<?php if(sizeof($flight_data) > 0):?>
+		<a href="<?php echo $this->url('tour',array('action' => 'program','id'=>$id));?>" class="btn btn-primary btn-o next-step btn-wide pull-right">
+			Next <i class="fa fa-arrow-circle-right"></i>
+		</a>
+		<?php endif;?>
+	</div>
+	
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog modal-lg">
+		<div class="modal-content">
+		</div><!-- /.modal-content -->
+	</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<script>
+$( document ).ready(function() {
+	$('#modal').on('hidden.bs.modal', function () {
+		  $(this).removeData('bs.modal');
+	});
+	
+	$('form select').chosen();
+	$('#edate').datepicker();
+	$('#exdate').datepicker();
+	
+	var row = 0;
+	$(function() {
+	  $('#').click(function(e) {
+		e.preventDefault();
+		var template = $('#template')
+		  .clone()                        // CLONE THE TEMPLATE
+		  .appendTo($('#myTable tbody'))  // APPEND TO THE TABLE
+		  .show();                        // SHOW IT
+	  });
+	});
+	
+	$(window).on('load',function(){
+		var selectedEntrymode = $("select#emode option:selected").val();
+		var selectedExitmode = $("select#exmode option:selected").val();
+		//alert(selectedEntrymode);
+		if(selectedEntrymode == 0){$('div#eclass').show();}else{$('div#eclass').hide();}
+		if(selectedExitmode == 0){$('div#exclass').show();}else{$('div#exclass').hide();}
+	});
+		
+	$('#emode').on('change', function() {
+		// $('#esector').load("<?php echo $this->url('tour', array('action' => 'getentrysector')); ?>/"+ $('#emode').val(), function() {
+			// $('#esector').trigger('chosen:updated');
+		// });
+		$mode = $(this).val();
+		if($mode == 0){
+			$('div#eclass').show();
+		}else{
+			$('div#eclass').hide();
+		}
+		$.post(
+			"<?php echo $this->url('tour', ['action'=>'getentrysector']); ?>",
+			{
+				emode: $(this).val()
+			},
+			function(data){
+				console.log(data);
+				$('#esector').html(data.sector);
+				$('#esector').trigger('chosen:updated');
+			},'json'
+		);
+	});
+	
+	$('#exmode').change(function() {
+		// $('#exsector').load("<?php echo $this->url('tour', array('action' => 'getexitsector')); ?>/"+ $('#exmode').val(), function() {
+			// $('#exsector').trigger('chosen:updated');
+		// });
+		$mode = $(this).val();
+		if($mode == 0){
+			$('div#exclass').show();
+		}else{
+			$('div#exclass').hide();
+		}
+		$.post(
+			"<?php echo $this->url('tour', ['action'=>'getexitsector']); ?>",
+			{
+				exmode: $(this).val()
+			},
+			function(data){
+				console.log(data);
+				$('#exsector').html(data.exsector);
+				$('#exsector').trigger('chosen:updated');
+			},'json'
+		);
+	});
+	
+	
+});
+</script>

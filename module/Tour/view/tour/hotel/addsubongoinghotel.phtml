@@ -1,0 +1,211 @@
+<?php
+/**
+ * 
+ * View -- of Tour/HotelController/addongoinghotelAction
+ * 
+ */
+?>
+<style>
+    .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<form method="post" action="<?php echo $this->url('hotel', array('action' => 'addsubongoinghotel')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i> Add Hotel Details </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body" style="background-color:whitesmoke;">                       
+		<div class="panel-body"> 
+				<input type="hidden" name="group_id"  value="<?php echo $group_id;?>">
+    	<input type="hidden" name="subgroupid"  value="<?php echo $subgroupid;?>">
+			<div class="row">
+				<div class="form-group col-lg-4">
+					<label for="from_date" class="control-label">From Date</label>
+					<div class="date input-group" id="from_date" data-date="" data-date-format="d M yyyy" >
+						<input class="form-control span2" name="from_date" id="from_date" type="text" placeholder="From Date" value="<?php echo date('d M Y', strtotime($date)); ?>" readonly required />
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="to_date" class="control-label">To Date</label>
+					<div class="date input-group Todate" id="to_date" data-date="" data-date-format="d M yyyy" >
+						<input class="form-control span2" name="to_date" id="to_date" type="text" placeholder="To Date" value="" readonly required />
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="no_nights" class="control-label">No. of Nights</label>
+					<input class="form-control" id="no_nights" name="no_nights" value="" readonly />
+				</div>
+			</div>
+			<div class="row">
+				<div class="form-group col-lg-4">
+					<label for="dzongkhagId" class="control-label">Dzongkhag</label>
+					<select class="form-control " name="dzongkhagId" id="dzongkhagId" data-placeholder="Select" required >
+						<option value=""></option><?php 
+						foreach($dzo as $dzos): ?>
+						<option value="<?php echo $dzos['id']; ?>">
+							<?php echo $dzos['name']; ?>
+						</option><?php 
+						endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-4" id="select">
+					<label for="hotelId" class="control-label">Hotel</label>
+					<select class="form-control" name="hotelId" id="hotelId" data-placeholder="Select"  >
+						<option value=""></option>
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="room" class="control-label">Number of Room</label>
+					<input type="number" class="form-control"  name="room" id="room" placeholder="Enter no of rooms "/>
+				</div>
+			</div>
+			<div class="row">
+				<div class="form-group col-lg-4" id="select">
+					<label for="booking" class="control-label">Booking Status</label>
+					<select class="form-control" name="booking" id="booking" data-placeholder="Select"  >
+						<option value=""></option>
+						<option value="1"> Reserved</option>
+						<option value="0"> Unreserved</option>
+						
+					</select>
+				</div> 
+			</div>
+			<div class="row">
+				<div class="form-group col-lg-12">
+					<label for="remarks" class="control-label">Remarks</label>
+					<textarea maxlength="500" name="remarks" rows='2' class="form-control limited"></textarea>
+				</div>
+			</div>	
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form><!-- script modify-->
+<script>
+	$('document').ready(function(){
+		$('form select').chosen({allow_single_deselect:true});
+		
+		$('#from_date').datepicker();
+		$('#to_date').datepicker();
+		
+		//no. of nights
+		$('#from_date').on('changeDate',function(ev){
+			var start = ev.date;
+			start = new Date(start);
+			
+			var end = $('#to_date').datepicker('getDate');
+			end = new Date(end);
+			var diffDays = parseInt((end - start) / (1000 * 60 * 60 * 24)); 
+			
+			if(start > end){
+				alert('The From_Date Should Be Smaller Than To_Date');
+				$('#from_date').datepicker("setDate", null);
+			}else{
+				$('#no_nights').val(diffDays);
+			}
+		});
+		
+		$('#to_date').on('changeDate',function(ev){
+			var end = ev.date;
+			end = new Date(end);
+			
+			var start = $('#from_date').datepicker('getDate');
+			start = new Date(start);
+			
+			var diffDays = parseInt((end - start) / (1000 * 60 * 60 * 24)); 
+			
+			if(start > end){
+				alert('The To_Date Should Be Greater Than From_Date');
+				$("#to_date").datepicker("setDate", null);
+			}else{
+				$('#no_nights').val(diffDays);
+			}
+			
+			//validate nos. of nights
+			$noNight = $('#no_nights').val();
+			if($noNight > 0){
+				$.post(
+					"<?php echo $this->url('hotel', array('action' => 'validhotelsubres'));?>",
+					{
+						group_id:$('#group_id').val(),
+						no_nights:$('#no_nights').val(),
+					},
+					function(data) {
+						//console.log(data);
+						if(data.val == 0){
+							alert('Total number of night exceeds');
+							$('.Todate').datepicker('setDate', null);
+						}
+					},
+					'json'
+				);
+			}
+		});
+		
+		$('#dzongkhagId').change(function() {			
+			$('#hotelID').val('');
+			$('#hotelId').load("<?php echo $this->url('hotel', array('action' => 'gethotel')); ?>/"+ $('#dzongkhagId').val(), function() {
+				$('#hotelId').trigger('chosen:updated');
+				$('form').formValidation('revalidateField','hotelId');
+			});
+		});
+		
+		//validation
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				to_date: {
+					validators: {
+						notEmpty: {
+							message: 'Please provide To_Date value.'
+						}
+					}
+				},
+				dzongkhagId: {
+					validators: {
+						notEmpty: {
+							message: 'Please select Dzongkhag.'
+						}
+					}
+				},
+				hotelId: {
+					validators: {
+						notEmpty: {
+							message: 'Please select hotel.'
+						},
+					}
+				},
+				room: {
+					validators: {
+						notEmpty: {
+							message: 'Please provide numbers of room.'
+						},
+						digits: {
+							message: 'Accepts number only.'
+						},
+					}
+				},
+				booking: {
+					validators: {
+						notEmpty: {
+							message: 'Please select a value.'
+						}
+					}
+				},
+			}
+		});
+		$('#from_date').on('changeDate',function(){
+			$('form').formValidation('revalidateField','from_date');
+		});
+		$('#to_date').on('changeDate',function(){
+			$('form').formValidation('revalidateField','to_date');
+		});
+	});
+</script>

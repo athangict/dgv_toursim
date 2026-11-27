@@ -1,0 +1,27 @@
+<?php
+/**
+ * View -- of Tour/HotelController/hotelnotifyexecutiveAction
+ */
+?>
+
+<form method="post" action="<?php echo $this->url('hotel', array('action' => 'hotelnotifyfile')); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		<h4 class="modal-title" > Notify the File Manager </h4>
+    </div>  <!-- /modal-header -->
+	<div class="modal-body">
+		<div class="row">
+			<input type="hidden" name="group_id"  value="<?php echo $group_id;?>">
+			<div class="form-group col-lg-12">
+				<label for="notify" class="control-label">Message</label>
+				<div class="form-group">
+					<textarea maxlength="500" name="notify" class="form-control limited"></textarea>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Send </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>	
+</form>

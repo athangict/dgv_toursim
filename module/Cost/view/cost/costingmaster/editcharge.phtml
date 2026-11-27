@@ -1,0 +1,73 @@
+<?php
+/**
+ * View -- of Cost/CostingmasterController/editndtAction
+ */
+	foreach($charge as $chargeTax):
+		extract($chargeTax);
+	endforeach;
+?>
+<form method="post" action="<?php echo $this->url('mas', array('action' => 'editcharge')); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Charge </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">
+				<input class="form-control" type="hidden" name="id"   value="<?php echo $chargeTax['id']?>"  required />
+				<div class="row">
+					<div  class="form-group col-lg-4" >
+						<label for="charges" class="control-label">Charge</label>
+						<input class="form-control" type="text" name="charges" id="charges"  value="<?php echo $chargeTax['charges']?>"  required />
+					</div>
+					<div  class="form-group col-lg-4">
+						<label for="value" class="control-label">Value</label>
+						<input class="form-control" type="text" name="value" id="value"  value="<?php echo $chargeTax['value']?>"  required />
+					</div>
+					<div  class="form-group col-lg-4">
+						<label for="person" class="control-label">Person</label>
+						<input class="form-control" type="text" name="person" id="person"   value="<?php echo $chargeTax['person']?>"  required />
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+	
+			$.post(
+				"<?php echo $this->url('cost', ['action'=>'getcode']); ?>",
+				{
+					code: $(this).val()
+				},
+				function(data){
+					console.log(data);
+					$('#exsector').html(data.exsector);
+					$('#exsector').trigger('chosen:updated');
+				},'json'
+			);
+		});
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				activity_type_id: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						
+					}
+				},
+				
+				
+			}
+		});
+	});
+</script>

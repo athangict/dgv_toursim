@@ -1,0 +1,56 @@
+<?php /*** partial in Tour Costing Master ***/
+      $sdt = ($this->active == "sdtariff")?"active":"";       	  
+      $ndt = ($this->active == "ndtariff")?"active":"";       	  
+      $visa = ($this->active == "visa")?"active":"";       	  
+      $gdisc = ($this->active == "gdiscount")?"active":"";       	  
+      $ddisc = ($this->active == "ddiscount")?"active":"";       	  
+      $sdf = ($this->active == "sdfdiscount")?"active":"";       	  
+      $charge = ($this->active == "charges")?"active":"";       	  
+      $SDF = ($this->active == "sdf")?"active":"";       	  
+?>
+<br/>
+<div class="tabbable" style="text:bold">
+	<ul class="nav nav-tabs nav-justified " id="myTab">
+		<li class="<?php echo $sdt; ?>">
+			<a href="<?php echo $this->url('mas', array('action' => 'sdtariff')); ?>">
+				<strong>Seasonal Dollar Tariff</strong>
+			</a>
+		</li>
+		<li class="<?php echo $ndt; ?>">
+			<a href="<?php echo $this->url('mas', array('action' => 'ndtariff')); ?>">
+				<strong>Non Seasonal Dollar Tariff</strong>
+			</a>
+		</li>
+		<li class="<?php echo $visa; ?>">
+			<a href="<?php echo $this->url('mas', array('action' => 'visa')); ?>">
+				<strong>Visa Fee</strong>
+			</a>
+		</li>
+		<li class="<?php echo $gdisc; ?>">
+			<a href="<?php echo $this->url('mas', array('action' => 'gdiscount')); ?>">
+				<strong>Group Discount</strong>
+			</a>
+		</li>
+		<li class="<?php echo $ddisc; ?>">
+			<a href="<?php echo $this->url('mas', array('action' => 'ddiscount')); ?>">
+				<strong>Duration Discount</strong>
+			</a>
+		</li>
+		<li class="<?php echo $sdf; ?>">
+			<a href="<?php echo $this->url('mas', array('action' => 'sdfdiscount')); ?>">
+				<strong>SDF Free Zone</strong>
+			</a>
+		</li>
+		<li class="<?php echo $charge; ?>">
+			<a href="<?php echo $this->url('mas', array('action' => 'charges')); ?>">
+				<strong>Charge Tax</strong>
+			</a>
+		</li>
+		<li class="<?php echo $SDF; ?>">
+			<a href="<?php echo $this->url('mas', array('action' => 'sdf')); ?>">
+				<strong>SDF</strong>
+			</a>
+		</li>
+	</ul>
+</div>
+<div class="space-12"></div>

@@ -1,0 +1,409 @@
+<?php 
+/**
+ * 
+ * View -- of Tour/FlightController/manageflightAction
+ * 
+ */
+	$this->headTitle($title);
+	foreach($onGoingHotel as $onGoingHotels):
+		extract($onGoingHotels);
+	endforeach;
+if(sizeof($subgroupflight)<=0): ?>
+	<!--Group Flight Reservation -->
+	<div class="widget-body">
+		<div class="widget-main padding-24">
+			<div class="row" id="convert-tb0">
+				<div class="col-lg-4" id="convert-tb1">
+					<ul class="list-unstyled spaced">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $onGoingHotels['group_name']; ?> </b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $onGoingHotels['tg_no']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-4" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Entry Date:</b> &nbsp;<b class="blue"><?php echo date('d-m-Y', strtotime($entry_date));?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Exit Date:</b> &nbsp;<b class="blue"><?php echo date('d-m-Y', strtotime($exit_date));?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-4" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Transaction Type:</b> &nbsp;<b class="blue"><?php echo $this->trans_obj->getColumn($onGoingHotels['tm_transaction_id'],'transaction');?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax:</b> &nbsp;<b class="blue"><?php echo $onGoingHotels['pax']; ?></b>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="space-6"></div>
+	<h5><span class="red"><i class="fa fa-envelope" > </i> </span> Message from File Manager</h5>
+	<div class="alert alert-info fade in">
+		<?php echo $onGoingHotels['flight_msg'];?>
+	</div>
+	<fieldset>
+		<legend>
+			Flight Details
+		</legend>
+		<div class="row">
+			<div class="col-md-12">
+				<?php
+				foreach($entry as $entryss):
+					extract($entryss);
+				endforeach; 
+				foreach($exit as $exitss):
+					extract($exitss);
+				endforeach; 
+				if($entryss['eres']!=1 && $entryss['emode']==0):
+                  if($onGoingHotels['flight_status'] !=2 ):				?>
+					<a class="btn btn-o btn-success" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+						title="Reservation for entry" href="<?php echo $this->url('flight', array('action'=>'addongoingentryflight','id'=>$id));?>">
+						<i class="fa fa-plus"></i> Entry Reservation 
+					</a><?php 
+				endif;
+			endif;
+				if($exitss['exres']!=1 && $exitss['exmode']==0):
+				 if($onGoingHotels['flight_status'] !=2 ):?>
+					<a class="btn btn-o btn-danger" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+						title="Reservation for Exit" href="<?php echo $this->url('flight', array('action'=>'addongoingexitflight','id'=>$id));?>">
+						<i class="fa fa-plus"></i> Exit Reservation 
+					</a><?php
+				endif; 
+			endif; ?>
+				<?php 
+					if($entryss['eres'] !=0 || $exitss['exres'] !=0):
+						if($onGoingHotels['flight_status'] !=2 ):?>
+						<a class="btn btn-o btn-warning" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+							title="Notify the executive" href="<?php echo $this->url('flight', array('action'=>'flightnotifyfile','id'=>$onGoingHotels['id']));?>">
+							<i class="fa fa-send"></i> Send to File Manager  
+						</a><?php
+					endif; 
+				endif;?>
+				<?php 
+				if($entryss['emode'] ==0  && $exitss['exmode'] ==1 ): 
+					if($entryss['eres'] !=0 ):
+						if($onGoingHotels['flight_status'] !=2 ):?>
+						<a class="btn btn-o btn-warning" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+							title="Notify the executive" href="<?php echo $this->url('flight', array('action'=>'flightnotifyfile','id'=>$onGoingHotels['id']));?>">
+							<i class="fa fa-plus"></i> Send to File Manager 
+						</a><?php
+						endif;
+					endif; 
+				endif;?>
+				<?php 
+				if($entryss['emode'] ==1  && $exitss['exmode'] ==0 ): 
+					if($entryss['exres'] !=0 ):
+						if($onGoingHotels['flight_status'] !=2 ):?>
+						<a class="btn btn-o btn-warning" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+							title="Notify the executive" href="<?php echo $this->url('flight', array('action'=>'flightnotifyfile','id'=>$onGoingHotels['id']));?>">
+							<i class="fa fa-plus"></i> Send to File Manager  
+						</a><?php
+						endif;
+					endif; 
+				endif;?>
+			</div>
+		</div>
+		<div class="space-6"></div>
+		<div class="row">
+			<div class="col-md-12">
+				<div class="table-responsive">
+					<table class="table table-bordered table-hover" id="sample-table-1">
+						<thead>
+							<tr>
+								<th>Entry Date</th>
+							
+								<th> Flight No.</th>
+								<th>Entry Mode</th>
+								<th>Entry Sector</th>
+								<th>Entry Arrangement</th>
+								<th>Reservation</th>
+								<th>Status</th>
+							</tr>
+						</thead>
+						<tbody><?php
+							foreach($entry as $entrys): 
+							foreach($flight as $flights): ?>
+								<tr>
+									<td><?php echo date('d-m-Y',strtotime($entrys['edate'])); ?> </td>
+									
+									<td><?php echo $flights['eflight_no'];?></td>
+									<td><?php 
+										if($entrys['emode']==0):
+											echo 'Air';
+										else:
+											echo 'Land';
+										endif;?>
+									</td>
+									 
+									<td><span class='label label-warning'> <?php  echo $this->entry_sector_obj->getColumn($entrys['esect'],'sector'); ?>
+									<td><?php 
+										if($entrys['earrg']==0):
+											echo 'Tour Operator';
+										elseif($entrys['earrg']==1):
+											echo 'Guest';
+										else:
+											echo 'Agent'; 
+										endif;?>
+									</td>
+									<td><?php
+									if($entrys['emode']==0):
+										if($entrys['eres']==0):?>
+											<span class='label label-danger'>Unreserved</span><?php
+										else:?>
+											<span class='label label-success'>Reserved</span><?php
+										endif;
+									else:?>
+										<span class='label label-success'>Arrange by Transport</span><?php
+									endif;
+									?></td>
+									<td><?php
+									switch($flights['entry_res']){
+										case 1: $bookingStatus = 'Reserved'; $label='success'; break;
+										case 2: $bookingStatus = 'Cancel'; $label='danger'; break;
+										case 3: $bookingStatus = 'Return'; $label='info'; break;
+										default: $bookingStatus = 'Unreserved'; $label='warning'; break;
+									}
+									?>
+									<span class='label label-<?php echo $label;?>'><?php echo $bookingStatus; ?></span>
+								   </td>	
+								</tr><?php
+							endforeach;
+							endforeach;?>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-12">
+				<div class="table-responsive">
+					<table class="table table-bordered table-hover" id="sample-table-1">
+						<thead>
+							<tr>
+								<th>Exit Date</th>
+								
+								<th> Flight No.</th>
+								<th>Exit Mode</th>
+								<th>Exit Sector</th>
+								<th>Exit Arrangement</th>
+								<th>Reservation</th>
+								<th>Status </th>
+							</tr>
+						</thead>
+						<tbody><?php
+							foreach($exit as $exits):
+                            foreach($flight as $flights):?>
+								<tr>
+									<td><?php echo date('d-m-Y',strtotime($exits['exdate'])); ?> </td>
+									
+									<td><?php echo $flights['exflight_no'];?></td>
+									<td><?php 
+										if($exits['exmode']==0):
+											echo 'Air';
+										else:
+											echo 'Land';
+										endif;?>
+									</td>
+								
+									<td><span class='label label-danger'> <?php  echo $this->entry_sector_obj->getColumn($exits['exsect'],'sector'); ?>
+									<td><?php 
+										if($exits['exarrg']==0):
+											echo 'Tour Operator';
+										elseif($exits['exarrg']==1):
+											echo 'Guest';
+										else:
+											echo 'Agent'; 
+										endif;?>
+									</td>
+									<td><?php
+									if($exits['exmode']==0):
+										if($exits['exres']==0):?>
+											<span class='label label-danger'>Unreserved</span><?php
+										else:?>
+											<span class='label label-success'>Reserved</span><?php
+										endif;
+									else:?>
+										<span class='label label-success'>Arrange by Transport</span><?php
+									endif;	?>
+									</td>
+									<td><?php
+										switch($flights['exit_res']){
+											case 1: $bookingStatus = 'Reserved'; $label='success'; break;
+											case 2: $bookingStatus = 'Cancel'; $label='danger'; break;
+											case 3: $bookingStatus = 'Return'; $label='info'; break;
+											default: $bookingStatus = 'Unreserved'; $label='warning'; break;
+										}
+										?>
+										<span class='label label-<?php echo $label;?>'><?php echo $bookingStatus; ?></span>
+									</td>
+									
+								</tr><?php
+							endforeach;
+							endforeach;?>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</fieldset><!--End of Group Flight Reservation -->
+<!--Sub Group Flight Reservation --><?php
+else: 
+	foreach($subgroupdata as $subgroupdatas):
+		extract($subgroupdatas);
+	endforeach;?>
+	<div class="widget-body">
+		<div class="widget-main padding-24">
+			<div class="row" id="convert-tb0">
+				<div class="col-lg-6" id="convert-tb1">
+					<ul class="list-unstyled spaced">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $this->group_obj->getColumn($subgroupdatas['app_group_id'], 'group_name'); ?> </b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $subgroupdatas['tg_no']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-6" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Sub Group Name:</b> &nbsp;<b class="blue"><?php echo $subgroupdatas['sub_group_name'];?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Sub Group Pax:</b> &nbsp;<b class="blue"><?php echo  $subgroupdatas['pax'];?></b>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="space-6"></div>
+	<h5><span class="red"><i class="fa fa-envelope" > </i> </span> Message from File Manager</h5>
+	<div class="alert alert-info fade in">
+		<?php echo $onGoingHotels['flight_msg'];?>
+	</div>
+	<fieldset>
+		<legend>
+			Flight Details
+		</legend>
+		<div class="row">
+			<div class="col-md-12"><?php 
+				foreach($subgroupflight as $subgroupflights):
+					extract($subgroupflights);
+				endforeach;
+				if($subgroupflights['reservation']==1 && $subgroupflights['mode']==0):
+				 if($subgroupflights['flight_status']==1):?>
+					<a class="btn btn-o btn-danger" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+						title="Reservation for Exit" href="<?php echo $this->url('flight', array('action'=>'addsubgroupflight','id'=>$subgroupflights['app_group_id']));?>">
+						<i class="fa fa-plus"></i> Exit Reservation 
+					</a><?php
+				 endif; 
+				endif; ?>
+				<?php 
+				if($subgroupflights['mode'] ==0 ): 
+					if($subgroupflights['reservation'] !=0 ):
+						if($subgroupflights['flight_status']==1 ):?>
+						<a class="btn btn-o btn-warning" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+							title="Notify the executive" href="<?php echo $this->url('flight', array('action'=>'subnotifyfile','id'=>$onGoingHotels['id']));?>">
+							<i class="fa fa-send"></i> Send to File Manager  
+						</a><?php
+						endif;
+					endif; 
+				endif;?>
+				<?php 
+				if($subgroupflights['mode'] ==1): 
+					if($subgroupflights['reservation'] !=0 ):
+						if($subgroupdatas['flight_status'] !=2 ):?>
+						<a class="btn btn-o btn-warning" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+							title="Notify the executive" href="<?php echo $this->url('flight', array('action'=>'subnotifyfile','id'=>$onGoingHotels['id']));?>">
+							<i class="fa fa-plus"></i> Send to File Manager  
+						</a><?php
+						endif;
+					endif; 
+				endif;?>
+			</div>
+		</div>
+		<div class="space-6"></div>
+		<div class="row">
+			<div class="col-md-12">
+				<div class="table-responsive">
+					<table class="table table-bordered table-hover" id="sample-table-1">
+						<thead>
+							<tr>
+								<th>Exit Date</th>
+								
+								<th>Flight No</th>
+								<th>Exit Mode</th>
+								<th>Exit Sector</th>
+								<th>Exit Arrangement</th>
+								<th>Reservation</th>
+								<th>Status </th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td><?php echo date('d-m-Y',strtotime($subgroupflights['to_date'])); ?> </td>
+								
+								<td><?php echo $subgroupflights['exflight_no'];?></td>
+								<td><?php 
+									if($subgroupflights['mode']==0):
+										echo 'Air';
+									else:
+										echo 'Land';
+									endif;?>
+								 </td>
+								<td><span class='label label-danger'> <?php  echo $this->entry_sector_obj->getColumn($subgroupflights['sector'],'sector'); ?>
+								<td><?php 
+									if($subgroupflights['arrangement']==0):
+										echo 'Tour Operator';
+									elseif($subgroupflights['arrangement']==1):
+										echo 'Guest';
+									else:
+										echo 'Agent'; 
+									endif;?>
+								</td>
+								<td><?php
+								if($subgroupflights['mode']==0):
+									if($subgroupflights['reservation']==0):?>
+										<span class='label label-danger'>Unreserved</span><?php
+									else:?>
+										<span class='label label-success'>Reserved</span><?php
+									endif;
+								else:?>
+									<span class='label label-success'>Arrange by Transport</span><?php
+								endif;	?>
+								</td>
+								<td><?php
+										switch($subgroupflights['reservation']){
+											case 1: $bookingStatus = 'Reserved'; $label='success'; break;
+											case 2: $bookingStatus = 'Cancel'; $label='danger'; break;
+											case 3: $bookingStatus = 'Return'; $label='info'; break;
+											default: $bookingStatus = 'Unreserved'; $label='warning'; break;
+										}
+										?>
+										<span class='label label-<?php echo $label;?>'><?php echo $bookingStatus; ?></span>
+							    </td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</fieldset><?php
+endif;?><!--End of sub group flight Reservation -->
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content"> </div>
+    </div>
+</div>

@@ -1,0 +1,126 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/addtransactionAction
+ * 
+ */
+?>
+ <style>
+	 .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<form method="post" action="<?php echo $this->url('exe', array('action' => 'addguide')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Guide </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div  class="form-group">
+					<label for="fname" class="control-label">First Name</label>
+					<input class="form-control" type="text" name="fname" id="fname"  placeholder="Enter First Name"  required />
+				</div>
+				<div class="form-group">
+					<label for="mname" class="control-label">Middle Name</label>
+					<input class="form-control" type="text" name="mname"  placeholder="Enter Middle Name"   />
+				</div>
+				<div class="form-group">
+					<label for="lname" class="control-label">Last Name</label>
+					<input class="form-control" type="text" name="lname"  placeholder="Enter Last Name"   />
+				</div>
+				<div class="form-group">
+					<label for="gender" class="control-label">Gender</label>
+					<select class="form-control" name="gender" id="gender" data-placeholder="Select"  >
+							<option value=""></option>
+							<option value="1">Male</option>
+							<option value="0">Female</option>
+							
+					</select>
+				</div>
+	
+				<div class="form-group">
+					<label for="contact" class="control-label">Contact</label>
+					<input class="form-control" type="text" name="contact"  placeholder="Enter Contact"  required />
+				</div>
+
+				<div class="form-group">
+					<label for="license" class="control-label">License Number</label>
+					<input class="form-control" type="text" name="license"  placeholder="Enter License Number"   />
+				</div>
+				<div class="form-group">
+					<label for="type_id" class="control-label">Guide Category</label>
+					<select multiple="" class="form-control " name="type_id[]" id="type_id" data-placeholder="Select"  >
+							<option value=""></option><?php 
+							foreach($gui as $guis): ?>
+							<option value="<?php echo $guis['id']; ?>">
+								<?php echo $guis['guide_type']; ?>
+							</option><?php 
+							endforeach; ?>
+					</select>
+					
+				</div>
+				<div class="form-group" id="language" style="display:none;">
+					<label for="lt" class="control-label">Specify Language</label>
+					<input class="form-control" type="text" name="lt"  placeholder="Enter Language Type"   />
+				</div>
+				<div class="form-group">
+					<label for="type" class="control-label">Type</label>
+					<select class="form-control" name="type" id="type" data-placeholder="Select" required >
+							<option value=""></option>
+							<option value="0">Freelancer</option>
+							<option value="1">Permanent</option>
+							<option value="2">Semi-permanent</option>
+							<option value="3">Language Speaking</option>
+							<option value="4">Emergency</option>
+							<option value="5">others</option>
+							
+					</select>
+				</div>
+				<div class="form-group">
+					<label for="status" class="control-label">Status</label>
+					<select class="form-control" name="status" id="status" data-placeholder="Select"  >
+							<option value=""></option>
+							<option value="1">Active</option>
+							<option value="0">Inactive</option>
+							
+					</select>
+				</div>
+			</div>
+		</div>
+	</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('#dob').datepicker();
+		$('#type_id').on('change',function(){
+			act=$(this).val();
+			other=0;
+
+			if(act!=null){
+            for(let i=0;i<act.length;i++){
+                if(act[i]==4){
+                    other=1;
+                    break;
+                } else {
+                    other=0;
+                }
+            }
+            if(other==1){
+                $('#language').show();
+            } else {
+                $('#language').hide();
+            }
+        }
+		});
+		
+	});
+</script>

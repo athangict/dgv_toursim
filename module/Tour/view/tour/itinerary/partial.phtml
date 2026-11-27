@@ -1,0 +1,49 @@
+<?php /*** partial in tourmaster ***/
+      $activitytype  = ($this->active == "activitytype")?"active":"";                                                   
+      $activities  = ($this->active == "activities")?"active":""; 
+      $sites  = ($this->active == "sites")?"active":"";   
+      $camp  = ($this->active == "camp")?"active":""; 
+      $park  = ($this->active == "park")?"active":"";  
+?>
+<br />
+<div class="tabbable" style="text:bold">
+    <ul class="nav nav-tabs nav-justified " id="myTab">
+    <li class="<?php echo $activitytype; ?>">
+            <a href="<?php echo $this->url('iti', array('action' => 'activitytype')); ?>">
+                <i class="blue ace-icon  fa fa-pencil-square bigger-120"></i>
+                <strong>Activity Type</strong>
+            </a>
+        </li>
+        <li class="<?php echo $activities; ?>">
+            <a href="<?php echo $this->url('itinerary', array('action' => 'activities')); ?>">
+                <i class="blue ace-icon fa fa-clipboard bigger-120"></i>
+                <strong>Activity</strong>
+            </a>
+        </li>
+        <li class="<?php echo $subactivities; ?>">
+            <a href="<?php echo $this->url('itinerary', array('action' => 'subactivities')); ?>">
+                <i class="blue ace-icon fa fa-list-alt bigger-120"></i>
+                <strong>Sub Activity</strong>
+            </a>
+        </li>
+        <li class="<?php echo $sites; ?>">
+            <a href="<?php echo $this->url('itinerary', array('action' => 'sites')); ?>">
+                <i class="blue ace-icon fa fa-list-alt bigger-120"></i>
+                <strong>Monuments & Sites</strong>
+            </a>
+        </li>
+        <li class="<?php echo $park; ?>">
+            <a href="<?php echo $this->url('itinerary', array('action' => 'park')); ?>">
+                <i class="blue ace-icon fa fa-list-alt bigger-120"></i>
+                <strong>park</strong>
+            </a>
+        </li>
+        <li class="<?php echo $camp; ?>">
+            <a href="<?php echo $this->url('itinerary', array('action' => 'camp')); ?>">
+                <i class="blue ace-icon fa fa-list-alt bigger-120"></i>
+                <strong>Camp</strong>
+            </a>
+        </li>
+    </ul>
+</div>
+<div class="space-12"></div>

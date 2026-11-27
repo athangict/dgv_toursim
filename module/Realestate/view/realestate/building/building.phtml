@@ -1,0 +1,67 @@
+<?php
+/**
+ *
+ * View -- of Realestate/GodownsizeController/indexAction
+ *
+ */
+
+$this->headTitle($this->title);
+
+
+?>
+
+<div class="card">
+	<div class="card-header">
+		<div class="btn-group pull-right">
+			<?php echo $this->button(2); ?>
+		</div>
+	</div>
+
+	<div class="table-responsive">
+		<table class="table card-table text-nowrap" id="dataTables">
+			<thead>
+				<tr>
+					<th>#</th>
+					<th>Block</th>
+					<th>Location</th>
+					<th>Asset ID</th>
+					<th>Building</th>
+					<th>Remarks</th>
+				  <th class="no-sort no-printpdf">Action</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php $i = 1;
+                     foreach ($buildings as $rows):
+                  ?>
+					<tr data-href="<?php echo $this->button(4, $rows['id']); ?>">
+						<td><?php echo $i++; ?> </td>
+						<td><?php echo $this->block->getColumn($rows['block'],'name'); ?></td>
+						<td><?php echo $this->locationObj->getColumn($rows['location'], 'location'); ?></td>
+						<td><strong><?php echo $this->asset->getColumn($rows['asset'],'assetid'); ?></strong></td>
+						<td><?php echo $this->asset->getColumn($rows['asset'],'name'); ?></td>                         
+						<td><?php echo $rows['remarks']; ?></td>
+						<td><?php echo $this->button(1, $rows['id']); ?></td>
+				    </tr>
+				<?php
+					$i++;
+					endforeach;
+				?>
+			</tbody>
+		</table>
+	</div>
+</div>
+<!-- for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+$('document').ready(function(){
+	$('#dataTables').DataTable({
+		"paging":   true,
+	});
+});
+</script>

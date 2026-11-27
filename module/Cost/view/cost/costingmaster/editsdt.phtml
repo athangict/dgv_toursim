@@ -1,0 +1,97 @@
+<?php
+/**
+ * View -- of Cost/CostingmasterController/editsdtAction
+ */
+	foreach($costing_head as $costing_heads):
+		extract($costing_heads);
+	endforeach;
+?>
+<form method="post" action="<?php echo $this->url('mas', array('action' => 'editsdt')); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Seasonal Dollar Tariff </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">
+				<input class="form-control" type="hidden" name="id"   value="<?php echo $costing_heads['id']?>"  required />
+				<div class="row">
+					<div  class="form-group col-lg-4" >
+						<label for="ct_head" class="control-label">Costing Head</label>
+						<input class="form-control" type="text" name="ct_head" id="ct_head"  value="<?php echo $costing_heads['costing_head']?>"  required />
+					</div>
+					<div  class="form-group col-lg-4">
+						<label for="value" class="control-label">Value</label>
+						<input class="form-control" type="text" name="value" id="value"  value="<?php echo $costing_heads['value']?>"  required />
+					</div>
+					<div  class="form-group col-lg-4">
+						<label for="currency" class="control-label">Currency</label>
+						<input class="form-control" type="text" name="currency" id="currency"  value='USD'   readonly />
+					</div>
+				</div>
+				<div class="row">
+					<div  class="form-group col-lg-4">
+						<label for="code" class="control-label">code</label>
+						<input type="text" placeholder="select" class="form-control" name="code" id="code" value ="<?php echo $this->ch_codeObj->getColumn($costing_heads['ct_head_code'],'code');?>" readonly>
+					</div>
+					
+					<div class="form-group col-lg-8" >
+						<label for="desc" class="control-label">Description</label>
+						<input class="form-control" type="text" name="desc"  value="<?php echo $costing_heads['description']?>"  />
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('#code').change(function() {this).val();
+			$.post(
+				"<?php echo $this->url('cost', ['action'=>'getcode']); ?>",
+				{
+					code: $(this).val()
+				},
+				function(data){
+					console.log(data);
+					$('#exsector').html(data.exsector);
+					$('#exsector').trigger('chosen:updated');
+				},'json'
+			);
+		});
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				activity_type_id: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						
+					}
+				},/* 
+				 code: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						remote: {
+                        message: 'Code is already in used',
+                        url: '<?php echo $this->url('cost', array('action' => 'getcode'));?>',
+                        type: 'POST',
+						}, 
+						
+					}
+				}, */ 
+				
+			}
+		});
+		
+	});
+</script>

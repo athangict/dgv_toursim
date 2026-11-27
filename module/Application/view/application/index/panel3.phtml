@@ -1,0 +1,162 @@
+<?php
+/**
+ * View -- of Application/IndexController/panel1Action
+ * chophel@athang.com
+ */
+	$this->headTitle($title);
+?>
+<?php echo $this->tabs_helper(array(5,6)); ?>
+<div class="page-header">
+    <div class ="row">
+		<div class ="col-lg-6">
+			<h1>Dashboard</h1>
+		</div>
+	</div>
+</div>
+<div class ="row">
+	<form id="#form" method="post" action="<?php echo $this->url('application',array('action'=>'panel3')); ?>"  enctype="multipart/form-data" >
+			<div class="col-lg-2">
+				<label for="period" class="control-label"><b>Period</b> </label>
+				<select name="period" id="period" class="form-control" onchange='this.form.submit()'>
+					<option value=""></option>
+					<?php foreach($period as $periods):?>
+						<option value="<?php echo $periods['id'];?>" <?php echo ($period_id==$periods['id'])?'selected':'';?>>
+							<?php echo $periods['period']; ?>
+						</option>
+					<?php endforeach; ?>
+				</select>
+			</div>
+		</form>
+	</div>
+	<br><!-- /.page-header -->
+<div class="page-body">
+	<div class="container-xl">
+		<div class="row row-deck row-cards">
+		    <div class="col-lg-9">
+				<div class="card">
+					<div class="card-body">
+					<h3 class="card-title" align="center">Financial</h3>
+						<div id="chart1"  class="canvas-chart"></div>
+						<?php
+							$Total_income = array();
+							$Total_expense = array();
+							$Total_net = array();
+							if($period_id==3){foreach($this->targetObj->getDistinct('year') as $target):
+								$start_date=$target.'-01-01';
+								$end_date=$target.'-12-31';
+										
+										
+											$pres_closing_balance = $this->transactiondetailObj->getClosingBalanceforPresPLS(1,1,1,$start_date,$end_date,3,4);	
+											$pres_closing_balance = ($pres_closing_balance < 0)? -$pres_closing_balance:$pres_closing_balance;
+										//	$prev_closing_balance = ($prev_closing_balance < 0.1)? -$prev_closing_balance:$prev_closing_balance;
+
+								array_push($Total_income,array("y"=>$pres_closing_balance,"x"=>$target));
+								$expense= $this->transactiondetailObj->getClosingBalanceforPresPLS(1,1,1,$start_date,$end_date, 4, 4);
+								array_push($Total_expense,array("y"=>$expense,"x"=>$target));
+								$net=$pres_closing_balance-$expense;
+								array_push($Total_net,array("y"=>$net,"x"=>$target));
+							endforeach;}
+							elseif($period_id==1){
+								$m=1;
+								for($i=1;$i<=4;$i++){
+									
+									$m1=$m+2;
+									$start_date=date('Y').'-'.$m.'-01';
+								$end_date=date('Y').'-'.$m1.'-31';
+										
+										
+											$pres_closing_balance = $this->transactiondetailObj->getClosingBalanceforPresPLS(1,1,1,$start_date,$end_date,3,4);	
+											$pres_closing_balance = ($pres_closing_balance < 0)? -$pres_closing_balance:$pres_closing_balance;
+										//	$prev_closing_balance = ($prev_closing_balance < 0.1)? -$prev_closing_balance:$prev_closing_balance;
+
+								array_push($Total_income,array("y"=>$pres_closing_balance,"x"=>$i));
+								$expense= $this->transactiondetailObj->getClosingBalanceforPresPLS(1,1,1,$start_date,$end_date, 4, 4);
+								array_push($Total_expense,array("y"=>$expense,"x"=>$i));
+								$net=$pres_closing_balance-$expense;
+								array_push($Total_net,array("y"=>$net,"x"=>$i));
+								$m=$m+3;
+								}
+							}
+							else{
+								for($i=1;$i<=12;$i++){
+									$start_date=date('Y').'-'.$i.'-01';
+									$end_date=date('Y').'-'.$i.'-31';
+										
+										
+											$pres_closing_balance = $this->transactiondetailObj->getClosingBalanceforPresPLS(1,1,1,$start_date,$end_date,3,4);	
+											$pres_closing_balance = ($pres_closing_balance < 0)? -$pres_closing_balance:$pres_closing_balance;
+										//	$prev_closing_balance = ($prev_closing_balance < 0.1)? -$prev_closing_balance:$prev_closing_balance;
+
+								array_push($Total_income,array("y"=>$pres_closing_balance,"x"=>$i));
+								$expense= $this->transactiondetailObj->getClosingBalanceforPresPLS(1,1,1,$start_date,$end_date, 4, 4);
+								array_push($Total_expense,array("y"=>$expense,"x"=>$i));
+								$net=$pres_closing_balance-$expense;
+								array_push($Total_net,array("y"=>$net,"x"=>$i));
+								}
+							}
+						?>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+	$('.app_icon').each(function(){
+		$(this).bind('click',function(){
+			location.href=$(this).attr('data-url');
+		});
+	});
+	$(function () {
+		var chart1 = new CanvasJS.Chart("chart1", {
+            animationEnabled: true,
+			exportFileName: "Financial",
+            exportEnabled: true,
+            // legend: {
+            //     verticalAlign: "center",
+            //     horizontalAlign: "right",
+				
+            // },
+			axisX: {
+				title: "Year"
+			},
+			axisY: {
+				title: "Amount"
+			},
+            theme: "light2",
+			axisX: {
+						interval: 1
+					},
+			data: [
+				{
+					type: "column",
+					toolTipContent: "Total Revenue:{y}",
+					legendText: "Total Revenue",
+					showInLegend: "true",
+					indexLabelPlacement: "outside",
+					dataPoints: <?php echo json_encode($Total_income, JSON_NUMERIC_CHECK); ?>
+				},
+				{
+					type: "column",
+					toolTipContent: "Total Expenditure:{y}",
+					legendText: "Total Expenditure",
+					showInLegend: "true",
+				//	indexLabel: "#total",
+					indexLabelPlacement: "outside",
+					dataPoints: <?php echo json_encode($Total_expense, JSON_NUMERIC_CHECK); ?>
+				},
+				{
+					type: "column",
+					toolTipContent: "Net:{y}",
+					legendText: "Net",
+					showInLegend: "true",
+				//	indexLabel: "#total",
+					indexLabelPlacement: "outside",
+					dataPoints: <?php echo json_encode($Total_net, JSON_NUMERIC_CHECK); ?>
+				}
+            ]
+        });
+        chart1.render();
+
+	});
+</script>

@@ -1,0 +1,65 @@
+<?php
+/**
+ * 
+ * View -- of Hr/MasterController/agentAction
+ * 
+ */
+	$this->headTitle($this->title);
+?>
+<?php echo $this->tabs_helper(array(3356,3140,3137,3145)); ?>
+<div class="card">
+    <div class="card-header">
+        <div class="btn-group pull-right">
+            <?php echo $this->button(2);?>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table card-table text-nowrap" id="dataTables">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Country</th>
+                    <th>Contact Person</th>
+                    <th>Contact No</th>
+                    <th>Email</th>
+                    <th>Date/Year of Partnership</th>
+                    <?php if($this->button(1)!=""):?>
+                    <th class="no-sort no-printpdf">Action</th>
+                    <?php endif;?>
+                    </tr>
+            </thead>
+            <tbody>
+                <?php
+					$i=1;
+					foreach ($this->paginator as $agents):?>
+                <tr>
+                    <td><b><?php echo $i++; ?></b></td>
+                    <td><b><?php echo $agents['aname']; ?></b></td>
+                    <td><b><?php echo $this->countryObj->getColumn($agents['country'],'name'); ?></b></td>
+                    <td><b><?php echo $agents['c_person']; ?></b></td>
+                    <td><b><?php echo $agents['phone']; ?></b></td>
+                    <td><b><?php echo $agents['email']; ?></b></td>
+                    <td><b><?php echo $agents['partnership']; ?></b></td>
+                    <?php if($this->button(1)!=""):?>
+                    <td><b><?php echo $this->button(1, $agents['id']);?></td>
+                    <?php endif;?>
+                </tr><?php 
+                    endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+$('document').ready(function() {
+    $('#dataTables').DataTable({
+        "paging": true,
+    });
+});
+</script>

@@ -1,0 +1,88 @@
+<?php
+/**
+ * 
+ * View -- of Hr/MasterController/payheadAction
+ * 
+ */
+	$this->headTitle($this->title);
+    foreach($hotel as $hotels);
+?>
+<div class="card">
+	<div class="card-header">
+       <div class="col-lg-4" id="convert-tb1">
+            <ul class="list-unstyled spaced">
+                    <li>
+                        <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Hotel Name:</b>&nbsp; <b class="grey"><?php echo $hotels['hotel_name']; ?> </b>
+                    </li>
+                    <li>
+                        <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Dzongkhag:</b>&nbsp; <b class="grey"><?php echo $this->dzo_obj->getColumn($hotels['dzongkhag_id'],'district'); ?> </b>
+                    </li>
+                    
+                    <li>
+                        <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Location:</b>&nbsp; <b class="grey"><?php echo $hotels['location']; ?> </b>
+                    </li>
+            </ul>
+		</div>
+		<div class="col-lg-4" id="convert-tb2">
+            <ul class="list-unstyled spaced pull-center">
+                <li>
+                    <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Category:</b> &nbsp;<b class="blue"><?php echo $this->cat_obj->getColumn($hotels['hotel_category'],'category');?></b>
+                </li>
+                <li>
+                    <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Room Inventory:</b> &nbsp;<b class="blue"><?php echo $hotels['capacity'];?></b> 
+                </li>
+            </ul>
+        </div>
+        <div class="col-lg-4" id="convert-tb2">
+            <ul class="list-unstyled spaced pull-center">
+                <li>
+                    <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Meal Plan:</b> &nbsp;<b class="blue"><?php echo ($hotels['meal_plan']==0)?'No':'Yes';?></b>
+                </li>
+                <li>
+                    <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Contract Details:</b> &nbsp;<b class="blue"><?php echo $hotels['phone'];?></b>
+                </li>
+            </ul>
+        </div>
+        <div class="btn-group pull-right">
+			<?php echo $this->button(2,$hotels['id']);?>
+		</div>
+	</div>
+	<div class="table-responsive">
+		<table class="table card-table text-nowrap" id="dataTables">
+			<thead>
+			  <tr>
+				<th rowspan="2">#</th>
+				<th rowspan="2">Room Type</th>
+		
+				<?php if($this->button(1)!=""):?>
+				  <th class="no-sort no-printpdf" rowspan="2">Action</th>
+				<?php endif;?>
+			  </tr>
+			</thead>
+			<tbody>
+				<?php
+				$i=1;
+				foreach ($hoteld as $rows):?>
+					<tr>
+						<td><b><?php echo $i++; ?></b></td>
+						<td><b> <?php echo $this->roomcat->getColumn($rows['room_type'],'room_type'); ?></b></td>
+						<?php if($this->button(1)!=""):?>
+                    <td><b><?php echo $this->button(1, $hotels['id'],'','3253');?></td>
+                    <?php endif;?>
+                </tr><?php 
+					endforeach; ?>
+			</tbody>
+		</table>
+	</div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+$('document').ready(function(){
+	$('#dataTables').DataTable({"paging":   true,});
+});
+</script>

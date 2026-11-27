@@ -1,0 +1,134 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/delindividualAction
+ * 
+ */
+
+?>
+<form method="post" id ="form" action="<?php echo $this->url('tour', array('action' => 'delindividual')); ?>"  enctype="multipart/form-data" >                 
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"><i class="fa fa-plus"></i> <b>Delete Individual Details</b></h4> 
+    </div><!-- /modal-header -->
+    <div class="modal-body">
+		<input type="hidden" name="group_id"  value="<?php echo $group_id;?>">
+		<div class="alert alert-danger fade in">
+			Are you sure you want to delete
+		</div>
+    </div><!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-danger"><i class="fa fa-check"></i> Delete </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div><!-- /modal-footer -->
+</form>
+<script type="text/javascript"> 	
+$(function() {
+
+	$('form select').chosen();
+	$('#dob_id').datepicker();	
+	$('#idate').datepicker();	
+	$('#edate').datepicker();
+	
+	//formValidation
+	/* $('form').formValidation({
+		framework: 'bootstrap',
+		excluded: ':disabled',
+		message: 'This value is not valid.',
+		fields: {
+			fname: {
+				validators: {
+					notEmpty: {
+						message: 'Please enter first name'
+					}
+				}
+			},
+				
+			dob: {
+				validators: {
+					notEmpty: {
+						message: 'Please enter dob'
+					}
+				}
+			},
+			gender: {
+				validators: {
+					notEmpty: {
+						message: 'Please select gender'
+					}
+				}
+			},
+			isstudent: {
+				validators: {
+					notEmpty: {
+						message: 'Please select is student or not'
+					}
+				}
+			},
+			passport: {
+				validators: {
+					notEmpty: {
+						message: 'Please provide the passport no'
+					}
+				}
+			},
+			nationality: {
+				validators: {
+					notEmpty: {
+						message: 'Please select the nationality'
+					}
+				}
+			},
+			cofresi: {
+				validators: {
+					notEmpty: {
+						message: 'Please select the country of residence'
+					}
+				}
+			},
+			city: {
+				validators: {
+					notEmpty: {
+						message: 'Please provide the city name'
+					}
+				}
+			},
+			vbhutan: {
+				validators: {
+					notEmpty: {
+						message: 'Please select the no. of times visited Bhutan'
+					}
+				}
+			},
+			dtype: {
+				validators: {
+					notEmpty: {
+						message: 'Please select the document type'
+					}
+				}
+			},
+			idate: {
+				validators: {
+					notEmpty: {
+						message: 'Please select the issue date'
+					}
+				}
+			},
+			edate: {
+				validators: {
+					notEmpty: {
+						message: 'Please select the expiry date'
+					}
+				}
+			},
+			cofissue: {
+				validators: {
+					notEmpty: {
+						message: 'Please select the country of issue'
+					}
+				}
+			},
+		}
+	}); */
+});  
+</script>

@@ -1,0 +1,323 @@
+<?php
+/**
+ * 
+ * View -- of Tour/HotelController/addongoinghotelAction
+ * 
+ */
+
+?>
+<style>
+    .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<div class="row">
+	<div class="col-lg-12">
+        <div class="widget widget-box">
+            <div class="widget-header">
+            	<h5 class="widget-title lighter smaller">
+				Add Hotel Details 
+				</h5>
+            </div>
+			<div class="widget-body">
+				<div class="widget-main">
+					<form method="post" action="<?php echo $this->url('hotel', array('action' => 'addongoinghotel')); ?>" enctype="multipart/form-data">
+						<input type="hidden" name="group_id" id="group_id" value="<?php echo $group_id;?>" >
+						<div class="row">
+						
+							<div class="form-group col-lg-3">
+								<label for="from_date" class="control-label">From Date</label>
+								<div class="date input-group" id="from_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+									<input class="form-control span2" name="from_date" id="from_date" type="text" value="<?php echo date('Y-m-d');?>" placeholder="Sales Date" readonly required>
+									<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+								</div>
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="to_date" class="control-label">To Date</label>
+								<div class="date input-group" id="to_date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+									<input class="form-control span2" name="to_date" id="to_date" type="text" value="<?php echo date('Y-m-d');?>" placeholder="Sales Date" readonly required>
+									<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+								</div>
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="no_of_night" class="control-label">No.of Nights</label>
+								<input class="form-control" id="no_of_night" name="no_of_night" value="" readonly />
+							</div>
+						
+							<div class="form-group col-lg-3">
+								<label for="dzongkhagId" class="control-label">Dzongkhag<span style="color:red;">*</span></label>
+								<select class="form-control " name="dzongkhagId" id="dzongkhagId" data-placeholder="Select"  >
+									<option value=""></option><?php 
+									foreach($dzo as $dzos): ?>
+									<option value="<?php echo $dzos['id']; ?>">
+										<?php echo $dzos['district']; ?>
+									</option><?php 
+									endforeach; ?>
+								</select>
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="hotel_cat" class="control-label">Hotel Category<span style="color:red;">*</span></label>
+								<select class="form-control " name="hotel_cat" id="hotel_cat" data-placeholder="Select"  >
+									<option value=""></option><?php 
+									foreach($hotelcat as $hotelcats): ?>
+									<option value="<?php echo $hotelcats['id']; ?>">
+										<?php echo $hotelcats['category']; ?>
+									</option><?php 
+									endforeach; ?>
+								</select>
+							</div>
+							<div class="form-group col-lg-3" id="select">
+								<label for="hotelId" class="control-label">Hotel<span style="color:red;">*</span></label>
+								<select class="form-control" name="hotelId" id="hotelId" data-placeholder="Select"  >
+									<option value=""></option>
+								</select>
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="room" class="control-label">Room Type</label>
+								<select class="form-control" name="room_type" id="room_type" data-placeholder="Select">
+									<option value="0">-</option> <!-- Show "-" as the label for option 0 -->
+									<?php foreach($roomtype as $roomtypes): ?>
+										<option value="<?php echo $roomtypes['id']; ?>">
+											<?php echo $roomtypes['room_type']; ?>
+										</option>
+									<?php endforeach; ?>
+								</select>
+
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="room_cat" class="control-label">Room Category<span style="color:red;">*</span></label>
+								<select class="form-control" name="room_cat" id="room_cat" data-placeholder="Select"  >
+									<option value="">Select</option>
+									<option value="1">Single</option>
+									<option value="2">Double</option>
+								</select>
+							</div>
+								<!-- <div class="form-group col-lg-3">
+								<label for="season" class="control-label">Season</label>
+								<select class="form-control" name="season" id="season" data-placeholder="Select"  >
+									<option value="">Select</option>
+									<option value="1">Peak Season</option>
+									<option value="2">Off Season</option>
+								</select>
+							</div> -->
+							<div class="form-group col-lg-3">
+								<label for="room" class="control-label">Number of Room<span style="color:red;">*</span></label>
+								<input type="number" class="form-control"  name="room" id="room" placeholder="Enter no of rooms "/>
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="published_rate" class="control-label">Published Rate<span style="color:red;">*</span></label>
+								<input type="number" class="form-control"  name="published_rate" id="published_rate" placeholder="Enter Published rate"/>
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="room_rate" class="control-label">Agency Rate<span style="color:red;">*</span></label>
+								<input type="number" class="form-control"  name="room_rate" id="room_rate" placeholder="Enter Agency rate"/>
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="meal_plan" class="control-label">Meal Plan</label>
+								<select class="form-control" name="meal_plan" id="meal_plan" data-placeholder="Select"  >
+									<option value=""></option>
+									<?php foreach($mealplan as $mealplans):?>
+										<option value="<?php echo $mealplans['id'];?>"><?php echo $mealplans['meal'];?></option>
+										<?php endforeach;?>
+								</select>
+							</div>
+							<div class="form-group col-lg-3">
+								<label for="no_pax" class="control-label">Number of pax</label>
+								<input type="number" class="form-control"  name="no_pax" id="no_pax" placeholder="Enter no of pax "/>
+							</div>
+							<div class="form-group col-lg-3" id="select">
+								<label for="booking" class="control-label">Booking Status</label>
+								<select class="form-control" name="booking" id="booking" data-placeholder="Select"  >
+									<option value=""></option>
+									<option value="1"> Reserved</option>
+									<option value="0"> Unreserved</option>
+									
+								</select>
+							</div> 
+							<div class="form-group col-lg-3">
+								<label for="contact" class="control-label">Contact No.</label>
+								<input type="text" class="form-control"  name="contact" id="contact" placeholder="Enter contact" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-lg-12">
+								<label for="remarks" class="control-label">Remarks</label>
+								<textarea maxlength="500" name="remarks" rows='2' class="form-control limited"></textarea>
+							</div>
+						</div>	
+						<br/>
+					<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+					<button type="button" class="btn btn-warning" onclick="javascript:history.back();" ><i class="fa fa-times"></i> Cancel </button> 
+					</div>
+					
+				</form>
+   			 </div>
+    	</div>
+	</div>
+</div> 
+
+<script>
+	$('document').ready(function(){
+		$('form select').chosen({allow_single_deselect:true});
+		
+		$('#from_date').datepicker();
+		$('#to_date').datepicker();
+		$('#res_date').datepicker();
+		
+		//no. of nights
+		$('#from_date').on('changeDate',function(ev){
+			var start = ev.date;
+			start = new Date(start);
+			
+			var end = $('#to_date').datepicker('getDate');
+			end = new Date(end);
+			var diffDays = parseInt((end - start) / (1000 * 60 * 60 * 24)); 
+			
+			if(start > end){
+				alert('The From_Date Should Be Smaller Than To_Date');
+				$('#from_date').datepicker("setDate", null);
+			}else{
+				$('#no_of_night').val(diffDays);
+			}
+		});
+		
+		$('#to_date').on('changeDate',function(ev){
+			var end = ev.date;
+			end = new Date(end);
+			
+			var start = $('#from_date').datepicker('getDate');
+			start = new Date(start);
+			
+			var diffDays = parseInt((end - start) / (1000 * 60 * 60 * 24)); 
+			
+			if(start > end){
+				alert('The To_Date Should Be Greater Than From_Date');
+				$("#to_date").datepicker("setDate", null);
+			}else{
+				$('#no_of_night').val(diffDays);
+			}
+			
+			//validate nos. of nights
+			$noNight = $('#no_of_night').val();
+			if($noNight > 0){
+				$.post(
+					"<?php echo $this->url('hotel', array('action' => 'validhotelres'));?>",
+					{
+						group_id:$('#group_id').val(),
+						no_nights:$('#no_of_night').val(),
+					},
+					function(data) {
+						//console.log(data);
+						if(data.val == 0){
+							alert('Total number of night exceeds');
+							$('.Todate').datepicker('setDate', null);
+						}
+					},
+					'json'
+				);
+			}
+		});
+		
+		$('#dzongkhagId,#hotel_cat').on('change', function(){
+		$.post(
+			"<?php echo $this->url('hotel', array('action' => 'gethotel')); ?>",
+			{
+				dzoId: $('#dzongkhagId').val(),
+				hotcatId: $('#hotel_cat').val(),
+			},
+			function(data){
+				console.log(data);
+				$("#hotelId").html(data.hotel);	
+				$("#hotelId").trigger('chosen:updated');
+			},
+			'json'
+			);	
+		});
+		$('#hotelId').on('change', function(){
+		$.post(
+			"<?php echo $this->url('hotel', array('action' => 'getroomtype')); ?>",
+			{
+				hotelId: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#room_type").html(data.roomtype);	
+				$("#room_type").trigger('chosen:updated');
+				$("#contact").val(data.contact);	
+			},
+			'json'
+			);	
+		});
+
+		$('#room_cat,#season').on('change', function(){
+		$.post(
+			"<?php echo $this->url('hotel', array('action' => 'getroomrate')); ?>",
+			{
+				roomtype: $('#room_type').val(),
+				roomcat: $('#room_cat').val(),
+				hotelId: $('#hotelId').val(),
+				season: $('#season').val(),
+			},
+			function(data){
+				console.log(data);
+				$("#room_rate").val(data.roomrate);	
+				$("#published_rate").val(data.published_rate);	
+			},
+			'json'
+			);	
+		});
+		//validation
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				to_date: {
+					validators: {
+						notEmpty: {
+							message: 'Please provide To_Date value.'
+						}
+					}
+				},
+				dzongkhagId: {
+					validators: {
+						notEmpty: {
+							message: 'Please select Dzongkhag.'
+						}
+					}
+				},
+				hotelId: {
+					validators: {
+						notEmpty: {
+							message: 'Please select hotel.'
+						},
+					}
+				},
+				room: {
+					validators: {
+						notEmpty: {
+							message: 'Please provide numbers of room.'
+						},
+						digits: {
+							message: 'Accepts number only.'
+						},
+					}
+				},
+
+
+				booking: {
+					validators: {
+						notEmpty: {
+							message: 'Please select a value.'
+						}
+					}
+				},
+			}
+		});
+		$('#from_date').on('changeDate',function(){
+			$('form').formValidation('revalidateField','from_date');
+		});
+		$('#to_date').on('changeDate',function(){
+			$('form').formValidation('revalidateField','to_date');
+		});
+	});
+</script>

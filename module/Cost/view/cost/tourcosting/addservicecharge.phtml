@@ -1,0 +1,130 @@
+<?php
+/**
+ * View -- of Cost/CostingmasterController/addndtAction
+ */
+ $cost=$costObj->get(array('group_id'=>$id,'costing_master'=>10));
+ if(!empty($cost)){
+	 $amt=$costObj->getColumn(array('group_id'=>$id,'costing_master'=>10),'total');
+ }
+ else{ $amt=0;}
+ $cost_head=$this->costObj->getCostHead(array('cd.group_id'=>$id));
+ //print_r($cost_head);exit;
+?>
+<form id="#form" method="post" action="<?php echo $this->url('cost', array('action' => 'addservicecharge','id'=>$id)); ?>" enctype="multipart/form-data">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="ace-icon fa fa-plus-square-o"></i> <?php echo $this->title; ?></h4>
+    </div>     
+    <div class="modal-body">    
+		<div class="panel panel-default">                       
+			<div class="panel-body">
+			<div class="form-group">
+					<label for="costing_head" class="control-label">Costing Head</label>
+					<select multiple class="form-control" name="costing_head[]" id="costing_head" data-placeholder="Select" >
+						<option></option>
+						<?php foreach($cost_head as $cost_heads):?>
+						<option value="<?php echo $cost_heads['costing_master'];?>"><?php echo $cost_heads['name'];?></option>
+						<?php endforeach;?>
+					</select>
+					
+				</div>
+				<div class="form-group">
+					<label for="percentage" class="control-label">Total</label>
+
+					<input class="form-control" name="tot" id="tot" type="text"  placeholder="" readonly required>
+				</div>
+				<div class="form-group">
+					<label for="percentage" class="control-label">Percentage</label>
+					<input class="form-control" name="percentage" id="percentage" type="number" value="0" placeholder="" required>
+					<input class="form-control" name="group" id="group" type="hidden" value="<?php echo $id;?>" >
+				</div>
+				<div class="form-group">
+					<label for="amount" class="control-label">Amount</label>
+						<input class="form-control" name="amount" id="amount" type="number"  value="<?php echo $amt;?>" placeholder="amount" readonly>
+				</div>
+				<div class="form-group">
+					<label for="gst_rate" class="control-label">GST Rate</label>
+						<select class="form-control" name="gst_rate" id="gst_rate" type="text"  placeholder="GST Rate" readonly>
+						<option value="">Select</option>
+						<?php foreach($gstrate as $rate): ?>
+								<option value="<?php echo $rate['rate']; ?>"><?php echo $rate['rate']; ?>%</option>
+							<?php endforeach; ?>
+						</select>
+				</div>
+				<div class="form-group">
+					<label for="gst_amt	" class="control-label">GST Amount</label>
+						<input class="form-control" name="gst_amt" id="gst_amt" type="number"  value="<?php echo 0.00;?>" placeholder="GST Amount" readonly>
+				</div>
+				<div class="form-group">
+					<label for="total	" class="control-label">Total</label>
+						<input class="form-control" name="total" id="total" type="number"  value="<?php echo 0.00;?>" placeholder="total" readonly>
+				</div>
+            </div>
+        </div>
+    </div>    
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form> 
+<script>
+	$(document).ready(function() {
+		$('#date').datepicker();
+		$('form select').chosen();
+		$('#costing_head').on('change', function(){
+			console.log($(this).val());
+		$.post(
+			"<?php echo $this->url('cost', array('action' => 'getamount')); ?>",
+			{
+				costing:$(this).val(),
+				groupId:$('#group').val()
+			},
+			function(data){
+				console.log(data);
+				$("#tot").val(data.tot);	
+			},
+			'json'
+		);	
+	});
+	$('#gst_rate').on('change', function(){
+			calculateGST();
+		
+	});
+	
+		var percentageInput = $('#percentage');
+		var totInput = $('#tot');
+
+		// Add event listeners for changes in the percentage and total inputs
+		percentageInput.on('input', calculateTotal);
+		totInput.on('input', calculateTotal);
+
+		// Function to calculate the total and update the amount input field
+		function calculateTotal() {
+			var percentage = parseFloat(percentageInput.val());
+			var tot = parseFloat(totInput.val());
+			var total = tot * (percentage / 100);
+			console.log("Percentage: ", percentage, " Total: ", total);
+
+			// Check if the total is a valid number
+			if (!isNaN(total)) {
+				$('#amount').val(total.toFixed(2)); // Display with 2 decimal places
+			} else {
+				$('#amount').val(''); // Clear field if invalid
+			}
+			calculateGST();
+		}
+		function calculateGST() {
+			var gst_rate = parseFloat($('#gst_rate').val());
+		var amount = parseFloat($('#amount').val());
+		var gst_amt = amount * (gst_rate / 100);
+		$('#gst_amt').val(gst_amt.toFixed(2));
+		calculateGrandTotal();
+		}
+		function calculateGrandTotal() {
+		var amount = parseFloat($('#amount').val());
+		var gstamount = parseFloat($('#gst_amt').val());
+			var total = amount + gstamount;
+		$('#total').val(total.toFixed(2));
+		}
+	});
+</script>

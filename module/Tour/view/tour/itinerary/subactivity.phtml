@@ -1,0 +1,62 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/subactivitiesAction
+ * 
+ */
+	$this->headTitle($this->title);
+
+?>
+<?php echo $this->tabs_helper(array(3108,3112,3392,3116,3117,3120)); ?>
+<div class="card">
+    <div class="card-header">
+        <div class="btn-group pull-right">
+            <?php echo $this->button(2);?>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table card-table text-nowrap" id="dataTables">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Sub Activity</th>
+                    <th>Description</th>
+                    <?php if($this->button(1)!=""):?>
+                    <th class="no-sort no-printpdf">Action</th>
+                    <?php endif;?>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+					$i=1;
+					foreach ($this->subactivity as $subactivitys):?>
+                <tr>
+                    <td><b><?php echo $i++; ?></b></td>
+                    <td><b><?php if($subactivitys['site_op']==0){echo $subactivitys['sub_activity_name'];}
+                    else if($subactivitys['site_op']==1){echo $this->monumentObj->getColumn($subactivitys['sites'],'name');}
+                    else if($subactivitys['site_op']==2){echo $this->parkObj->getColumn($subactivitys['sites'],'name');}
+                    else if($subactivitys['site_op']==3){echo $this->campObj->getColumn($subactivitys['sites'],'name');} ?>
+                </b></td>
+                    <td><b><?php echo $subactivitys['description']; ?></b></td>
+                    <?php if($this->button(1)!=""):?>
+                    <td><b><?php echo $this->button(1, $subactivitys['id']);?></td>
+                    <?php endif;?>
+                </tr><?php 
+                    endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+$('document').ready(function() {
+    $('#dataTables').DataTable({
+        "paging": true,
+    });
+});
+</script>

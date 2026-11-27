@@ -1,0 +1,132 @@
+<?php
+/**
+ * 
+ * View -- of Hr/MasterController/payheadAction
+ * 
+ */
+	$this->headTitle($title);
+	foreach($package as $packages):
+		// echo print_r($packages);
+		extract($packages);
+	endforeach;
+?>
+<div class="card">
+	<div class="card-header">
+	<!-- <legend>
+	Itinerary Details
+</legend> -->
+	<div class="row" id="convert-tb0">
+		<div class="col-lg-6" id="convert-tb1">
+			<ul class="list-unstyled spaced">
+				<li>
+					<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Package Name:</b>&nbsp; <b class="blue"><?php echo $packageObj->getColumn($packages['package'],'name'); ?></b>
+				</li>
+				
+			</ul>
+		</div>
+		<div class="col-lg-6" id="convert-tb2">
+			<ul class="list-unstyled spaced pull-center">
+				<li>
+					<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of days</b> &nbsp;<b class="blue"><?php echo $packages['no_of_days']; ?></b>
+				</li> 
+			</ul>
+		</div>
+	</div>
+		<div class="btn-group pull-right">
+			<!-- <?php if($status != 4): ?>    
+			<a class="btn btn-primary" href="<?php echo $this->url('iti', ['action'=>'additinerary', 'id'=>$id]);?>">
+				<i class="fa fa-plus"></i> Add Itinerary
+			</a>
+		<?php endif; ?> -->
+			<?php if($status != 4){ echo $this->button(2,$id);}?>
+		</div>
+	</div>
+	<div class="card-body">
+		<div class="table-responsive"><?php
+		if(sizeof($itinerary) > 0):?>
+				<table class="table table-bordered table-hover" id="sample-table-1">
+					<thead>
+						<tr>
+							<th>Day</th>
+							<!-- <th>Activity Type</th> -->
+							<th>Activity</th>
+							<!-- <th>Sub Activity</th> -->
+							<th>Place</th>
+							<th>Remarks</th>
+							 <?php if($status != 4): ?><th>Action</th> <?php endif;?>
+						</tr>
+					</thead>
+					<tbody><?php
+						$day=1;
+						//echo '<pre>'; print_r($itinerary); exit;
+						foreach($itinerary as $itinerarys):
+							$act=explode(",", $itinerarys['tm_activities_id']);
+							$dzo=explode(",", $itinerarys['dzongkhag']);
+						?>
+							<tr>
+								<td>Day <?php echo $day++; ?></td>
+								<!-- <td><?php echo $this->Activity_type_obj->getColumn($itinerarys['tm_activity_type_id'],'name'); ?></td> -->
+								<td><?php for($i=0;$i<sizeof($act);$i++){
+									if($act[$i]==2){
+										echo $itinerarys['act_name'];
+									}
+									else{echo $this->Activity_obj->getColumn($act[$i],'name'); }
+									
+									echo '<br>';}?>
+									
+								</td>
+								<!-- <td><?php if($itinerarys['tm_sub_id']==0){echo "";}
+								else{ 
+									foreach($this->itineraryDObj->get(array('itinerary'=>$itinerarys['id'])) as $itid):
+										if($itid['sub_act']==2){
+											echo $itid['sub_act_manual'];
+										}
+										else{foreach($this->sub_obj->get($itid['sub_act']) as $subact);
+											if($subact['site_op']==1){
+												echo $this->monuobj->getColumn($subact['sites'],'name');
+											}
+											else if($subact['site_op']==2){
+												echo $this->parkobj->getColumn($subact['sites'],'name');
+											}
+											else if($subact['site_op']==3){
+												echo $this->campobj->getColumn($subact['sites'],'name');
+											}
+											else{ echo $subact['sub_activity_name']; }
+											echo '<br>';}
+										
+								endforeach;}?></td> -->
+								<td><?php 
+								 for($i=0;$i<sizeof($dzo);$i++){
+									
+									echo $this->dzongkhagObj->getColumn($dzo[$i],'district');
+									if($i<sizeof($dzo)-1){echo ', ';}else{echo "";}}?></td> 
+								<td> <?php echo $itinerarys['remarks']; ?></td>
+								<?php  if($status != 4):?><td><?php  echo $this->button(6, $itinerarys['id'],'','3130');?></td>
+								<?php  endif;?></tr>
+							<?php endforeach; ?>
+					</tbody>
+				</table><?php 
+			else: ?>
+				<div class="alert alert-info fade in">
+					Please add Itinerary details</h2>
+				</div><?php 
+			endif;?>
+			 <?php if($status != 4): ?>
+				<a href="<?php echo $this->url('iti', array('action'=>'commit','id'=>$id));?>" class="btn btn-success pull-right">
+					<i class="fa fa-thumbs-up"></i> Confirm
+				</a>
+		<?php endif; ?>
+		</div>
+	</div>
+</div>
+	<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+$('document').ready(function(){
+	$('#dataTables').DataTable({"paging":   true,});
+});
+</script>

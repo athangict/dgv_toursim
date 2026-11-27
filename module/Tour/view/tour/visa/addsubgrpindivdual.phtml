@@ -1,0 +1,185 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/addindividualAction
+ * 
+ */
+?>
+<style>
+	 .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<form method="post" id ="form" action="<?php echo $this->url('visa', array('action' => 'addsubgrpindivdual','id' => $this->id)); ?>"  enctype="multipart/form-data" >                 
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"><i class="fa fa-plus"></i> <b>Add Individual Details</b></h4> 
+    </div><!-- /modal-header -->
+    <div class="modal-body">
+	 <div  class="form-group">
+				<label for="indiv_id_subgrp" class="control-label">Guest</label>
+				<select type="text" placeholder="Enter Activity type" class="form-control" name="indiv_id_subgrp" id="indiv_id_subgrp">
+					<option value=""></option>
+					<?php foreach($individual as $individuals):?>
+					<option value="<?php echo $individuals['id']; ?>">
+						<?php echo $individuals['fname'].' '.$individuals['mname'].' '.$individuals['lname']; ?>
+					</option>
+					<?php endforeach; ?>
+				</select>
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="fname" class="control-label">First Name</i></label>	
+				<select class="form-control" name="fname" id="fname" data-placeholder="Select"  >
+				   <option value=""></option>	
+				</select>
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="mname" class="control-label">Middle Name</i></label>	
+				<select class="form-control" name="mname" id="mname" data-placeholder="Select"  >
+				   <option value=""></option>	
+				</select>
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="lname" class="control-label">Last Name</i></label>	
+				<select class="form-control" name="lname" id="lname" data-placeholder="Select"  >
+				   <option value=""></option>	
+				</select>
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="dob" class="control-label">Date Of Birth</i></label>	
+				<select class="form-control" name="dob" id="dob" data-placeholder="Select"  >
+				   <option value=""></option>	
+				</select>
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="nationality_birth" class="control-label">Nationality</i></label>
+				<select class="form-control" name="nationality_birth" id="nationality_birth" data-placeholder="Select"  >
+					<option value=""></option>	
+				</select>						   
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="gender" class="control-label">Gender</i></label>
+				<select class="form-control" name="gender" id="gender" data-placeholder="Select"  >
+					<option value=""></option>	
+				</select>
+				</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="plc_of_birth" class="control-label">Country of residence</i></label>
+				<select class="form-control" name="plc_of_birth" id="plc_of_birth" data-placeholder="Select"  >
+					<option value=""></option>	
+				</select>						   
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="city" class="control-label">City</i></label>
+				<div class="form-group">
+					<select class="form-control" name="city" id="city" data-placeholder="Select" />	
+						<option value=""></option>	
+					</select>
+			    </div>		   
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="passport" class="control-label">Passport No</i></label>
+				<select class="form-control" name="passport" id="passport" data-placeholder="Select" />	
+					<option value=""></option>	
+					</select>
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="country_of_issue" class="control-label">Place of issue</i></label>
+				<select class="form-control" name="country_of_issue" id="country_of_issue" data-placeholder="Select"  >
+					<option value=""></option>	
+				</select>						   
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="issue_date" class="control-label">Date of issue</i></label>	
+				<select class="form-control" name="issue_date" id="issue_date" data-placeholder="Select"  >
+					<option value=""></option>	
+				</select>		
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="expiry_date" class="control-label">Expiry Date</i></label>	
+					<select class="form-control" name="expiry_date" id="expiry_date" data-placeholder="Select"  >
+						<option value=""></option>	
+				</select>
+			</div>
+			<div class="form-group col-lg-4" id="hide">
+				<label for="document_type" class="control-label"> Type of passport</i></label>
+				<select class="form-control" name="document_type" id="document_type" data-placeholder="Select"  >
+					<option value=""></option>	
+				</select>						   
+			</div>
+			
+			<div class="form-group col-lg-4" id="hide">
+				<label for="visit_bhutan" class="control-label">Is this your first visit to Bhutan?</i></label>
+				<select class="form-control" name="visit_bhutan" id="visit_bhutan" data-placeholder="Select"  >
+					<option value=""></option>	
+				</select>					   
+			</div>
+		</div>
+	     <div class="row">  
+			<div class="form-group col-lg-6 offset-lg-6" id="hide">
+				<div class="form-group">
+					<label for="img" class="control-label">Passport:</label>
+					<select class="form-control" name="image-file" id="uploadfile" data-placeholder="Select"  >
+						<option value=""></option>	
+				</select>
+				</div>
+		   </div>
+	  </div><!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div><!-- /modal-footer -->
+</form>
+<script type="text/javascript">	 
+	$(function(){ 
+		$('#date').datepicker();
+		$('#date').on('changeDate',function(){
+			$('form').formValidation('revalidateField', $(this).attr('id'));
+		});
+		
+		$('#indiv_id_subgrp').on('change',function(){
+			//alert($(this).val()); 
+			$.post(
+				"<?php echo $this->url('flight', array('action' => 'getindividual'));?>",
+				{
+					id:$(this).val()
+				},
+				function(data){
+					console.log(data)
+					$('#passport').html(data.passport);
+					$('#passport').trigger('chosen:updated');
+					$('#dob').html(data.dob);
+					$('#dob').trigger('chosen:updated');
+					$('#nationality_birth').html(data.birth);
+					$('#nationality_birth').trigger('chosen:updated');
+					$('#gender').html(data.gender);
+					$('#gender').trigger('chosen:updated');
+					$('#city').html(data.city);
+					$('#city').trigger('chosen:updated');
+					$('#plc_of_birth').html(data.plc_of_birth);
+					$('#plc_of_birth').trigger('chosen:updated');
+					$('#country_of_issue').html(data.country_of_issue);
+					$('#country_of_issue').trigger('chosen:updated');
+					$('#issue_date').html(data.issue_date);
+					$('#issue_date').trigger('chosen:updated');
+					$('#expiry_date').html(data.expiry_date);
+					$('#expiry_date').trigger('chosen:updated');
+					$('#document_type').html(data.document_type);
+					$('#document_type').trigger('chosen:updated');
+					$('#visit_bhutan').html(data.visit_bhutan);
+					$('#visit_bhutan').trigger('chosen:updated');
+					$('#uploadfile').html(data.uploadfile);
+					$('#uploadfile').trigger('chosen:updated');
+					$('#fname').html(data.fname);
+					$('#fname').trigger('chosen:updated');
+					$('#mname').html(data.mname);
+					$('#mname').trigger('chosen:updated');
+					$('#lname').html(data.lname);
+					$('#lname').trigger('chosen:updated');
+				},
+				'json'
+			); 
+		});
+	$('div#hide').hide();
+	});    
+</script>

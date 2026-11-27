@@ -1,0 +1,81 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TransportController/addgrouptransportAction
+ * 
+ */
+foreach ($group_trek as $group_treks);
+?>
+ <style>
+	 .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<form method="post" action="<?php echo $this->url('trans', array('action' => 'addgrouptrek')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Transport Reservation</h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-def ault">                       
+			<div class="panel-body">   
+				<input type="hidden" name="id" id="id" value="<?php echo $id;?>">
+					<input type="hidden" name="group_id" id="group_id" value="<?php echo $group_treks['app_group_id'];?>">
+				<div class="row">
+					<div class="form-group col-lg-4">
+						<label for="no_of_horses" class="control-label">No.of horses</label>
+						<div class="form-group">
+							<input type="text" name="no_of_horses" class="form-control" value="<?php echo $group_treks['no_of_horses']; ?>">
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="camp_manager" class="control-label">Camp Manager</label>
+						<div class="form-group">
+							<select type="text" class="form-control" id="camp_manager" name="camp_manager"  >
+								<option value=""></option>
+								<?php foreach($campmanager as $campmanagers):?>
+								<option value="<?php echo $campmanagers['id']; ?>" <?php echo ($campmanagers['id']==$group_treks['camp_manager'])?'selected':'';?>>
+									<?php echo $campmanagers['camp_manager'];?>
+								</option><?php 
+								endforeach; ?>
+							</select>	
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="room_arrangement" class="control-label">Room Arrangement</label>
+						<div class="form-group">
+							<input type="text" name="room_arrangement" class="form-control" value="<?php echo $group_treks['room_arrangement']; ?>">
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="treking_equip" class="control-label">Trekking Equipment</label>
+						<div class="form-group">
+							<input type="text" name="treking_equip" class="form-control" value="<?php echo $group_treks['treking_equip']; ?>">
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="status" class="control-label">Status</label>
+						<div class="form-group">
+							<select class="form-control" type="text" name="status" id="status[]" required >
+								<option value=""> </option>
+								<?php 
+									foreach($trekStatusObj->getAll() as $ts):
+										$selected = ($ts['id'] == $group_treks['status'])?'selected':'';
+										$status = explode(',', $ts['mapped']);
+										if(in_array(4, $status)){
+								?>
+								<option value="<?php echo $ts['id']; ?>"<?php echo $selected; ?>><?php echo $ts['status']; ?></option>
+										<?php } endforeach;?>
+							</select>		
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>

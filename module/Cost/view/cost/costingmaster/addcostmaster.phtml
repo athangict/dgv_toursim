@@ -1,0 +1,95 @@
+<?php
+/**
+ * View -- of Cost/CostingmasterController/addndtAction
+ */
+?>
+<form method="post" action="<?php echo $this->url('mas', array('action' => 'addcostmaster')); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Costing Master </h4>
+    </div> <!-- /modal-header -->
+
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">
+				<div class="row">
+					<div  class="form-group col-lg-4" >
+						<label for="name" class="control-label">Name</label>
+						<input class="form-control" type="text" name="name" id="name"  placeholder="Enter name"  required />
+					</div>
+					<!--<div  class="form-group col-lg-4">
+						<label for="head" class="control-label">Head</label>
+						<input class="form-control" type="text" name="head" id="head"  placeholder="Enter the value"   />
+					</div>
+					<div class="form-group col-lg-4">
+                        <label for="subhead" class="control-label">Sub Head</label>
+						<input class="form-control" type="text" name="subhead" id="subhead"  placeholder="Enter the description"   />
+					</div>-->
+					<div class="form-group col-lg-4">
+						<label for="fixed" class="control-label">Fixed</label>
+					<div>
+						<label>
+							<input type="radio" name="fixed" value="0"> Yes
+						</label>
+						<label>
+							<input type="radio" name="fixed" value="1"> No
+						</label>					   
+					</div>
+					</div>
+					<div class="form-group col-lg-4" id="rate" style="display: none;">
+						<label for="rate" class="control-label">Rate</label>
+						<input type="number" class="form-control" name="rate" id="rate" value="0" placeholder="Enter rate">
+					</div>
+				</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+
+		$('input[name="fixed"]').on('change', function () {
+            if ($(this).val() === "0") {
+                $('#rate').show();
+            } else {
+                $('#rate').hide();
+            }
+        });
+
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				activity_type_id: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						
+					}
+				},/* 
+				 code: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						remote: {
+                        message: 'Code is already in used',
+                        url: '<?php echo $this->url('cost', array('action' => 'getcode'));?>',
+                        type: 'POST',
+						}, 
+						
+					}
+				}, */ 
+				
+			}
+		});
+		
+	});
+</script>

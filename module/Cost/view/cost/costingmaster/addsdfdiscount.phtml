@@ -1,0 +1,77 @@
+<?php
+/**
+ * View -- of Cost/CostingmasterController/addndtAction
+ */
+?>
+<form method="post" action="<?php echo $this->url('mas', array('action' => 'addsdfdiscount')); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Sustainable Development Fee Free ZOne Discount </h4>
+    </div> <!-- /modal-header -->
+
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">
+				<div class="row">
+					<div  class="form-group col-lg-4" >
+						<label for="entry" class="control-label">Entry</label>
+						<input class="form-control" type="text" name="entry" id="entry"  placeholder="Enter costing Exit"  required />
+					</div>
+					<div  class="form-group col-lg-4">
+						<label for="exit" class="control-label">Exit</label>
+						<input class="form-control" type="text" name="exit" id="exit"  placeholder="Enter the exit"  required />
+					</div>
+					<div class="form-group col-lg-4">
+                        <label for="percent" class="control-label">Percent</label>
+						<input class="form-control" type="text" name="percent" id="percent"  placeholder="Enter the percent"  required />
+					</div>
+				</div>
+				<div class="row">
+                   <div class="form-group col-lg-4">
+                        <label for="source" class="control-label">Source</label>
+						<input class="form-control" type="text" name="source" id="source"  placeholder="Enter the source"   required />
+					</div>
+				</div>	
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				activity_type_id: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						
+					}
+				},/* 
+				 code: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						remote: {
+                        message: 'Code is already in used',
+                        url: '<?php echo $this->url('cost', array('action' => 'getcode'));?>',
+                        type: 'POST',
+						}, 
+						
+					}
+				}, */ 
+				
+			}
+		});
+		
+	});
+</script>

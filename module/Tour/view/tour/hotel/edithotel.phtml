@@ -1,0 +1,153 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/addtransactionAction
+ * 
+ */
+  foreach($hotel as $hotels):
+		extract($hotels);
+		
+	endforeach;
+?>
+
+<form id="form" method="post" action="<?php echo $this->url('hotel', array('action' => 'edithotel','id'=>$hotels['id'])); ?>" enctype="multipart/form-data">
+<input type="hidden" name="id"  value="<?php echo $hotels['id'];?>">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Hotel </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">  
+				<div class="form-group col-lg-4">
+					<label for="hotel_name" class="control-labe l">Hotel Name </label>
+					<input class="form-control" type="text" name="hotel_name"  value="<?php echo $hotels['hotel_name']; ?>"   />
+				</div>
+				<div  class="form-group col-lg-4">
+					<label for="location" class="control-label">Location</label>
+					<input class="form-control" type="text" name="location"  value="<?php echo $hotels['location']; ?>"   />  
+				</div>
+				<div  class="form-group col-lg-4">
+					<label for="dzongkhag_id" class="control-label">Dzongkhag</label>
+					    <select type="text" class="form-control" id="dzongkhag_id" name="dzongkhag_id"  >
+							<option value=""></option>
+							<?php foreach($dzo as $dzos):?>
+							<option value="<?php echo $dzos['id']; ?>" 
+							<?php echo ($dzos['id']==$hotels['dzongkhag_id'])?'selected':'';?>>
+								<?php echo $dzos['district'];?>
+							</option><?php 
+							endforeach; ?>
+						</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="category_id" class="control-label">Category</label>
+					<select class="form-control" name="category_id" id="category_id" data-placeholder="Select" >
+						<option value="">Select</option>
+						<?php foreach($cate as $cates): ?>
+							<option value="<?php echo $cates['id']; ?>" <?php echo ($cates['id'] == $hotels['hotel_category']) ? 'selected' : ''; ?>>
+								<?php echo $cates['category']; ?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="status" class="control-label">Status</label>
+					<select class="form-control" type="text" name="gender"    >
+						<?php $selected = ($hotels['status']==1)?'selected':'';?>
+						<?php $selected1 = ($hotels['status']==0)?'selected':'';?>
+						<option value="1"<?php echo $selected; ?>> Active</option>
+						<option value="0"<?php echo $selected1; ?>>Inactive</option>
+				   </select>	
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="status" class="control-label">Meal Plan</label>
+					<select class="form-control" name="status" id="status" data-placeholder="Select"  >
+							<option value=""></option>
+							<?php foreach($meal as $meals):?>
+								<option value="<?php echo $meals['id'];?>" <?php echo ($meals['id']==$hotels['meal_plan'])?'selected':'';?>><?php echo $meals['meal'];?>
+							<?php endforeach;?>
+							
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="capacity" class="control-label">Occupancy Capacity</label>
+					<input class="form-control" type="text" name="capacity"  placeholder="Enter Occupancy Capacity" value="<?php echo $hotels['capacity']; ?>"   />
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="phone" class="control-label">Contact No</label>
+					<input class="form-control" type="text" name="phone"  value="<?php echo $hotels['phone']; ?>"   />
+				</div>
+			</div>
+		</div>
+	</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div> 
+	<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		const fv = FormValidation.formValidation(document.getElementById('form'), {
+		fields: {
+			'hotel_name': {
+				validators: {
+					notEmpty: {
+						message: 'Please Enter Hotel Name.'
+					}
+				}
+			},
+			'location': {
+				validators: {
+					notEmpty: {
+						message: 'Please select location.'
+					}
+				}
+			},
+			'dzongkhag_id': {
+				validators: {
+					notEmpty: {
+						message: 'Please select dzongkhag.'
+					}
+				}
+			},
+			'subhead': {
+				validators: {
+					notEmpty: {
+						message: 'Please select party.'
+					}
+				}
+			},
+			'phone': {
+				validators: {
+					notEmpty: {
+						message: 'Please enter contact No.'
+					}
+				}
+			},
+			'category_id': {
+				validators: {
+					notEmpty: {
+						message: 'Please select Category.'
+					}
+				}
+			},
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	});
+</script>
+</form>

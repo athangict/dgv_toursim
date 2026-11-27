@@ -1,0 +1,10 @@
+
+<?php /** View Attachment**/
+
+	foreach($individual_data as $individual_datas):
+		extract($individual_datas);
+	endforeach;
+?>
+<a href="<?php echo $this->url('visa', array('action'=>'postfilerender', 'id'=>$individual_datas['id'])); ?>" title="Veiw Attachment">
+	<i class="green fa fa-download bigger-120"> </i>
+</a>

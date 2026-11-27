@@ -1,0 +1,112 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/individualAction
+ * 
+ */
+	$this->headTitle($title);
+	
+	foreach($subgroupdata as $subgroupdatas):
+	//	extract($subgroupdatas);
+	endforeach;
+	foreach($subgroupvisa as $subgroupvisas):
+		extract($subgroupvisas);
+	endforeach;
+//	echo '<pre>'; print_r($individual_datas); exit;
+?>
+<?php 
+?>
+<div class="container-fluid bg-white">
+	<b><?php //echo $group_datas['group_name']; ?></b>
+	<div class="widget-body">
+		<div class="widget-main padding-20">
+			<div class="row" id="convert-tb0">
+				<div class="col-lg-6" id="convert-tb1">
+					<ul class="list-unstyled spaced">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Name in passport:</b>&nbsp; <b class="grey"><?php echo $subgroupvisas['fname'].' '.$subgroupvisas['mname']. ' '.$subgroupvisas['lname']; ?> </b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>DOB:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['dob']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Place of birth:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['plc_of_birth']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Current nationality:</b>&nbsp; <b class="blue"><?php echo $this->nationality_obj->getColumn($subgroupvisas['cur_nationality'],'nationality'); ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Nationality at birth :</b>&nbsp; <b class="blue"><?php echo $this->nationality_obj->getColumn($subgroupvisas['nationality_birth'],'nationality'); ?></b>
+						</li>
+						<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Gender:</b>&nbsp; <b class="blue"><?php if($subgroupvisas['gender']==0):echo 'Male';else:echo 'Female';	endif;?></b>																							
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Marital Status:</b>&nbsp; <b class="blue"><?php if($subgroupvisas['m_status']==0):echo 'Unmarried';else:echo 'Married';	endif;?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Passport number:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['passport']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Place of Issue:</b>&nbsp; <b class="blue"><?php echo $this->country_obj->getColumn($subgroupvisas['country_of_issue'],'country'); ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Date of issue:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['issue_date']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Valid till :</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['expiry_date']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Passport Type:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['document_type']; ?><?php if($subgroupvisas['document_type']==0):echo 'Ordinary'; elseif($individual_datas['document_type']==1):echo 'Official'; elseif($individual_datas['document_type']==2):echo 'Diplomatic'; else: echo 'UN Laissez-pas';	endif;?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Permanent Address:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['per_addrss']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Telephone Number:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['phone']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Current occupation:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['occupation']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Period from which visa required:From:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['visa_fdate']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Period from which visa required:To:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['visa_tdate']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Port of entry:</b>&nbsp; <b class="blue"><?php echo $this->esec_obj->getColumn($subgroupvisas['eport'],'sector'); ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Port of exit:</b>&nbsp; <b class="blue"><?php echo $this->exsec_obj->getColumn($subgroupvisas['export'],'sector'); ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Purpose of visit:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['purpose']; ?></b>
+						</li>
+						<li> 
+
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Are you accompanying or accompanied by your spouse/parents/children?:</b>&nbsp; <b class="blue"><?php if($subgroupvisas['accom']==0):echo 'No';else:echo 'Yes';	endif;?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>If Yes, please provide name of the spouse/parents/children:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['accom_name']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Is this your first visit to Bhutan?:</b>&nbsp; <b class="blue"><?php if($subgroupvisas['visit_bhutan']==0):echo 'No';else:echo 'Yes';	endif;?></b>
+						</li>
+						
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>If No, please provide detail of previous visit:</b>&nbsp; <b class="blue"><?php echo $subgroupvisas['visit_detls']; ?></b>
+						</li>
+	<!--				<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<img style="width:50px;height:25px" src="<?php //echo $this->basePath()."/upload/profile/".$subgroupdatas['pro_image'];?>"/>
+							<a class="btn btn-xs btn-success" href="<?php //echo $this->url('visa', array('action'=>'render', 'id'=>$subgroupdatas['id'])); ?>">
+								<i class="fa fa-download bigger-120"> </i>
+							</a>
+						</li>-->
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+

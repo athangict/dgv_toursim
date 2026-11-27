@@ -1,0 +1,21 @@
+<?php /*** partial in tourmaster ***/
+      $hotelres  = ($this->active == "hotelres")?"active":"";                  
+      $mischotelres  = ($this->active == "mischotelres")?"active":"";                  
+                      
+?>
+<br/>
+<div class="tabbable" style="text:bold">
+	<ul class="nav nav-tabs nav-justified " id="myTab">
+		<li class="<?php echo $hotelres; ?>">
+			<a href="<?php echo $this->url('hotel', array('action' => 'hotelres')); ?>">
+				<strong>Ongoing Regular Application</strong>
+			</a>
+		</li>
+		<li class="<?php echo $mischotelres; ?>">
+			<a href="<?php echo $this->url('hotel', array('action' => 'mischotelres')); ?>">
+				<strong>Ongoing Miscelleneous Application</strong>
+			</a>
+		</li>
+	</ul>
+</div>
+<div class="space-12"></div>

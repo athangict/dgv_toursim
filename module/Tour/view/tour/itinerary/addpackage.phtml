@@ -1,0 +1,56 @@
+<?php
+/**
+ * 
+ * View -- of Tour/ItineraryController/addpackageAction
+ * 
+ */
+ //echo $group_name; exit;
+?>
+<form id="#form" method="post" action="<?php echo $this->url('iti', array('action' => 'addpackage')); ?>" enctype="multipart/form-data">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="ace-icon fa fa-plus-square-o"></i> <?php echo $this->title; ?></h4>
+    </div>     
+    <div class="modal-body">    
+		<div class="panel panel-default">                       
+			<div class="panel-body">
+				<div class="form-group">
+					<label for="package" class="control-label">Package Name</i></label>
+					<select type="text" placeholder="Enter >Package Name" class="form-control" name="package" id="package">
+						<option value=""></option>
+						<?php foreach($package as $packages):?>
+						<option value="<?php echo $packages['id']; ?>">
+							<?php echo $packages['name']; ?>
+						</option>
+						<?php endforeach; ?>
+					</select>				   
+				</div>
+				
+            </div>
+        </div>
+    </div>    
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form> 
+<script type="text/javascript"> 	
+$(function() {
+	
+	$('#emode').change(function() {
+		$('#esector').load("<?php echo $this->url('tour', array('action' => 'getentrysector')); ?>/"+ $('#emode').val(), function() {
+			$('#esector').trigger('chosen:updated');
+		});
+	});
+	$('#exmode').change(function() {
+		$('#exsector').load("<?php echo $this->url('tour', array('action' => 'getexitsector')); ?>/"+ $('#exmode').val(), function() {
+			$('#exsector').trigger('chosen:updated');
+		});
+	});
+	$('form select').chosen();
+	$('#edate').datepicker();
+	$('#exdate').datepicker();
+	
+	
+});  
+</script>

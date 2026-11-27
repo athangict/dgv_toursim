@@ -1,0 +1,55 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/addgroupAction
+ * 
+ */
+
+?>
+<form method="post" action="<?php echo $this->url('tour', array('action' => 'addsplarrangement','id' => $this->id)); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Special Arrangement </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   			
+				<div class="row">
+					<div class="form-group col-lg-6">
+						<label for="activity" class="control-label">Activity</label>
+						<input type='text' class="form-control" placeholder="Activity" id="activity" name="activity" value="">
+					</div>
+					<div class="form-group col-lg-6">
+						<label for="place" class="control-label">Place</label>
+						<input type='text' class="form-control" placeholder="Place" id="place" name="place" value="">
+					</div>
+				</div>	
+				<div class="row">
+					<div class="form-group col-lg-6">
+						<label for="date" class="control-label">Date</label>
+					    <div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+							<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+							<input class="form-control span2" name="date" id="date" type="text" placeholder="entry date" value="">
+						</div>
+					</div>
+					<div class="form-group col-lg-6">
+						<label for="contact" class="control-label">Contact</label>
+						<input type='text' class="form-control" placeholder="Contact" id="contact" name="contact" value="">
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('.date').datepicker();
+	
+	});
+	
+</script>

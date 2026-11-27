@@ -1,0 +1,109 @@
+<?php
+/**
+ * 
+ * View -- of Tour/ExecutiveController/guideAction
+ * 
+ */
+ 	$subGroupID = $groupObj->getColumn(['id' => $id],'parent');
+	foreach($groupObj->get($subGroupID) as $subGroup);
+	$typeLabels = [
+		'0' => 'Freelancer',
+		'1' => 'Permanent',
+		'2' => 'Semi-permanent',
+		'3' => 'Language Speaking',
+		'4' => 'Emergency',
+		'5' => 'Others'
+	];
+	//echo '<pre>';print_r($groups); exit;
+?>
+<style>
+    .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<form method="post" action="<?php echo $this->url('exe', array('action' => 'aguide', 'id' => $id)); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+    </div> <!-- /modal-header -->
+    <div class="modal-body"  style="background-color:whitesmoke;">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div class="form-group col-lg-12">
+					<h3>Program Details</h3>
+					<table class="table table-hover table-bordered">
+						<thead>
+							<tr>
+								<th>#</th>
+								<th>Date</th>
+								<th>Activity</th>
+								<th>Dzongkhag</th>
+							</tr>
+						</thead>
+						<tbody style="background-color:white;">
+						<?php $i=1; foreach($groupPrograms as $program): ?>
+							<tr>
+								<td> <?php echo $i++; ?> </td>
+								<td> <?php echo $program['date']; ?> </td>
+								<td> <?php //echo $program['tm_activity_type']; ?> </td>
+								<td> <?php //echo $this->activity_Obj->getColumn($program['tm_activities_id'],'name'); ?> </td>
+							</tr>
+						<?php endforeach; ?>
+						</tbody>
+					</table>
+				</div>
+				<div>
+				<div class="form-group col-lg-4">
+					<label for="type_id" class="control-label"><b>Guide Category</b></label>
+					<select multiple="" class="form-control " name="type_id[]" id="type_id" data-placeholder="Select"  >
+							<option value=""></option><?php 
+							foreach($gui as $guis): ?>
+							<option value="<?php echo $guis['id']; ?>">
+								<?php echo $guis['guide_type']; ?>
+							</option><?php 
+							endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="from_date" class="control-label"><b>Assign Guide</b></label>
+					<select class="form-control" name="guide" id="guide" data-placeholder="Select" required>
+						<option value=""></option>
+						<?php foreach($guidesObj->getAll() as $guide): ?>
+						<option value="<?php echo $guide['id']; ?>">
+								<?php 
+									echo $guide['fname'] . ' ' . $guide['mname'] . ' ' . $guide['lname'] . ' / ' . $typeLabels[$guide['type']].'/'.$guide['lt'] ;
+								?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="rate" class="control-label strong"><b>Rate</b></label>
+						<input class="form-control" name="rate" id="rate" type="text" placeholder="From Date" value="0.00"  />
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="from_date" class="control-label strong"><b>From Date</b></label>
+					<div class="date input-group" id="from_date" data-date="" data-date-format="yyyy-mm-dd" >
+						<input class="form-control span2" name="from_date" id="from_date" type="text" placeholder="From Date" value="" readonly required />
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="to_date" class="control-label"><b>To Date</b></label>
+					<div class="date input-group Todate" id="to_date" data-date="" data-date-format="yyyy-mm-dd" >
+						<input class="form-control span2" name="to_date" id="to_date" type="text" placeholder="To Date" value="" readonly required />
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('.date').datepicker();
+	});
+</script>

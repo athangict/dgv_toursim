@@ -1,0 +1,101 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/editgroupAction
+ * 
+ */
+	foreach($group_data as $group_datas):
+		extract($group_datas);
+	endforeach;
+?>
+<form method="post" action="<?php echo $this->url('tour', array('action' => 'editgroup')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Group Details </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<input type="hidden" name="id" id="id" value="<?php echo $group_datas['id'];?>">
+				<input type="hidden" name="application_date" id="application_date" value="<?php echo date('Y-m-d');?>">
+				<div class="row">
+					
+					<div class="form-group col-lg-6">
+						<label for="tg_no" class="control-label">Tour Group Number</label>
+						<select class="form-control" name="tg_no" id="tg_no" data-placeholder="Select" required >
+							
+							<option value=""></option><?php
+							foreach($tg_data as $tg_datas):
+							$selected = ($group_datas['tm_tour_group_no_id']==$tg_datas['id'])?'selected':'';?>
+								<option value="<?php echo $tg_datas['id']; ?>" <?php echo $selected?>>
+								<?php echo $tg_datas['name'] .' '. '|'.' '. $tg_datas['description']; ?>
+								</option><?php
+							endforeach; ?>
+						</select>
+					</div>
+					<div class="form-group col-lg-6">
+						<label for="ttype" class="control-label">Tourist Type</label>
+						<select class="form-control" name="ttype" id="ttype" data-placeholder="Select" required >
+							<option value=""></option><?php
+								foreach($tourist_type as $tourist_types):
+								$selected = ($group_datas['tm_tourist_type_id']==$tourist_types['id'])?'selected':'';?>
+									<option value="<?php echo $tourist_types['id']; ?>"<?php echo $selected?>>
+									<?php echo $tourist_types['type'] . ' '. '|' . ' '.$tourist_types['description']; ?>
+									</option><?php
+								endforeach; ?>
+						</select>
+					</div> 
+				</div>
+				<div class="row"> 
+					<div class="form-group col-lg-6">
+						<label for="trans" class="control-label">Transaction Type</label>
+						<select class="form-control" name="trans" id="trans" data-placeholder="Select" required >
+							<option value=""></option><?php
+							foreach($transaction as $transactions):
+							$selected = ($group_datas['tm_transaction_id']==$transactions['id'])?'selected':'';?>
+								<option value="<?php echo $transactions['id']; ?>"<?php echo $selected?> >
+								<?php echo $transactions['transaction']; ?>
+								</option><?php
+							endforeach; ?>
+						</select>
+					</div>
+					<div class="form-group col-lg-6">
+						<label for="tsource" class="control-label">Tourist Source</label>
+						<select class="form-control" name="tsource" id="tsource_id" data-placeholder="Select"  >
+							<option value=""></option><?php
+							$selected = ($group_datas['tourist_source']==0)?'selected':'';
+							$selected1 = ($group_datas['tourist_source']==1)?'selected':'';?>
+							<option value="0"<?php echo $selected;?>> Direct</option>
+							<option value="1"<?php echo $selected1;?>> Agent</option>
+						</select>
+					</div>
+					</div>
+					<div class="row">
+					<div class="form-group col-lg-6 diable">
+						<label for="agent_name" class="control-label">Agent Name </label>
+						<select class="form-control" name="agent_name" id="agent_name" data-placeholder="Select"  >
+							<option value=""></option><?php
+							foreach($agent as $agents):
+							$selected = ($group_datas['agent']==$agents['id'])?'selected':'';?>
+								<option value="<?php echo $agents['id']; ?>"<?php echo $selected?> >
+								<?php echo $agents['aname']; ?>
+								</option><?php
+							endforeach; ?>
+						</select>
+					</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+	});
+</script>

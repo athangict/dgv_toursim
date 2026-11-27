@@ -1,0 +1,91 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/addtransactionAction
+ * 
+ */
+?>
+
+<form method="post" action="<?php echo $this->url('trans', array('action' => 'addvehicledetails')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Owner </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div  class="form-group col-lg-4">
+					<label for="name" class="control-label">Vehicle Name</label>
+					<input class="form-control" type="text" name="name" id="name"  placeholder="Enter Vehicle Name"  required />
+				</div>
+                  <!-- <div  class="form-group col-lg-4">
+					<label for="oname" class="control-label">Vehicle Owner Name</label>
+					<select class="form-control " name="oname" id="oname" data-placeholder="Select"  >
+							<option value=""></option><?php 
+							foreach($owner as $owner): ?>
+							<option value="<?php echo $owner['id']; ?>">
+								<?php echo $owner['name']; ?>
+							</option><?php 
+							endforeach; ?>
+					</select>
+				</div> -->
+				<div  class="form-group col-lg-4">
+					<label for="hiring_agency" class="control-label">Hiring Agencies</label>
+					<select class="form-control " name="hiring_agency" id="hiring_agency" data-placeholder="Select" required >
+						<option value=""></option>
+							<option value="0"> Hired</option>
+							<option value="1"> Inhouse</option>
+					</select>
+				</div>
+                <div class="form-group col-lg-4">
+					<label for="type_id" class="control-label">Vehicle type</label>
+					<select class="form-control " name="type_id" id="type_id" data-placeholder="Select"  >
+							<option value=""></option><?php 
+							foreach($vect as $vects): ?>
+							<option value="<?php echo $vects['id']; ?>">
+								<?php echo $vects['vec_type']; ?>
+							</option><?php 
+							endforeach; ?>
+					</select>
+				</div>
+				<!-- <div class="form-group  col-lg-4">
+					<label for="vehicle_no" class="control-label">Vehicle Number</label>
+					<input class="form-control" type="text" name="vehicle_no"  placeholder="Enter vehicle no"   />
+				</div> -->
+				<!-- <div class="form-group  col-lg-4">
+					<label for="ac" class="control-label">AC</label>
+					<select class="form-control" name="ac" id="ac" data-placeholder="Select"  >
+							<option value=""></option>
+							<option value="1">yes</option>
+							<option value="0">No</option>
+							
+					</select>
+				</div> -->
+				<div class="form-group  col-lg-4">
+					<label for="capacity" class="control-label">Capacity</label>
+					<input class="form-control" type="number" name="capacity"  placeholder="Enter capacity"   />
+				</div>
+				<div class="form-group  col-lg-4">
+					<label for="rate" class="control-label">Rate Per Day </label>
+					<input class="form-control" type="number" name="rate"  placeholder="Enter Rate Per Day" value="0.00" />
+				</div> 
+				<!--<div class="form-group  col-lg-4">
+					<label for="km" class="control-label">Km </label>
+					<input class="form-control" type="text" name="km"  placeholder="Enter km"   />
+				</div> -->
+			</div>
+		</div>
+	</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer"> 
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		
+	});
+</script>

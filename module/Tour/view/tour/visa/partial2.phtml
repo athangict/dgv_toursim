@@ -1,0 +1,17 @@
+<?php /*** partial in tourmaster ***/
+       
+      $visaregional  = ($this->active == "visaregional")?"active":"";                  
+                  
+?>
+<br/>
+<div class="tabbable" style="text:bold">
+	<ul class="nav nav-tabs nav-justified " id="myTab">
+		<li class="<?php echo $visaregional; ?>">
+			<a href="<?php echo $this->url('visa', array('action' => 'visaregional')); ?>">
+				<strong>Regional Permit</strong>
+			</a>
+		</li>
+		
+	</ul>
+</div>
+<div class="space-12"></div>

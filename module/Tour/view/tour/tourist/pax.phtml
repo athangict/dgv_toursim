@@ -1,0 +1,84 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/paxAction
+ * 
+ */
+	$this->headTitle($title);
+
+	foreach($group_data as $group_datas):
+		extract($group_datas);
+	endforeach;
+	
+?>
+<div class="container-fluid bg-white">
+	<div id="wizard" class="swMain">
+		<?php echo $this->partial('tour/tourist/stepper.phtml', ['active' => 'step1','id'=>$group_datas['id'],'step' => '1','maxstep'=>$maxstep]); ?>
+	</div>
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-12">
+					<fieldset>
+						<legend>
+							Group Pax Details
+						</legend>
+						
+						<form method="post" id ="form" action="<?php echo $this->url('tour', array('action' => 'pax', 'id'=>$group_datas['id'])); ?>"  enctype="multipart/form-data" >
+							<div class="widget-body">
+								<div class="widget-main padding-24">
+									<div class="row" id="convert-tb0">
+										<div class="col-lg-6" id="convert-tb1">
+											<ul class="list-unstyled spaced">
+												<!-- <li>
+													<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $group_datas['group_name']; ?> </b>
+												</li> -->
+												<li>
+													<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax</b> &nbsp;<b class="blue"><input type="text" name="nopax" id="nopax" value="<?php echo $group_datas['pax']; ?>" /></b>
+												</li>
+											</ul>
+										</div>
+										<div class="col-lg-6" id="convert-tb2">
+											<ul class="list-unstyled spaced pull-center">
+												<li>
+													<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $group_datas['tg_no']; ?></b>
+												</li>
+												<li>
+													<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Remarks</b> &nbsp;<b class="blue"><input type="text" name="remark" id="remark" value="<?php echo $group_datas['pax_remarks']; ?>" /></b>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row"> 	
+								<div class="col-lg-12">
+								<?php if($status != 4){ ?>
+									<button type="submit" class="btn btn-success btn-sm"><i class="fa fa-check"></i> Save </button>
+								<?php } ?>
+								</div>
+							</div>
+						</form>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="form-group">
+		 <?php if($group_datas['pax'] > 0):?>
+			<a href="<?php echo $this->url('tour',array('action' => 'flight','id'=>$group_datas['id']));?>" class="btn btn-primary btn-o next-step btn-wide pull-right">
+				Next <i class="fa fa-arrow-circle-right"></i>
+			</a>
+		<?php endif; ?>
+	</div>
+	
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog modal-sm">
+		<div class="modal-content">
+		</div><!-- /.modal-content -->
+	</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+

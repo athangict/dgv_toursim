@@ -1,0 +1,16 @@
+<?php /*** partial in tourmaster ***/
+      $visainter  = ($this->active == "visainter")?"active":"";                  
+                   
+?>
+<br/>
+<div class="tabbable" style="text:bold">
+	<ul class="nav nav-tabs nav-justified " id="myTab">
+		<li class="<?php echo $visainter; ?>">
+			<a href="<?php echo $this->url('visa', array('action' => 'visainter')); ?>">
+				<strong>International Visa</strong>
+			</a>
+		</li>
+		
+	</ul>
+</div>
+<div class="space-12"></div>

@@ -1,0 +1,60 @@
+<?php
+/**
+ * 
+ * View -- of Tour/ItineraryController/editpackageAction
+ * 
+ */
+	foreach($package_data as $package_datas):
+		extract($package_datas);
+	endforeach;
+?> 
+<style>
+	 .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<form method="post" id ="form" action="<?php echo $this->url('iti', array('action' => 'editpackagen')); ?>"  enctype="multipart/form-data" >    
+    <input type="hidden"  name="id" value="<?php echo $package_datas['id'];?>" />         
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"><i class="fa fa-plus"></i> <b>Edit Package Name</b></h4> 
+    </div><!-- /modal-header -->
+    <div class="modal-body">    
+		<div class="panel panel-default">                       
+			<div class="panel-body">
+				<div class="form-group">
+					<label for="package" class="control-label">Package Name</i></label>
+					<input class="form-control" type="text" name="package" id="package" value="<?php echo $package_datas['name']; ?>">				   
+				</div>
+                <div class="form-group">
+					<label for="description" class="control-label">Description</i></label>
+					<input class="form-control" type="text" name="description" id="description" value="<?php echo $package_datas['description']; ?>">				   
+				</div>
+            </div>
+        </div>
+    </div>  
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div><!-- /modal-footer -->
+</form>
+<script type="text/javascript"> 	
+$(function() {
+	
+	$('#emode').change(function() {
+		$('#esector').load("<?php echo $this->url('tour', array('action' => 'getentrysector')); ?>/"+ $('#emode').val(), function() {
+			$('#esector').trigger('chosen:updated');
+		});
+	});
+	$('#exmode').change(function() {
+		$('#exsector').load("<?php echo $this->url('tour', array('action' => 'getexitsector')); ?>/"+ $('#exmode').val(), function() {
+			$('#exsector').trigger('chosen:updated');
+		});
+	});
+	$('form select').chosen();
+	$('#edate').datepicker();
+	$('#exdate').datepicker();
+	
+	
+});  
+</script>

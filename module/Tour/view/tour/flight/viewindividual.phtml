@@ -1,0 +1,171 @@
+<?php 
+/**
+ * 
+ * View -- of Tour/VisaController/manageinterAction
+ * 
+ */
+	$this->headTitle($title);
+?>
+<?php
+	foreach($group_data as $group_datas):
+	extract($group_datas);
+	endforeach;
+	
+	$subGroupID = $groupObj->getColumn(['id' => $id],'parent');
+	foreach($groupObj->get($subGroupID) as $subGroup);
+	//echo '<pre>';print_r($subGroup); exit;
+	//foreach($individual_dataParent as $indivSub);
+	//echo '<pre>';print_r($indivSub); exit;
+	foreach($individual_data as $individual_datas);
+ 
+?>
+<?php if($group_datas['parent']==0):?>
+<div class="container-fluid bg-white">
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-12">
+					<fieldset>
+						<legend>
+							Individual Details
+						</legend>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive">
+								<?php
+									if(sizeof($individual_data) > 0):?>
+										<table class="table table-bordered table-hover" id="sample-table-1">
+											<thead>
+												<tr>
+													<th>Name</th>
+													<th>Gender</th>
+													<th>Nationality</th>
+													<th>Country of Residence</th>
+													<th>Passport No </th>
+													<th>Action </th>
+												</tr>
+											</thead>
+											<tbody><?php
+												foreach($individual_data as $individual_datas):?>
+													<tr>
+														<td><?php echo $individual_datas['fname'].' '.$individual_datas['mname']. ' '.$individual_datas['lname']; ?></td>
+														<td><?php 
+															if($individual_datas['gender']==0):
+																echo 'Male';
+															else:
+																echo 'Female';
+															endif;?>
+														 </td>
+														<td><?php 
+															foreach($this->nationality_obj->get(array('id'=>$individual_datas['nationality_birth'])) as $nationality):
+																echo $nationality['nationality'];
+															endforeach; ?>
+														</td>
+														<td><?php 
+															foreach($this->country_obj->get(array('id'=>$individual_datas['plc_of_birth'])) as $country):
+																echo $country['name'];
+															endforeach; ?>
+														</td>
+														<td><?php echo $individual_datas['passport']; ?></td>
+														
+														<td><?php 
+															//if($group_datas['status'] ==11):
+															   echo $this->button(6, $individual_datas['id'],'','3250'); 
+																echo $this->button(6, $individual_datas['id'],'','3248'); 
+																echo $this->button(6, $individual_datas['id'],'','3249'); 
+																
+															//else:?>
+															<?php
+															//endif;?>
+														</td>
+													</tr><?php 
+												endforeach;?>
+											</tbody>
+										</table><?php
+									else:?>
+										<div class="alert alert-info fade in">
+											<b>Please enter the individual details</b>
+										</div><?php
+									endif;?>
+										
+								</div>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+</div><?php 
+else:?>
+<div class="container-fluid bg-white">
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-12">		
+					   <div class="row">
+							<div class="col-md-12">
+								<div class=""><?php
+								echo $this->button(6,$group_datas['id'],'','892');?>
+									<table class="table table-bordered table-hover">
+										<thead>
+											<tr>
+												<th>Name</th>
+												<th>Gender</th>
+												<th>Nationality</th>
+												<th>Country of Residence</th>
+												<th>Passport No </th>
+												<th>Action </th>
+											</tr>
+										</thead>
+											<tbody><?php
+													foreach($individual_data as $individual_datas):?>
+														<tr>
+															<td><?php echo $individual_datas['fname'].' '.$individual_datas['mname']. ' '.$individual_datas['lname']; ?></td>
+															<td><?php 
+																if($individual_datas['gender']==0):
+																	echo 'Male';
+																else:
+																	echo 'Female';
+																endif;?>
+															 </td>
+															<td><?php 
+																foreach($this->nationality_obj->get(array('id'=>$individual_datas['nationality_birth'])) as $nationality):
+																	echo $nationality['nationality'];
+																endforeach; ?>
+															</td>
+															<td><?php 
+																foreach($this->country_obj->get(array('id'=>$individual_datas['plc_of_birth'])) as $country):
+																	echo $country['name'];
+																endforeach; ?>
+															</td>
+															<td><?php echo $individual_datas['passport']; ?></td>
+															
+															<td><?php 
+																//if($group_datas['status'] ==11):
+																   echo $this->button(6, $individual_datas['id'],'','906'); 
+																//else:?>
+																<?php
+																//endif;?>
+															</td>
+														</tr><?php 
+													endforeach;?>
+											</tbody>
+									</table>
+								</div>	
+							</div>	
+						</div>	
+				</div>	
+			</div>	
+		</div>	
+	</div>	
+</div>	
+</fieldset><?php endif;?>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content"> </div>
+    </div>
+</div>

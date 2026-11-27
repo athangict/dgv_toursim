@@ -1,0 +1,381 @@
+
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/addindividualAction
+ * 
+ */
+	foreach($individual_data as $individual_datas):
+		extract($individual_datas);
+	endforeach;
+	//echo '<pre>'; print_r($individual_datas); exit;
+?>
+<style>
+	 .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<form method="post" id ="form" action="<?php echo $this->url('visa', array('action' => 'subeditindividualreg')); ?>"  enctype="multipart/form-data" >                 
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"><i class="fa fa-plus"></i> <b>Edit Individual Details</b></h4> 
+    </div><!-- /modal-header -->
+    <div class="modal-body">
+		<input type="hidden" name="group_id"  value="<?php echo $individual_datas['app_group_id'];?>">
+		<input type="hidden" name="id"  value="<?php echo $individual_datas['id'];?>">
+		<h5><strong><i>Personal Information</i></strong></h5> <hr style="border-top:1px solid #c1bdbd;margin-top:5px;margin-bottom:10px;">
+		<div class="row">  
+			
+		</div>
+		<div class="row">
+			<div class="form-group col-lg-4">
+				<label for="fname" class="control-label">First Name</i></label>
+				<input class="form-control" type="text" name="fname" id="fname" value="<?php echo $individual_datas['fname']?>"/>						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="mname" class="control-label">Middle Name</i></label>
+				<input class="form-control" type="text" name="mname" id="mname" value="<?php echo $individual_datas['mname']?>" />						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="lname" class="control-label">Last Name</i></label>
+				<input class="form-control" type="text" name="lname" id="lname" value="<?php echo $individual_datas['lname']?>" />						   
+			</div>						
+		
+			<div class="form-group col-lg-4">
+				<label for="dob_id" class="control-label">Date Of Birth</i></label>	
+				<span class="block input-icon input-icon-right">
+					<div class="date input-group" id="dob_id" data-date="<?php echo date('d-m-Y');?>" data-date-format="dd-mm-yyyy" >
+						<input class="form-control" name="dob" id="dob_id" type="text" value="<?php echo $individual_datas['dob']?>"  >
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</span>
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="plc_of_birth" class="control-label">Place of birth</i></label>
+				<input class="form-control" type="text" name="plc_of_birth" id="plc_of_birth" value="<?php echo $individual_datas['plc_of_birth']?>" />						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="cur_nationality" class="control-label">Current Nationality</i></label>
+				<select class="form-control" name="cur_nationality" id="cur_nationality" data-placeholder="Select"  >
+					<option value=""></option><?php
+					foreach($nationality_data as $nationalitys):
+						$selected = ($nationalitys['id']== $individual_datas['cur_nationality'])?'selected':'';?>
+						<option value="<?php echo $nationalitys['id'];?>" <?php echo $selected;?>>
+							<?php echo $nationalitys['nationality'];?>
+						</option><?php 
+					endforeach; ?>
+				</select>	
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="nationality_birth" class="control-label">Nationality at birth</i></label>
+				<select class="form-control" name="nationality_birth" id="nationality_birth" data-placeholder="Select"  >
+					<option value=""></option><?php
+					foreach($nationality_data as $nationalitys):
+						$selected = ($nationalitys['id']== $individual_datas['nationality_birth'])?'selected':'';?>
+						<option value="<?php echo $nationalitys['id'];?>" <?php echo $selected;?>>
+							<?php echo $nationalitys['nationality'];?>
+						</option><?php 
+					endforeach; ?>
+				</select>						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="gender" class="control-label">Gender</i></label>
+				<select class="form-control" name="gender" id="gender" data-placeholder="Select"  >
+					<option value=""></option><?php
+						$selected = ($individual_datas['gender']==0)?'selected':'';
+						$selected1 = ($individual_datas['gender']==1)?'selected':'';?>
+						<option value="0"<?php echo $selected;?>> Male</option>
+						<option value="1"<?php echo $selected1;?>> Female</option>
+				</select>						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="m_status" class="control-label">Marital Status</i></label>
+				<select class="form-control" name="m_status" id="m_status" data-placeholder="Select"  >
+					<option value=""></option><?php
+						$selected = ($individual_datas['m_status']==0)?'selected':'';
+						$selected1 = ($individual_datas['m_status']==1)?'selected':'';?>
+						<option value="0"<?php echo $selected;?>> Unmarried</option>
+						<option value="1"<?php echo $selected1;?>> Married</option>
+				</select>						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="passport" class="control-label">Passport No</i></label>
+				<input class="form-control" type="text" name="passport" id="passport" value="<?php echo $individual_datas['passport']?>" />						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="country_of_issue" class="control-label">Place of issue</i></label>
+				<select class="form-control" name="country_of_issue" id="country_of_issue" data-placeholder="Select"  >
+					<option value=""></option><?php
+					foreach($country as $countrys):
+					$selected = ($countrys['id']== $individual_datas['country_of_issue'])?'selected':'';?>
+						<option value="<?php echo $countrys['id'];?>" <?php echo $selected;?> >
+							<?php echo $countrys['country'];?>
+						</option><?php 
+					endforeach; ?>
+				</select>					   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="issue_date" class="control-label">Date of issue</i></label>	
+				<span class="block input-icon input-icon-right">
+					<div class="date input-group" id="issue_date" data-date="<?php echo date('d-m-Y');?>" data-date-format="dd-mm-yyyy" >
+						<input class="form-control" name="dob" id="issue_date" type="text" value="<?php echo $individual_datas['issue_date']?>"  >
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</span>
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="expiry_date" class="control-label">Valid till</i></label>	
+				<span class="block input-icon input-icon-right">
+					<div class="date input-group" id="expiry_date" data-date="<?php echo date('d-m-Y');?>" data-date-format="dd-mm-yyyy" >
+						<input class="form-control" name="dob" id="expiry_date" type="text" value="<?php echo $individual_datas['expiry_date']?>"  >
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</span>
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="document_type" class="control-label"> Type of passport</i></label>
+				<select class="form-control" name="gender" id="gender" data-placeholder="Select"  >
+					<option value=""></option><?php
+						$selected = ($individual_datas['document_type']==0)?'selected':'';
+						$selected1 = ($individual_datas['document_type']==1)?'selected':'';
+						$selected2 = ($individual_datas['document_type']==2)?'selected':'';
+						$selected3 = ($individual_datas['document_type']==3)?'selected':'';?>
+						<option value="0"<?php echo $selected;?>> Ordinary</option>
+						<option value="1"<?php echo $selected1;?>> Official</option>
+						<option value="2"<?php echo $selected2;?>> Diplomatic</option>
+						<option value="3"<?php echo $selected3;?>> UN Laissez-pas</option>
+				</select>					
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="phone" class="control-label">Telephone Number</i></label>
+				<input class="form-control" type="text" name="phone" id="phone" value="<?php echo $individual_datas['phone']?>" />						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="occupation" class="control-label">Occupation </i></label>
+				<input class="form-control" type="text" name="occupation" id="occupation" value="<?php echo $individual_datas['occupation']?>" />						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="visa_fdate" class="control-label">Period from which visa required:From</i></label>	
+				<span class="block input-icon input-icon-right">
+					<div class="date input-group" id="visa_fdate" data-date="<?php echo date('d-m-Y');?>" data-date-format="dd-mm-yyyy" >
+						<input class="form-control" name="dob" id="visa_fdate" type="text" value="<?php echo $individual_datas['visa_fdate']?>"  >
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</span>
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="visa_tdate" class="control-label">Period from which visa required:To</i></label>	
+				<span class="block input-icon input-icon-right">
+					<div class="date input-group" id="visa_tdate" data-date="<?php echo date('d-m-Y');?>" data-date-format="dd-mm-yyyy" >
+						<input class="form-control" name="dob" id="visa_tdate" type="text" value="<?php echo $individual_datas['visa_tdate']?>"  >
+						<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+					</div>
+				</span>
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="eport" class="control-label">Port of entry</i></label>
+				<select class="form-control" name="eport" id="eport" data-placeholder="Select"  >
+					<option value=""></option><?php
+					foreach($esector as $esectors):
+					$selected = ($esectors['id']== $individual_datas['eport'])?'selected':'';?>
+						<option value="<?php echo $esectors['id'];?>" <?php echo $selected;?> >
+							<?php echo $esectors['sector'];?>
+						</option><?php 
+					endforeach; ?>
+				</select>	 
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="export" class="control-label">Port of exit</i></label>
+				<select class="form-control" name="export" id="export" data-placeholder="Select"  >
+					<option value=""></option><?php
+					foreach($exsector as $exsectors):
+					$selected = ($exsectors['id']== $individual_datas['export'])?'selected':'';?>
+						<option value="<?php echo $exsectors['id'];?>" <?php echo $selected;?> >
+							<?php echo $exsectors['sector'];?>
+						</option><?php 
+					endforeach; ?>
+				</select>		   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="purpose" class="control-label">Purpose of visit</i></label>
+				<input class="form-control" type="text" name="purpose" id="purpose"  value="<?php echo $individual_datas['purpose']?>" />						   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="accom" class="control-label">Are you accompanying or accompanied by your spouse/parents/children?</i></label>
+				<select class="form-control" name="accom" id="accom" data-placeholder="Select"  >
+					<option value=""></option><?php
+						$selected = ($individual_datas['accom']==0)?'selected':'';
+						$selected1 = ($individual_datas['accom']==1)?'selected':'';?>
+						<option value="0"<?php echo $selected;?>> No</option>
+						<option value="1"<?php echo $selected1;?>> Yes</option>
+				</select>					   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="accom_name" class="control-label">If Yes, please provide name of the spouse/parents/children</i></label>
+				<div class="form-group">
+					<textarea maxlength="500" name="accom_name" class="form-control limited" ><?php echo $individual_datas['accom_name']; ?></textarea>
+			    </div>					   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="visit_bhutan" class="control-label">Is this your first visit to Bhutan?</i></label>
+				<select class="form-control" name="visit_bhutan" id="visit_bhutan" data-placeholder="Select"  >
+					<option value=""></option><?php
+						$selected = ($individual_datas['visit_bhutan']==0)?'selected':'';
+						$selected1 = ($individual_datas['visit_bhutan']==1)?'selected':'';?>
+						<option value="0"<?php echo $selected;?>> No</option>
+						<option value="1"<?php echo $selected1;?>> Yes</option>
+				</select>					   
+			</div>
+			<div class="form-group col-lg-4">
+				<label for="visit_detls" class="control-label">If No, please provide detail of previous visit</i></label>
+				<div class="form-group">
+					<textarea maxlength="500" name="visit_detls" class="form-control limited" ><?php echo $individual_datas['visit_detls']; ?></textarea>
+			    </div>				   
+			</div>
+			
+		</div>
+    </div><!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div><!-- /modal-footer -->
+</form>
+<script type="text/javascript"> 	
+$(function() {
+
+	$('form select').chosen();
+	$('#dob_id').datepicker();	
+	$('#issue_date').datepicker();	
+	$('#expiry_date').datepicker();
+	$('#visa_fdate').datepicker();
+	$('#visa_tdate').datepicker();
+	
+	//formValidation
+	$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+		fields: {
+			fname: {
+				validators: {
+					notEmpty: {
+						message: 'Please enter first name'
+					}
+				}
+			},
+				
+			dob: {
+				validators: {
+					notEmpty: {
+						message: 'Please enter dob'
+					}
+				}
+			},
+			gender: {
+				validators: {
+					notEmpty: {
+						message: 'Please select gender'
+					}
+				}
+			},
+			plc_of_birth: {
+				validators: {
+					notEmpty: {
+						message: 'Please enter detail'
+					}
+				}
+			},
+			cur_nationality: {
+				validators: {
+					notEmpty: {
+						message: 'Please provide the nationality '
+					}
+				}
+			},
+			nationality_birth: {
+				validators: {
+					notEmpty: {
+						message: 'Please select the nationality'
+					}
+				}
+			},
+			m_status: {
+				validators: {
+					notEmpty: {
+						message: 'Please select your status'
+					}
+				}
+			},
+			passport: {
+				validators: {
+					notEmpty: {
+						message: 'Please provide passport'
+					}
+				}
+			},
+			country_of_issue: {
+				validators: {
+					notEmpty: {
+						message: 'Please select Country'
+					}
+				}
+			},
+			issue_date: {
+				validators: {
+					notEmpty: {
+						message: 'Please select the date '
+					}
+				}
+			},
+			expiry_date: {
+				validators: {
+					notEmpty: {
+						message: 'Please select the  date'
+					}
+				}
+			},
+			phone: {
+				validators: {
+					notEmpty: {
+						message: 'Please enter phone number'
+					}
+				}
+			},
+			occupation: {
+				validators: {
+					notEmpty: {
+						message: 'Please enter occupation'
+					}
+				}
+			},
+			visa_fdate: {
+				validators: {
+					notEmpty: {
+						message: 'Please enter date'
+					}
+				}
+			},
+			visa_tdate: {
+				validators: {
+					notEmpty: {
+						message: 'Please enter date'
+					}
+				}
+			},
+			visit_bhutan: {
+				validators: {
+					notEmpty: {
+						message: 'Please select an option'
+					}
+				}
+			},
+			visa_status: {
+				validators: {
+					notEmpty: {
+						message: 'Please select an option'
+					}
+				}
+			},
+		}
+	}); 
+});  
+</script>

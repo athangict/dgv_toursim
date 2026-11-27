@@ -1,0 +1,111 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/guideAction
+ * 
+ */
+	$this->headTitle($this->title);
+?>
+<?php echo $this->tabs_helper(array(3268,3271)); ?>
+<div class="card">
+    <div class="card-header">
+        <div class="btn-group pull-right">
+            <?php echo $this->button(2);?>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table card-table text-nowrap" id="dataTables">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Contact No</th>
+                    <th>Language type</th>
+                    <th>License No</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <?php if($this->button(1)!=""):?>
+                    <th class="no-sort no-printpdf">Action</th>
+                    <?php endif;?>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+					$i=1;
+					foreach ($this->gui as $guides):?>
+                <tr>
+                    <td><b><?php echo $i++; ?></b></td>
+                    <td><b><?php echo $guides['fname'].' '.$guides['mname'].' '.$guides['lname']; ?></b></td>
+                    <td><?php 
+									if($guides['gender']==1):?>
+                        <span>Male</span><?php
+									else:?>
+                        <span>Female </span><?php
+									endif;?>
+                    </td>
+                    <td><b><?php echo $guides['contact']; ?></b></td>
+                    <td><b><?php echo $guides['lt']; ?></b></td>
+                    <td><b><?php echo $guides['license']; ?></b></td>
+                    <!-- <td><b> <?php echo $this->gui_obj->getColumn($guides['tm_guide_type_id'],'guide_type'); ?></b></td> -->
+                    <td><?php 
+                            $guide_array = explode(',', $guides['tm_guide_type_id']); 
+                            for ($i = 0; $i < sizeof($guide_array); $i++): ?>
+                                <?php echo ($guide_array[$i] != 0) 
+                                    ? $this->gui_obj->getColumn($guide_array[$i], 'guide_type') 
+                                    : '-'; 
+                                ?>
+                                <?php if ($i < sizeof($guide_array) - 1) echo ', '; ?>
+                            <?php endfor; ?>   
+                        
+                    </td>
+                   
+                    <td><?php 
+								if($guides['type']==1):?>
+                        <span>Permanent</span><?php
+								elseif($guides['type']==2):?>
+                        <span> Semi-permanent </span>
+                        <?php
+								elseif($guides['type']==3):?>
+                        <span>Language Speaking</span>
+                        <?php
+								elseif($guides['type']==4):?>
+                        <span>Emergency </span>
+                        <?php
+								elseif($guides['type']==5):?>
+                        <span>others </span>
+                        <?php
+								else:?>
+                        <span>Freelancer </span><?php
+								endif;?>
+                    </td>
+					 <td><?php 
+								if($guides['status']==1):?>
+                        <span>Active</span><?php
+								else:?>
+                        <span>Inactive </span><?php
+								endif;?>
+                    </td>
+                    <?php if($this->button(1)!=""):?>
+                    <td><b><?php echo $this->button(1, $guides['id']);?></td>
+                    <?php endif;?>
+                </tr><?php 
+                    endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+$('document').ready(function() {
+    $('#dataTables').DataTable({
+        "paging": true,
+    });
+});
+</script>

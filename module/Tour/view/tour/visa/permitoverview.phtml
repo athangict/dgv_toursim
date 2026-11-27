@@ -1,0 +1,72 @@
+
+<?php
+/**
+ * 
+ * View -- of Tour/VisaController/viewAction
+ * 
+ */
+   $this->headTitle($this->title);
+?>
+<?php foreach($permit as $permits);?>
+<div id="report-print">
+	<div class="col-lg-12">
+		<div class="panel panel-white">		   
+			<div class="panel-heading border-light">
+				<a class="btn btn-sm btn pull-right" style="cursor:pointer" id="print">
+					<i class="fas fa-file-pdf fa-2x"></i>
+				</a>
+				
+			</div>
+			<form method="post" id ="form" action="<?php echo $this->url('visa', array('action' => 'permitoverview','id' => $this->id)); ?>"  enctype="multipart/form-data" >                 	
+				<div class="panel-body border-bottom">					  
+					<div class="row">
+					    <div class="col-lg-12" id="convert-tab11">
+						   <input type="hidden" name="id" id="id" value="<?php echo $id;?>">
+						   <input type="hidden" name="app_group_id" id="app_group_id" value="<?php echo $permits['app_group_id'];?>">
+							<p> <?php echo date('d-M-Y', strtotime($permits['app_date']));?></p>							
+							<p>Officer in-Charge</p>
+							<p>Department of Forest and Park Services</p>
+							<p>Thimphu.</p>
+							<p>Sub: <strong><u>Requesting for Park Permit.</u></strong></p>
+							<p>Dear Sir/Madam,</p>
+							<p>Tourism Council of Bhutan has approved the following attached guests list of Yangphel Adventure Travel to do the
+							
+							<?php  echo $this->packageObj->getColumn($permits['package_id'],'name'); ?>
+							<?php echo  date('d-M-Y', strtotime($permits['from_date']));$nbsp?>  from <?php echo  date('d-M-Y', strtotime($permits['to_date']));?>.with the guide							
+								<?php foreach ($this->assign_guide_dataObj->get(array('app_group_id' =>$permits['app_group_id'])) as $assign_guide_datas):?>
+								/<?php  echo $this->guideObj->getColumn($assign_guide_datas['app_guide_id'],'fname'); ?> <?php endforeach;?>
+								bearing Guide License no: 
+								<?php foreach ($this->assign_guide_dataObj->get(array('app_group_id' =>$permits['app_group_id'])) as $assign_guide_datas):?>
+								/<?php  echo $this->guideObj->getColumn($assign_guide_datas['app_guide_id'],'license'); ?> <?php endforeach;?>.
+								   Names of guests are  <?php foreach($this->individual_dataObj->get(array('app_group_id' =>$permits['app_group_id'])) as $individual_datas):?>						
+							    <?php  echo $individual_datas['fname'].' '.$individual_datas['mname']. ' '.$individual_datas['lname'];  ?><?php endforeach;?>
+								 ,with age <?php echo $permits['age_range_to'];?> to <?php echo $permits['age_range_from'];?>&nbsp*
+                                   <?php echo $permits['pax'];?> pax.
+							</p>
+							<p>Therefore, we would like to request you to kindly issue the necessary permit for our group. The other relevant documents are attached herein for your review.</p>
+						    <p>Thank you for your continued support.</p>
+						    <p>Thanking you,</p>							
+						    <p>Yours Sincerely,</p>
+						    <p><?php echo $permits['visa_officer_name'];?></p>
+						    <p>Visa Division</p>
+						    <p><?php echo $permits['contact'];?></p>
+						</div>	
+					</div>
+				</div>	
+			</form>	
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){
+	$('form select').chosen();
+	$('#app_date').datepicker();
+	$('#to_date').datepicker();
+	$('#from_date').datepicker();
+	});
+	$('#print').genpdfprofile({
+		content: '#report-print',
+		src:"<?php echo $this->url('pdfxls', array('action' => 'pdf'));?>",
+		orentation:"P",//L =landscape, P = potrait
+	});
+</script>

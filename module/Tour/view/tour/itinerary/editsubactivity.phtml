@@ -1,0 +1,132 @@
+<?php
+/**
+ * View -- of Tour/MasteractionController/editactivityAction
+ */
+ $this->headTitle($this->title);
+?>
+<?php 
+	foreach($subactivity as $subactivitys):
+	   extract($subactivitys);
+	endforeach; 
+?>
+<form method="post" action="<?php echo $this->url('iti', array('action' => 'editsubactivity')); ?>" enctype="multipart/form-data">
+	<input type="hidden"  name="edit_id" value="<?php echo $subactivitys['id'];?>" />
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Activity</h4>
+    </div>  <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+					<div class="form-group">
+						<label for="sites" class="control-label">Monuments, Sites, Parks and Camps</label>
+							<select type="text"  class="form-control" name="sites" id="sites">
+							<?php $selected = ($subactivitys['sites']==0)?'selected':'';?>
+							<?php $selected = ($subactivitys['sites']==1)?'selected':'';?>
+							<?php $selected = ($subactivitys['sites']==2)?'selected':'';?>
+							<?php $selected = ($subactivitys['sites']==3)?'selected':'';?>
+								<option value=0 <?php echo $selected; ?>>None</option>
+								<option  value=1 <?php echo $selected; ?>> Monuments/Sites </option>
+								<option value=2 <?php echo $selected; ?>> Parks </option>
+								<option value=3 <?php echo $selected; ?>> Camps </option>
+							</select>
+					</div>
+				
+				<div class="form-group">
+					<label for="sub_activity_name" class="control-label">Sub Activity Name</label>
+						<input class="form-control" type="text" name="sub_activity_name"  value="<?php echo $subactivitys['sub_activity_name'];?>"  required />
+				</div> 
+				
+				<div  class="form-group" id="dzo" style="display:none;">
+					<label for="dzongkhag" class="control-label">Dzongkhag</label>
+					<select type="text"  class="form-control" name="dzongkhag" id="dzongkhag">
+						<option value="-1"></option>
+						<?php foreach($dzo as $dzos):?>
+						<option value="<?php echo $dzos['id']; ?>" <?php echo ($dzos['id']==$subactivitys['dzongkhag'])?'selected':'';?>>
+							<?php echo $dzos['district']; ?>
+						</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				
+				  <div class="form-group" id="sitename" style="display:none;">
+                    <label for="site_name" class="control-label">Sites Name</label>
+                    <select class="form-control" name="site_name" id="site_name" required>
+                        <option value="-1" <?php echo ($subactivitys['site_name'] == -1) ? 'selected' : ''; ?>>Select a site</option> 
+                    </select>
+                </div>
+
+				<div class="form-group">
+					<label for="desc" class="control-label">Description</label>
+					<input class="form-control" type="text" name="desc"  value="<?php echo $subactivitys['description'];?>"   />
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		
+		$('#sites').change(function() {
+			//alert($(this).val());
+			if ($(this).val()!= 0) {
+				$('#sitename').show();
+				$('#dzo').show();
+				$('#subactivity').hide();
+			} else {
+				$('#sitename').hide();
+				$('#dzo').hide();
+				$('#subactivity').show();
+			}
+		});
+	$('#dzongkhag,#sites').change(function(){
+			$.post(
+			"<?php echo $this->url('iti', array('action' => 'getsites')); ?>",
+			{
+				siteid: $('#sites').val(),
+				dzoid: $('#dzongkhag').val(),
+			},
+			function(data){
+				console.log(data);
+				$("#site_name").html(data.siteop);	
+				$("#site_name").trigger('chosen:updated');
+			},
+			'json'
+		);	
+    });
+	$('form select').chosen();
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				activity_type_id: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						
+					}
+				},
+				activities_name: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						/* remote: {
+                        message: 'The name is already in used',
+                        url: '<?php echo $this->url('tour', array('action' => 'checkactivity'));?>',
+                        type: 'POST',
+						}, */
+						
+					}
+				},
+				
+			}
+		});
+	});
+</script>
+

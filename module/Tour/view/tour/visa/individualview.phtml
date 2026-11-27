@@ -1,0 +1,77 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/individualAction
+ * 
+ */
+	$this->headTitle($title);
+	foreach($group_data as $group_datas):
+	extract($group_datas);
+	endforeach;
+	foreach($individual_data as $individual_datas):
+		extract($individual_datas);
+	endforeach;
+	
+//	echo '<pre>'; print_r($individual_datas); exit;
+?>
+<div class="container-fluid bg-white">
+	<b><?php //echo $group_datas['group_name']; ?></b>
+	<div class="widget-body">
+		<div class="widget-main padding-20">
+			<div class="row" id="convert-tb0">
+				<div class="col-lg-6" id="convert-tb1">
+					<ul class="list-unstyled spaced">
+					 
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Name in passport:</b>&nbsp; <b class="grey"><?php echo $individual_datas['fname'].' '.$individual_datas['mname']. ' '.$individual_datas['lname']; ?> </b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>DOB:</b>&nbsp; <b class="blue"><?php echo $individual_datas['dob']; ?></b>
+						</li>
+						
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Nationality:</b>&nbsp; <b class="blue"><?php echo $this->nationality_obj->getColumn($individual_datas['nationality_birth'],'nationality'); ?></b>
+						</li>
+						<li>
+						<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Gender:</b>&nbsp; <b class="blue"><?php if($individual_datas['gender']==0):echo 'Male';else:echo 'Female';	endif;?></b>																							
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Country Of Residence:</b>&nbsp; <b class="blue"><?php echo $this->country_obj->getColumn($individual_datas['plc_of_birth'],'name'); ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Passport number:</b>&nbsp; <b class="blue"><?php echo $individual_datas['passport']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Place of Issue:</b>&nbsp; <b class="blue"><?php echo $this->country_obj->getColumn($individual_datas['country_of_issue'],'name'); ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Date of issue:</b>&nbsp; <b class="blue"><?php echo $individual_datas['issue_date']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Expiry date :</b>&nbsp; <b class="blue"><?php echo $individual_datas['expiry_date']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Passport Type:</b>&nbsp; <b class="blue"><?php echo $individual_datas['document_type']; ?><?php 
+							if($individual_datas['document_type']==0):
+							echo 'Ordinary';
+								elseif($individual_datas['document_type']==1):echo 'Official'; 
+								elseif($individual_datas['document_type']==2):echo 'Diplomatic'; 
+								else: echo 'UN Laissez-pas';
+							endif;?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Is this your first visit to Bhutan?:</b>&nbsp; <b class="blue">
+							<?php 
+						  if($individual_datas['visit_bhutan']==0):echo 'Never';
+								elseif($individual_datas['visit_bhutan']==1):echo 'Once';	
+								elseif($individual_datas['visit_bhutan']==2):echo 'Twice';	
+								else:echo 'More than 3times';	
+							endif;?></b>
+						</li>
+					</ul>
+				</div>
+				 
+			</div>
+		</div>
+	</div>
+</div>

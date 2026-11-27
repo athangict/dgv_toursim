@@ -1,0 +1,270 @@
+<?php
+/**
+ * 
+ * View -- of Logic/LogicsController/view
+ * 
+ */
+$date = isset($date) ? $date : date("Y-m-d"); 
+
+?>
+<?php 
+foreach($group_data as $group_datas):
+    extract($group_datas);
+endforeach;
+?>
+
+<style>
+.table-row {
+    margin-bottom: 25px;
+}
+
+.mytable tr th,
+.mytable tr td {
+    padding: 5px;
+    text-align: center;
+    /* Center-align content */
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+}
+
+table th,
+table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.table-total-row {
+    border-top: 2px solid #ddd;
+    border-bottom: 2px solid #ddd;
+}
+
+.date-quotation-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.date-section {
+    text-align: left;
+}
+
+.quotation-section {
+    text-align: right;
+}
+
+@media print {
+    .date-quotation-container {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+}
+</style>
+<div class="row">
+    <div class="col-lg-12">
+		<div class="widget widget-box">
+			<div id="wizard" class="swMain">
+				<?php echo $this->partial('tour/tourist/stepper.phtml', ['active' => 'step3','id'=>$id,'step' => '3','maxstep'=>$maxstep]); ?>
+			</div>
+			
+			<div class="widget-header">
+		<div class="widget-toolbar hidden-xs">
+			<div class="btn-list">
+					<?php //if($edit_option){ echo $this->button(2,$row['id']); }?>
+					<span data-bs-toggle='tooltip' data-bs-placement='top' title='PDF Print'>
+						<a class='btn btn-danger btn-xs' id="print">
+						<i class="ace-icon fa fa-file-pdf-o bigger-120"></i></a></span>
+				</div> 
+		</div>
+	</div>
+	<div class="widget-body" id="print-content">
+		<div class="widget-main padding-12">
+			<div id="report-print">
+				<div class="row">
+					<div class="col-lg-12" >
+						<div class="row" id="convert-tb0">
+							<div class="col-lg-4" id="convert-tb1">
+							<hr style="border: 1px solid black; width: 100%; margin: 10px 0;">
+								 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin: 5px 0;">
+                        <!-- Left Section: Name, Address, Contact -->
+                        <div style="line-height: 0.2;">
+                           
+                            <!-- <p style="margin: 5px 0; line-height: 0.9;">
+                                <b> Group Name:</b>&nbsp;<?php echo $group_datas['group_name']; ?>
+                            </p> -->
+                            <p style="margin: 5px 0; line-height: 0.7;">
+                                <b>Tour Group Number:</b>&nbsp;<?php echo $group_datas['tg_no']; ?>
+                            </p>
+                            <p style="margin: 5px 0; line-height: 0.7;">
+                                <b>Number of Pax:</b>&nbsp;<?php echo $group_datas['pax']; ?></b>
+                            </p>
+							<p style="margin: 5px 0; line-height: 0.7;">
+                                <b>Number of Nights</b> &nbsp;<?php echo $group_datas['no_of_nights']; ?></b>
+                            </p>
+                            <p style="margin: 5px 0; line-height: 0.7;">
+                                <b>Entry Date:</b> &nbsp;<?php echo date('d-m-Y', strtotime($entry_date));?></b>
+                            </p>
+                            <p style="margin: 5px 0; line-height: 0.7;">
+                                <b>Exit Date:</b> &nbsp;<?php echo date('d-m-Y', strtotime($exit_date));?></b>
+                            </p>
+                        </div>
+                    </div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			<?php if(empty($program_data)){ ?>
+		<div class="row">
+			<div class="col-md-12">
+				<a class="btn btn-primary" data-tooltip="tooltip" data-toggle="modal" data-target="#modal" href="<?php echo $this->url('tour', array('action' => 'addprogram', 'id' => $id)); ?>">
+					<i class="fa fa-plus"></i> Select Program
+				</a>
+			</div>
+		</div>
+			<?php } ?>
+				<div class="row">
+					<div class="col-md-12">
+						<table class="table table-bordered table-hover" id="trprograms">
+							<thead>
+								<tr>
+									<th style="width: 50px; text-align: center;">Day</th>
+									<th style="width: 60px; text-align: center;">Date</th>
+									<th style="width: 230px; text-align: center; font-weight: bold;">Activity</th>
+									<th style="width: 60px; text-align: center; font-weight: bold;">Location</th>
+									<th style="width: 80px; text-align: center; font-weight: bold;">Remarks</th>
+									<?php if($group_datas['program_status']!=4):?>
+									<th style="width: 0px; text-align: center; font-weight: bold;" class="no-sort no-printpdf">Action</th> 
+										<?php endif;?>
+								</tr>
+							</thead>
+							 <tbody>
+								
+								<?php $day=1;foreach($program_data as $rows):
+												$act=explode(",", $rows['activity']);
+												$dzo=explode(",", $rows['dzongkhag']);
+												?>		
+									<tr> 
+										<td style="width: 50px;"> Day <?php echo $day++; ?></td>
+										<td style="width: 60px;"><?php echo $rows['date'];?></td>
+										<td style="width: 230px;">
+									<ul>
+										<?php for($i=0;$i<sizeof($act);$i++): ?>
+											<li>
+												<?php 
+													if($act[$i] == 2) {
+														echo $rows['act_name'];
+													} else {
+														echo $this->Activity_obj->getColumn($act[$i], 'name');
+													}
+												?>
+											</li>
+										<?php endfor; ?>
+									</ul>
+								</td>
+
+										<td style="width: 60px;"><?php  for($i=0;$i<sizeof($dzo);$i++){
+												echo $this->dzoObj->getColumn($dzo[$i],'district');
+												if($i<sizeof($dzo)-1){echo ', ';}else{echo "";}}?></td> 
+										<td style="width:80px;"><?php echo $rows['remarks'];?></td>
+										<?php if($group_datas['program_status']!=4):?><td style="width:0px;" class="no-sort no-printpdf"><?php 								
+											echo $this->button(1, $rows['id']); 	
+										?></td><?php endif;?>
+					
+										</tr>
+										<?php endforeach;?>
+							</tbody>						
+						</table>
+						<div style="display: flex; justify-content: space-between; line-height: 1.2;">
+							<strong style="text-align:left;">Contact Number: <?php echo $userObj->getColumn($group_datas['author'],'mobile');?></strong>
+						   <strong style="text-align:right;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Email ID:travels@dheyma.com</strong> 
+						</div>
+
+					</div>
+				</div>
+				
+        		</div>
+				
+    		</div>
+		</div>
+	</div>
+</div>
+</div>
+
+
+
+    <div class="space-6"></div>
+	<div class="row">
+        <div class="col-md-12">
+            <?php if($group_datas['program_status']!=4):?>
+                <div class="row"><a href="<?php echo $this->url('tour', array('action'=>'confirmprogram','id'=>$group_datas['id']));?>" class="btn btn-success"> <i class="fa fa-thumbs-up"></i> Confirm Program</a></div>
+            <?php endif;?>
+        </div>
+    </div>
+	<?php if($status != 4){ ?>
+		<!-- <a href="<?php echo $this->url('tour',array('action' => 'editprogram','id'=>$group_datas['id']));?>" class="btn btn-primary btn-o next-step btn-wide pull-left">
+            Edit Program <i class="fa fa-edit"></i>
+        </a> -->
+										<?php } ?>
+    <?php if($group_datas['tm_transaction_id']!=3):?>
+    <div class="form-group">
+        <?php if(sizeof($program_data) > 0):?>
+        <a href="<?php echo $this->url('tour',array('action' => 'overview','id'=>$group_datas['id']));?>" class="btn btn-primary btn-o next-step btn-wide pull-right">
+            Next <i class="fa fa-arrow-circle-right"></i>
+        </a>
+        <?php endif; ?>
+    </div>
+    <?php else:?>
+    <div class="form-group">
+        <a href="<?php echo $this->url('tour',array('action' => 'overview','id'=>$group_datas['id']));?>" class="btn btn-primary btn-o next-step btn-wide pull-right">
+            Next <i class="fa fa-arrow-circle-right"></i>
+        </a>
+    </div>
+    <?php endif;?>
+</div>
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog modal-lg">
+        <div class="modal-content">
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<script>
+$(function(){
+	$('select').chosen();
+	$('.date').datepicker();
+	$('#tourtype').change(function() {
+		$.post(
+			"<?php echo $this->url('tour', array('action' => 'getpackage')); ?>",
+			{
+				tour_ty: $(this).val()
+			},
+			function(data){
+				$('#package').html(data.packages);
+				$('#package').trigger('chosen:updated');
+			},'json'
+		);
+	});
+	$('#print').gentcpdf({
+		content: '#print-content',
+		src:"<?php echo $this->url('print', array('action' => 'index'));?>",
+		orentation:"P",
+		size: 'A4',
+	});
+	});
+	
+</script>
+

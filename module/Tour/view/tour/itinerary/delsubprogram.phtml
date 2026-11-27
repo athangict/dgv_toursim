@@ -1,0 +1,37 @@
+<?php
+/**
+ * View -- of Tour/ItineraryController/delsubprogramAction
+ */
+?>
+
+<form method="post" action="<?php echo $this->url('iti', array('action' => 'delsubprogram')); ?>" enctype="multipart/form-data">
+<input type="hidden"  name="id" value="<?php echo $id;?>" />
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		<h4 class="modal-title" > <i class="fa fa-warning"></i><b style="color:red;">Warning!</b></h4>
+    </div>  <!-- /modal-header -->
+	<div class="modal-body">
+		
+		<div class="row">
+			<div class="form-group col-lg-12">
+				<label for="del" class="control-label">Are you sure to remove this package</i></label>
+				<select class="form-control" name="del"  data-placeholder="Select" required >
+					<option value=""></option>
+						<option value="0">Yes</option>
+						<option value="1">No</option>
+				</select>						   
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>	
+</form>
+<script type="text/javascript"> 	
+$(function() {
+	$('form select').chosen();
+	
+	
+});  
+</script>

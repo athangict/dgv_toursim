@@ -1,0 +1,147 @@
+<?php
+/**
+ * View -- of Application/IndexController/panel1Action
+ * chophel@athang.com
+ */
+	$this->headTitle($title);
+	//print_r($quater);exit;
+?>
+<?php echo $this->tabs_helper(array(5,6)); ?>
+<div class="page-header">
+    <div class ="row">
+		<div class ="col-lg-6">
+			<h1>Dashboard</h1>
+		</div>
+	</div>
+</div>
+<div class ="row">
+	<form id="#form" method="post" action="<?php echo $this->url('application',array('action'=>'panel2')); ?>"  enctype="multipart/form-data" >
+			<div class="col-lg-2">
+				<label for="period" class="control-label"><b>Period</b> </label>
+				<select name="period" id="period" class="form-control" onchange='this.form.submit()'>
+					<option value=""></option>
+					<?php foreach($period as $periods):?>
+						<option value="<?php echo $periods['id'];?>" <?php echo ($period_id==$periods['id'])?'selected':'';?>>
+							<?php echo $periods['period']; ?>
+						</option>
+					<?php endforeach; ?>
+				</select>
+			</div>
+		</form>
+	</div>
+	<br><!-- /.page-header -->
+<div class="page-body">
+	<div class="container-xl">
+		<div class="row row-deck row-cards">
+		    <div class="col-lg-8">
+				<div class="card">
+					<div class="card-body">
+					<h3 class="card-title" align="center"></h3>
+						<div id="chart1"  class="canvas-chart"></div>
+						<?php
+							$Total_pax = array();
+							$Total_pax1 = array();
+							if($period_id==3){foreach($this->targetObj->getDistinct('year') as $target):
+								$no_of_pax = $this->targetObj->getSum(array('type'=>1,'year'=>$target,'period'=>$period_id), 'target');
+								array_push($Total_pax,array("label"=>$target,"y"=>$no_of_pax));
+								$no_of_pax2 =$this->groupObj->getSumofPax($target, 'pax');
+
+								array_push($Total_pax1,array("label"=>$target,"y"=>$no_of_pax2));
+							endforeach;}
+							elseif($period_id==1){
+								$no_of_pax = $this->targetObj->getColumn(array('type'=>1,'year'=>date('Y')), 'target');
+								$no_of_pax=$no_of_pax/4;
+								foreach($quater as $q):
+									
+									//print_r($no_of_pax);exit;
+								array_push($Total_pax,array("label"=>$q['name'],"y"=>$no_of_pax));
+								$no_of_pax2 =$this->groupObj->getSumofPaxQuaterly($q['id'], 'pax');
+
+								array_push($Total_pax1,array("label"=>$q['name'],"y"=>$no_of_pax2));
+								endforeach;
+							}
+							else{
+								$no_of_pax = $this->targetObj->getColumn(array('type'=>1,'year'=>date('Y')), 'target');
+								$no_of_pax=$no_of_pax/12;
+								foreach($month as $m):
+									//print_r($no_of_pax);exit;
+								array_push($Total_pax,array("label"=>$m['name'],"y"=>$no_of_pax));
+								$no_of_pax2 =$this->groupObj->getSumofPaxMonthly(date('Y'),$m['id'], 'pax');
+
+								array_push($Total_pax1,array("label"=>$m['name'],"y"=>$no_of_pax2));
+								endforeach;
+
+							}
+						?>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+	$('.app_icon').each(function(){
+		$(this).bind('click',function(){
+			location.href=$(this).attr('data-url');
+		});
+	});
+	$(function () {
+		var chart1 = new CanvasJS.Chart("chart1", {
+            animationEnabled: true,
+			exportFileName: "TotalPax",
+            exportEnabled: true,
+            // legend: {
+            //     verticalAlign: "center",
+            //     horizontalAlign: "right",
+				
+            // },
+			axisX: {
+				title: "Year"
+			},
+			axisY: {
+				title: "No. of Pax"
+			},
+            theme: "light",
+			axisX: {
+						interval: 1
+					},
+			data: [
+				{
+					type: "column",
+					toolTipContent: "Target Pax:{y}",
+					legendText: "Target Pax",
+					showInLegend: "true",
+					indexLabelPlacement: "outside",
+					dataPoints: <?php echo json_encode($Total_pax, JSON_NUMERIC_CHECK); ?>
+				},
+				{
+					type: "column",
+					toolTipContent: "Actual Pax:{y}",
+					legendText: "Actual Pax",
+					showInLegend: "true",
+				//	indexLabel: "#total", 
+					indexLabelPlacement: "outside",
+					dataPoints: <?php echo json_encode($Total_pax1, JSON_NUMERIC_CHECK); ?>
+				}
+            ]
+        });
+        chart1.render();
+		/*var pieChart = new CanvasJS.Chart("chart1", {
+		animationEnabled: true,
+		exportEnabled: true,
+		title: {
+			text: "Total Pax"
+		},
+		data: [{
+			type: "pie",
+			startAngle: 240,
+			toolTipContent: "<b>{label}</b>: {y} pax",
+			showInLegend: true,
+			legendText: "{label}",
+			indexLabel: "{label} - {y}",
+			dataPoints: <?php echo json_encode($Total_pax1, JSON_NUMERIC_CHECK); ?>
+    }]
+});
+pieChart.render();*/
+	});
+</script>

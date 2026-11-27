@@ -1,0 +1,112 @@
+<?php
+/**
+ * View -- of Purchase/PurchaseController/addporderAction
+ */
+  $this->headTitle($this->title);
+  foreach($group as $groups);
+  echo $this->tabs_helper(array(3330,3363),$id); 
+?>
+<div class="widget-body">
+	<div class="widget-main padding-24">
+		<div class="row" id="convert-tb0">
+			<div class="col-lg-4" id="convert-tb1">
+					<ul class="list-unstyled spaced">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $groups['group_name']; ?> </b>
+						</li>
+						
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $groups['tg_no']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-4" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Transaction Type:</b> &nbsp;<b class="blue"><?php echo $this->trans_obj->getColumn($groups['tm_transaction_id'],'transaction');?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax:</b> &nbsp;<b class="blue"><?php echo $groups['pax']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-4" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Nights:</b> &nbsp;<b class="blue"><?php echo $groups['no_of_nights'];?></b>
+						</li>
+						<!-- <li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax:</b> &nbsp;<b class="blue"><?php echo $groups['pax']; ?></b>
+						</li> -->
+					</ul>
+				</div>
+		</div>
+	</div>
+</div>
+<div class="space-6"></div>
+
+<fieldset>
+	<legend>
+		Cost Details
+	</legend>
+	<?php if($groups['invoice_status']!=4):?>
+	<div class="space-6"></div><?php echo $this->button(2,$groups['id']);?><?php endif;?>
+	<form method="post" id ="form" action="<?php echo $this->url('cost', array('action' => 'calculate','id'=>$id)); ?>"  enctype="multipart/form-data">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="">
+				<table class="table table-bordered table-hover" id="cost_field">
+					<thead>
+							<tr>
+								<th>#</th>
+								<th>Cost Name</th>
+								<th>Quantity</th>
+								<th>No. of Nights</th>
+								<th>Currency</th>
+								<th>Amount</th>
+								<th>Total</th>
+								<th>Remarks</th>
+								
+							</tr>
+						</thead>
+					<tbody>
+					<?php
+							$i=1;
+							$total=0;$total_c=0;
+							foreach($costings as $row): ?>
+							
+								<td><?php echo $i++; ?></td>
+									<td><?php echo $costmasterObj->getColumn($row['costing_master'], 'name'); ?></td>
+									<td><?php echo $row['unit'];?></td>
+									<td><?php echo $row['no_nights'];?></td>
+									<td> <?php echo $currencyObj->getColumn($row['currency'],'code');?></td>
+									<td><?php echo  number_format($row['amount'],2);?></td>
+									<td><b> <?php echo  number_format($row['total'],2);?></b></td>
+									<td><?php echo $row['remarks'];?></td>
+								</tr><?php $total+=$row['total'];
+							endforeach; ?>
+							<tr>
+							<td></td>
+							<td></td>
+							<td></td>
+							<td></td>
+							<td></td>
+							<td><b>Total</b></td>
+							<td><b><?php echo  number_format($total,2)?></b></td>
+							<td></td>
+							</tr>
+						
+			</tbody>
+			<table>
+			
+			</div>
+		</div>
+	</div>
+	
+	<div class="space-12"></div>
+	
+</form>	
+</fieldset>
+<script type="text/javascript">	 
+
+</script>

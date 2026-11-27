@@ -1,0 +1,641 @@
+<?php
+/**
+ * 
+ * View -- of Humanresource/EmployeeController/viewAction
+ * 
+ */
+$this->headTitle($title);
+foreach($group_data as $group_datas):
+extract($group_datas);
+endforeach;
+foreach($flight_data as $flight_datas);
+// $subRoles = explode(',', $userData['user_subrole']);
+	
+	$subGroupID = $groupObj->getColumn(['id' => $id],'parent');
+	foreach($groupObj->get($subGroupID) as $subGroup);
+?>
+
+<div id="report-print">
+	<a class="btn btn-sm btn " style="cursor:pointer" id="print">
+		<i class="fas fa-file-pdf fa-2x"></i>
+	</a>
+	
+	<div class="widget-header widget-header-small">
+		<h5 class="blue"> 
+			<i class="ace-icon fa fa-lightbulb-o bigger-120"></i><?php if($group_datas['parent']!=0):?>
+			<b>Subgroup Name:</b><?php echo $group_datas['group_name']; ?><br><br>
+			<b>Group Name:</b><?php echo $subGroup['group_name']; ?><br><br><?php
+			else:?>
+			<b>Group Name:</b><?php echo $group_datas['group_name']; ?><br><br><?php		
+			endif;?>
+			
+			<b>Package:</b><?php echo $this->prog_data_obj->getColumn($group_datas['package_id'],'name'); ?>
+		</h5>
+	</div>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-header widget-header-small">
+					<h4 class="blue"> 
+						<i class="ace-icon fa fa-lightbulb-o bigger-120"></i>
+						Guide Information
+					</h4>
+				</div>
+				<div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+							<table class="table-striped table-bordered table-condensed col-lg-4 table-responsive">
+								<thead>
+									<tr>
+										<th>Name</th>
+										<th>Phone Number</th>
+										</tr>
+								</thead>
+								<tbody><?php
+									foreach($guide_detail as $guide_details):
+									$fname= $this->guide_obj->getColumn($guide_details['app_guide_id'],'fname');
+									$mname= $this->guide_obj->getColumn($guide_details['app_guide_id'],'mname');
+									$lname= $this->guide_obj->getColumn($guide_details['app_guide_id'],'lname');?>
+										<tr>
+										<td><?php echo $fname.' '. $mname.' '.$lname; ?></td>
+											<td><?php echo  $this->guide_obj->getColumn($guide_details['app_guide_id'],'contact');?></td>
+												
+											</tr><?php 
+										endforeach;?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+							<table class="table-striped table-bordered table-condensed col-lg-4 table-responsive">
+								<thead>
+									<tr>
+										<th>Arrival Date</th>
+										<th>Departure Date</th>
+										</tr>
+								</thead>
+								<tbody><?php
+									foreach($flight_data as $flight_datas):
+									?>
+										<tr>
+											<td><?php echo date('d', strtotime($flight_datas['entry_date'])).'-'.date('M', strtotime($flight_datas['entry_date'])).'-'.date('Y', strtotime($flight_datas['entry_date']));?></td>
+											<td><?php echo date('d', strtotime($flight_datas['exit_date'])).'-'.date('M', strtotime($flight_datas['exit_date'])).'-'.date('Y', strtotime($flight_datas['exit_date']));?></td>
+										</tr><?php 
+										endforeach;?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-header widget-header-small">
+					<h4 class="blue"> 
+						<i class="ace-icon fa fa-lightbulb-o bigger-120"></i>
+						Flight Details
+					</h4>
+				</div>
+			   <div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+						<table class="table-striped table-bordered table-condensed col-lg-12 table-responsive">
+								<thead>
+									<tr>
+										<th>Name</th>
+										<th>Passport No </th>
+										<!--th>Entry Date</th-->
+										<th>Arr. Mode</th>
+										<th>Arr. Sector</th>
+										<th>Arr. Flight No.</th>
+										<th>Arr. Flight Class</th>
+										<th>Arr. Flight Details</th>
+										<th>Dep. Mode</th>
+										<th>Dep. Sector</th>
+										<th>Dep. Flight No.</th>
+										<th>Dep. Flight Class</th>
+										<th>Dep. Flight Details</th>
+										</tr>
+								</thead>
+								<tbody><?php
+									foreach($indiv_flight as $indiv_flights):
+									$fname= $this->individual_data_obj->getColumn($indiv_flights['individual_id'],'fname');
+									$mname= $this->individual_data_obj->getColumn($indiv_flights['individual_id'],'mname');
+									$lname= $this->individual_data_obj->getColumn($indiv_flights['individual_id'],'lname');
+									?>
+											<tr>
+											<td><?php echo $fname.' '. $mname.' '.$lname; ?></td>
+												<td><?php echo $this->individual_data_obj->getColumn($indiv_flights['individual_id'],'passport'); ?></td>
+												<td><?php 
+													if($indiv_flights['entry_mode']==1):
+														echo 'Air';
+													elseif($indiv_flights['entry_mode']==2):
+														echo 'Land';
+													else:
+														echo 'None'; 
+													endif;?>
+												</td>
+												<td><?php echo $this->entry_sector_obj->getColumn($indiv_flights['entry_sector'],'sector'); ?></td>
+												<td><?php echo $this->flightnoObj->getColumn($indiv_flights['eflight_no'],'flight_no');?></td>
+												<td><?php echo $indiv_flights['entry_class'];?></td>
+												<td><?php echo $indiv_flights['eflight_details'];?></td>
+												<td><?php 
+													if($indiv_flights['exit_mode']==1):
+														echo 'Air';
+													elseif($indiv_flights['exit_mode']==2):
+														echo 'Land';
+													else:
+														echo 'None'; 
+													endif;?>
+												</td>
+												<td><?php echo $this->exit_sector_obj->getColumn($indiv_flights['exit_sector'],'sector'); ?></td>
+												<td><?php echo $this->flightnoObj->getColumn($indiv_flights['exflight_no'],'flight_no');?></td>
+												<td><?php echo $indiv_flights['exit_class'];?></td>
+												<td><?php echo $indiv_flights['exflight_details'];?></td>
+											</tr><?php 
+										endforeach;?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div><?php
+	if($group_datas['domesflgt_status']==1):?>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-header widget-header-small">
+					<h4 class="blue"> 
+						<i class="ace-icon fa fa-lightbulb-o bigger-120"></i>
+						Domestic Flight Details
+					</h4>
+				</div>
+				<div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+							<table class="table-striped table-bordered table-condensed col-lg-12 table-responsive">
+								<thead>
+									<tr>
+										<th>Name</th>
+										<th>Passport No </th>
+										<th>Arr. Date</th>
+										<th>Arr. Mode</th>
+										<th>Arr. Sector</th>
+										<th>Arr. Flight No.</th>
+										<th>Arr. Flight Class</th>
+										<th>Arr. Flight Details</th>
+										<th>Dep. Date</th>
+										<th>Dep. Mode</th>
+										<th>Dep. Sector</th>
+										<th>Dep. Flight No.</th>
+										<th>Dep. Flight Class</th>
+										<th>Dep. Flight Details</th>
+									</tr>
+								</thead>
+								<tbody><?php
+									foreach($domes_flight as $domes_flights):
+									$fname= $this->individual_data_obj->getColumn($domes_flights['individual_id'],'fname');
+									$mname= $this->individual_data_obj->getColumn($domes_flights['individual_id'],'mname');
+									$lname= $this->individual_data_obj->getColumn($domes_flights['individual_id'],'lname');
+									$d = date('d', strtotime($domes_flights['entry_date']));
+									$m = date('M', strtotime($domes_flights['entry_date']));
+									$y = date('Y', strtotime($domes_flights['entry_date']));
+										?>
+											<tr>
+												<td><?php echo $fname.' '. $mname.' '.$lname; ?></td>
+												<td><?php echo $this->individual_data_obj->getColumn($domes_flights['individual_id'],'passport'); ?></td>
+												<td><?php echo $d.'-'.$m.'-'.$y ?></td>
+												<td><?php 
+													if($domes_flights['entry_mode']==1):
+														echo 'Air';
+													elseif($domes_flights['entry_mode']==2):
+														echo 'Land';
+													else:
+														echo 'None'; 
+													endif;?>
+												</td>
+												<td><?php echo $this->entry_sector_obj->getColumn($domes_flights['entry_sector'],'sector'); ?></td>
+												<td><?php echo $this->flightnoObj->getColumn($domes_flights['eflight_no'],'flight_no');?></td>
+												<td><?php echo $indiv_flights['entry_class'];?></td>
+												<td><?php echo $indiv_flights['eflight_details'];?></td>
+												<td><?php echo $domes_flights['exit_date'];?></td>
+												<td><?php 
+													if($domes_flights['exit_mode']==1):
+														echo 'Air';
+													elseif($domes_flights['exit_mode']==2):
+														echo 'Land';
+													else:
+														echo 'None'; 
+													endif;?>
+												</td>
+												<td><?php echo $this->exit_sector_obj->getColumn($domes_flights['exit_sector'],'sector'); ?></td>
+												<td><?php echo $this->flightnoObj->getColumn($domes_flights['exflight_no'],'flight_no');?></td>
+												<td><?php echo $domes_flights['exit_class'];?></td>
+												<td><?php echo $domes_flights['exflight_details'];?></td>
+												
+											</tr><?php 
+										endforeach;?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div><?php
+endif;?>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-header widget-header-small">
+					<h4 class="blue"> 
+						<i class="ace-icon fa fa-lightbulb-o bigger-120"></i>
+						Individual Details 
+					</h4>
+				</div>
+				<div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+							<table class="table-striped table-bordered table-condensed col-lg-12 table-responsive">
+								<thead>
+									<tr>
+										<th>Name</th>
+										<th>Gender</th>
+										<th>Passport No </th>
+										<th>Nationality</th>
+										<th>Birth Date </th>
+										<th>Issue  Date </th>
+										<th>Expiry  Date </th>
+									</tr>
+								</thead>
+								<tbody><?php
+									 foreach($individual_data as $individual_datas):
+									 	$d = date('d', strtotime($individual_datas['issue_date']));
+										$m = date('M', strtotime($individual_datas['issue_date']));
+										$y = date('Y', strtotime($individual_datas['issue_date']));
+										$d1 = date('d', strtotime($individual_datas['expiry_date']));
+										$m1 = date('M', strtotime($individual_datas['expiry_date']));
+										$y1 = date('Y', strtotime($individual_datas['expiry_date']));
+										?>
+										<tr>
+											<td><?php echo $individual_datas['fname'].' '.$individual_datas['mname']. ' '.$individual_datas['lname']; ?></td>
+											<td><?php 
+												if($individual_datas['gender']==0):
+													echo 'Male';
+												else:
+													echo 'Female';
+												endif;?>
+											 </td>
+											<td><?php echo $individual_datas['passport']; ?></td>
+											<td><?php 
+												foreach($this->nationality_obj->get(array('id'=>$individual_datas['nationality_birth'])) as $nationality):
+													echo $nationality['nationality'];
+												endforeach; ?>
+											</td>
+											<td><?php echo  date('d', strtotime($individual_datas['dob'])).'-'.date('M', strtotime($individual_datas['dob'])).'-'.date('Y', strtotime($individual_datas['dob'])) ?></td>
+											<td><?php echo $d.'-'.$m.'-'.$y ?></td>
+											<td><?php echo $d1.'-'.$m1.'-'.$y1 ?></td>
+										</tr><?php 
+									endforeach;?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-header widget-header-small">
+					<h4 class="blue"> 
+						<i class="ace-icon fa fa-lightbulb-o bigger-120"></i>
+						Hotel Details 
+					</h4>
+				</div>
+				<div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+							<table class="table-striped table-bordered table-condensed col-lg-12 table-responsive">
+								<thead>
+									<tr>
+										<th>Date</th>
+										<th>Dzongkhag</th>
+										<th>Hotel Name</th>
+										<th>No.of nights</th>
+										<th>No.of Rooms</th>
+										<th>Room Category</th>
+										<th>Room Preference</th>
+										<th>Meal Plan</th>
+									</tr>
+								</thead>
+								<tbody><?php
+									//echo '<pre>'; print_r($hotel_detail); 
+									foreach($hotel_detail as $hotel_details):
+										$d = date('d', strtotime($hotel_details['date']));
+										$m = date('M', strtotime($hotel_details['date']));
+										$y = date('Y', strtotime($hotel_details['date']));?>
+									<tr class="<?php echo ($hotel_details['booking_status'] == 2)?'danger':''; ?>">
+										<td><?php echo $d.'-'.$m.'-'.$y ?></td>
+										<td><?php echo $this->dzo_obj->getColumn($hotel_details['dzongkhag_id'],'district'); ?></td>
+										<td><?php echo $this->sp_hotel_obj->getColumn($hotel_details['sp_hotel_id'],'hotel_name'); ?></td>
+										<td><?php echo $hotel_details['no_of_nights'];  ?></td>
+										<td><?php echo $hotel_details['no_of_room'];  ?></td>
+										<td><?php echo $this->roomcatObj->getColumn($hotel_details['room_cat'],'room_type'); ?></td>
+										<td><?php echo $hotel_details['room_preference'];  ?></td>
+										<td><?php 
+											switch($hotel_details['meal']){
+														case 0:
+														echo 'AP';break;
+														case 1:
+														echo 'EP';break;
+														case 2:
+														echo 'CP';break;
+														case 3:
+														echo 'MAP';
+													   
+											}?>
+										</td>
+									</tr><?php 
+									endforeach; 
+									?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-header widget-header-small">
+					<h4 class="blue"> 
+						<i class="ace-icon fa fa-lightbulb-o bigger-120"></i>
+						Individual Hotel Details 
+					</h4>
+				</div>
+				<div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+							<table class="table-striped table-bordered table-condensed col-lg-12 table-responsive">
+								<thead>
+									<tr>
+										<th>Name</th>
+										<th>Passport Number</th>
+										<th>Birth Date</th>
+										<th>Room Category</th>
+										<th>Room Preference</th>
+										<th>Dietary Restriction</th>
+									</tr>
+								</thead>
+								<tbody><?php
+									foreach($hotel_indiv_detail as $hotel_indiv_details):
+									$fname= $this->individual_data_obj->getColumn($hotel_indiv_details['individual_id'],'fname');
+									$mname= $this->individual_data_obj->getColumn($hotel_indiv_details['individual_id'],'mname');
+									$lname= $this->individual_data_obj->getColumn($hotel_indiv_details['individual_id'],'lname');
+									$birthdate=$this->individual_data_obj->getColumn($hotel_indiv_details['individual_id'],'dob');
+									?>
+									<tr>
+										<td><?php  echo $fname.' '. $mname.' '.$lname; ?></td>
+										<td><?php echo $this->individual_data_obj->getColumn($hotel_indiv_details['individual_id'],'passport'); ?></td>
+										<td><?php echo  date('d', strtotime($birthdate)).'-'.date('M', strtotime($birthdate)).'-'.date('Y', strtotime($birthdate)) ?></td>
+										<td><?php echo $this->roomcatObj->getColumn($hotel_indiv_details['room_cat'],'room_type'); ?></td>
+										<td><?php echo $hotel_indiv_details['room_preference']; ?></td>
+										<td><?php echo $hotel_indiv_details['dietary_restric']; ?></td>
+									</tr><?php 
+									endforeach;
+									?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-header widget-header-small">
+					<h4 class="blue"> 
+						<i class="ace-icon fa fa-lightbulb-o bigger-120"></i>
+						 Transport Details 
+					</h4>
+				</div>
+				<div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+							<table class="table-striped table-bordered table-condensed col-lg-12 table-responsive">
+								<thead>
+									<tr>
+										
+										<th>From Date</th>
+										<th>To Date</th>
+										<th>Driver</th>
+										<th>Contact</th>
+										<th>Vehicle No</th>
+										<th>Vehicle Type</th>
+									</tr>
+								</thead>
+								 <tbody><?php
+									foreach($transport as $trans_details): ?>
+										<tr>
+											<td><?php echo  date('d', strtotime($trans_details['fdate'])).'-'.date('M', strtotime($trans_details['fdate'])).'-'.date('Y', strtotime($trans_details['fdate'])) ?></td>
+											<td><?php echo  date('d', strtotime($trans_details['tdate'])).'-'.date('M', strtotime($trans_details['tdate'])).'-'.date('Y', strtotime($trans_details['tdate'])) ?></td>
+											<td><?php echo $this->dri_obj->getColumn($trans_details['driver'],'fname').' '.$this->dri_obj->getColumn($trans_details['driver'],'mname'). ' '. $this->dri_obj->getColumn($trans_details['driver'],'lname'); ?></td>
+											<td><?php echo $this->dri_obj->getColumn($trans_details['driver'],'contact');?></td>
+											<td><?php echo $this->dri_obj->getColumn($trans_details['driver'],'vehicle_no');?></td>		
+											<td> <?php echo $this->vect_obj->getColumn($trans_details['driver'],'vec_type'); ?></td>				
+										</tr><?php 
+									endforeach; ?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-header widget-header-small">
+					<h4 class="blue"> 
+						<i class="ace-icon fa fa-lightbulb-o bigger-120"></i>
+						Trekking Details 
+					</h4>
+				</div>
+				<div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+							<table class="table-striped table-bordered table-condensed col-lg-12 table-responsive">
+								<thead>
+									<tr>
+										<th>Date</th>
+										<th>Dzongkhag</th>
+										<th>Camp</th>
+										<th>No.of horses</th>
+										<th>Camp Manager Name</th>
+										<th>Tent</th>
+									</tr>
+								</thead>
+								<tbody><?php
+									//echo '<pre>'; print_r($hotel_detail); 
+									foreach($trek_detail as $trek_details):?>
+									<tr class="<?php// echo ($trek_details['status'] == 2)?'danger':''; ?>">
+										<td><?php echo  date('d', strtotime($trek_details['date'])).'-'.date('M', strtotime($trek_details['date'])).'-'.date('Y', strtotime($trek_details['date'])) ?></td>
+										<td><?php echo $this->dzo_obj->getColumn($trek_details['dzongkhag_id'],'district'); ?></td>
+										<td><?php echo $this->csiteObj->getColumn($trek_details['tm_camp_id'],'name'); ?></td>
+										<td><?php echo $trek_details['no_of_horses'];  ?></td>
+										<td><?php echo $this->campmanagerObj->getColumn($trek_details['camp_manager'],'camp_manager');  ?></td>
+										<td><?php echo $trek_details['room_arrangement'];  ?></td>
+									</td>
+									</tr><?php 
+									endforeach; 
+									?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-header widget-header-small">
+					<h4 class="blue"> 
+						<i class="ace-icon fa fa-lightbulb-o bigger-120"></i>
+						 Individual Trekking Details 
+					</h4>
+				</div>
+				<div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+							<table class="table-striped table-bordered table-condensed col-lg-12 table-responsive">
+								<thead>
+									<tr>
+										<th>Name</th>
+										<th>Gender</th>
+										<th>Birthday</th>
+										<th>Dietary Restriction</th>
+										<th>Health Conditions</th>
+										<th>Special Requirements</th>
+										<th>Remarks</th>
+									</tr>
+								</thead>
+								<tbody><?php
+								//if(sizeof($onGoingHotel) > 0):
+									foreach($trek_indiv_detail as $trek_indiv_details):
+									$gender=$this->individual_data_obj->getColumn($trek_indiv_details['individual_id'],'gender'); 
+									$birthdate=$this->individual_data_obj->getColumn($trek_indiv_details['individual_id'],'dob');
+									?>
+									<tr>
+										<td><?php  echo $this->individual_data_obj->getColumn($trek_indiv_details['individual_id'],'fname'); ?></td>
+										<td><?php if($gender=1):
+											echo 'Female'; 
+										else:
+											echo 'Male';
+										endif;?>
+										</td>
+										<td><?php echo  date('d', strtotime($birthdate)).'-'.date('M', strtotime($birthdate)).'-'.date('Y', strtotime($birthdate)) ?></td>
+										<td><?php echo $trek_indiv_details['dietary_restric']; ?></td>
+										<td><?php echo $trek_indiv_details['health_condition']; ?></td>
+										<td><?php echo $trek_indiv_details['treking_equip']; ?></td>
+										<td><?php echo $trek_indiv_details['trek_remarks']; ?></td>
+									</tr><?php 
+									endforeach;
+									//else:
+									//endif;?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="space-12"></div>
+			<div class="widget-box transparent">
+				<div class="widget-header widget-header-small">
+					<h4 class="blue"> 
+						<i class="ace-icon fa fa-lightbulb-o bigger-120"></i>
+						 Special Arrangement Details 
+					</h4>
+				</div>
+				<div class="widget-body">
+					<div class="widget-main">
+						<div class="table-responsive">
+							<table class="table-striped table-bordered table-condensed col-lg-12 table-responsive">
+								<thead>
+									<tr>
+										<th>Activity</th>
+										<th>Place</th>
+										<th>Date</th>
+										<th>Contact</th>
+									</tr>
+								</thead>
+								<tbody><?php
+								//if(sizeof($onGoingHotel) > 0):
+									foreach($spl_arr_detail as $spl_arr_details):
+									?>
+									<tr>
+										<td><?php echo $spl_arr_details['activity']; ?></td>
+										<td><?php echo $spl_arr_details['place']; ?></td>
+										<td><?php echo $spl_arr_details['date']; ?></td>
+										<td><?php echo $spl_arr_details['contact']; ?></td>
+									</tr><?php 
+									endforeach;
+									//else:
+									//endif;?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script type="text/javascript">
+	$('#print').genpdfprofile({
+		content: '#report-print',
+		src:"<?php echo $this->url('pdfxls', array('action' => 'pdf'));?>",
+		orentation:"P",//L =landscape, P = potrait
+	});
+</script>   

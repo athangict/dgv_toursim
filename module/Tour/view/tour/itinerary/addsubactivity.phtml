@@ -1,0 +1,117 @@
+<?php
+/**
+ * View -- of Tour/MasteractionController/addsubactivityAction
+ */
+?>
+<form method="post" action="<?php echo $this->url('iti', array('action' => 'addsubactivity')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-plus"></i>Add Sub Activity </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div class="form-group">
+					<label for="sites" class="control-label">Monuments, Sites, Parks and Camps</label>
+					<select type="text"  class="form-control" name="sites" id="sites">
+						<option value=0>None</option>
+						<option  value=1> Monuments/Sites </option>
+						<option  value=2> Parks </option>
+						<option value=3> Camps </option>
+					</select>
+				</div>
+				<div  class="form-group" id="subactivity">
+					<label for="sub_activity_name" class="control-label">Sub Activity Name</label>
+					<input class="form-control" type="text" name="sub_activity_name" id="sub_activity_name"  placeholder="Sub Activity_name"  />
+				</div>
+				<div  class="form-group" id="dzo" style="display:none;">
+					<label for="dzongkhag" class="control-label">Dzongkhag</label>
+					<select type="text"  class="form-control" name="dzongkhag" id="dzongkhag">
+						<option value="-1"></option>
+						<?php foreach($dzo as $dzos):?>
+						<option value="<?php echo $dzos['id']; ?>">
+							<?php echo $dzos['district']; ?>
+						</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div  class="form-group" id="sitename"  style="display:none;">
+					<label for="site_name" class="control-label">Sites Name</label>
+					<select type="text"  class="form-control" name="site_name" id="site_name">
+						<option value="-1"></option>
+					</select>
+				</div>
+				<div class="form-group">
+					<label for="desc" class="control-label">Description</label>
+					<input class="form-control" type="text" name="desc"  placeholder="Enter description"  />
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		
+		$('#sites').change(function() {
+			//alert($(this).val());
+			if ($(this).val()!= 0) {
+				$('#sitename').show();
+				$('#dzo').show();
+				$('#subactivity').hide();
+			} else {
+				$('#sitename').hide();
+				$('#dzo').hide();
+				$('#subactivity').show();
+			}
+		});
+	$('#dzongkhag,#sites').change(function(){
+			$.post(
+			"<?php echo $this->url('iti', array('action' => 'getsites')); ?>",
+			{
+				siteid: $('#sites').val(),
+				dzoid: $('#dzongkhag').val(),
+			},
+			function(data){
+				console.log(data);
+				$("#site_name").html(data.siteop);	
+				$("#site_name").trigger('chosen:updated');
+			},
+			'json'
+		);	
+    });
+	$('form select').chosen();
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				activity_type_id: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						
+					}
+				},
+				activities_name: {
+					validators: {
+						notEmpty: {
+							message: 'This field is required'
+						},
+						/* remote: {
+                        message: 'The name is already in used',
+                        url: '<?php echo $this->url('tour', array('action' => 'checkactivity'));?>',
+                        type: 'POST',
+						}, */
+						
+					}
+				},
+				
+			}
+		});
+	});
+</script>

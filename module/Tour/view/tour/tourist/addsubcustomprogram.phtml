@@ -1,0 +1,82 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/addprogramAction
+ * 
+ */
+ //echo $group_name; exit;
+?>
+<style>
+	 .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>                 
+<form method="post" id ="form" action="<?php echo $this->url('tour', array('action' => 'addsubcustomprogram')); ?>"  enctype="multipart/form-data" >
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"><i class="fa fa-plus"></i> <b>Add Program from Saved Itinerary</b></h4> 
+    </div><!-- /modal-header -->
+    <div class="modal-body">
+			<div class="row">
+				<input type="hidden" name="group_id" id="group_id" value="<?php echo $group_id;?>">
+				<input type="hidden" name="user_id" id="user_id" value="<?php echo $user_id;?>">
+				<div class="form-group col-lg-6">
+					<label for="ttype" class="control-label">Tour Type </i></label>
+					<select class="form-control" name="ttype" id="ttype" data-placeholder="Select" required >
+						<option value=""></option><?php 
+						foreach($Activity_type as $Activity_types):?>
+							<option value="<?php echo $Activity_types['id']; ?>">
+								<?php echo $Activity_types['name']; ?>
+							</option><?php
+						endforeach; ?>
+					</select>						   
+				</div>
+				<div class="form-group col-lg-6">
+					<label for="pack" class="control-label">Packages</i></label>
+					<select class="form-control" name="pack" id="pack" data-placeholder="Select" required >
+						<option value=""></option>
+					</select>
+				</div>	
+			</div>
+    </div><!-- /modal-body -->
+    <div class="modal-footer">
+		<button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Select </button>
+        <!--button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button--> 
+    </div><!-- /modal-footer -->
+</form>
+
+<script> 	
+$(function() {
+	$('#ttype').on('change', function() {
+		$.post(
+			"<?php echo $this->url('tour', array('action' => 'getpackage')); ?>",
+			{
+				remarkVal: 0,
+				userID: $('#user_id').val(),
+				tour_ty: $('#ttype').val(),
+				group_id: $('#group_id').val()
+			},
+			function(data){
+				console.log(data);
+				$('#pack').html(data.packages);
+				$('#pack').trigger('chosen:updated');
+			},'json'
+		);
+	});
+	
+	/* $('#pack').on('change', function() {
+		$.post(
+			"<?php echo $this->url('tour', array('action' => 'getpackageview')); ?>",
+			{
+				package_id: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$('#viewprogram').html(data);
+			},'json'
+		);
+	}); */
+	
+	$('form select').chosen();
+});  
+</script>

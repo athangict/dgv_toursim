@@ -1,0 +1,21 @@
+<?php /*** partial in tourmaster ***/
+      $trek  = ($this->active == "trek")?"active":"";                  
+      $misctrek  = ($this->active == "misctrek")?"active":"";                  
+                      
+?>
+<br/>
+<div class="tabbable" style="text:bold">
+	<ul class="nav nav-tabs nav-justified " id="myTab">
+		<li class="<?php echo $trek; ?>">
+			<a href="<?php echo $this->url('trans', array('action' => 'trek')); ?>">
+				<strong>Regular Group Trek</strong>
+			</a>
+		</li>
+		<li class="<?php echo $misctrek; ?>">
+			<a href="<?php echo $this->url('trans', array('action' => 'misctrek')); ?>">
+				<strong>Miscellaneous Group  Trek</strong>
+			</a>
+		</li>
+	</ul>
+</div>
+<div class="space-12"></div>

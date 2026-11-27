@@ -1,0 +1,20 @@
+<?php /*** partial in Tour Costing  ***/
+      $cal = ($this->active == "calculate")?"active":"";      	  
+      $date = ($this->active == "date")?"active":"";      	  
+?>
+<br/>
+<div class="tabbable" style="text:bold">
+	<ul class="nav nav-tabs nav-justified " id="myTab">
+		<li class="<?php echo $cal; ?>">
+			<a href="<?php echo $this->url('cost', array('action' => 'calculate')); ?>">
+				<strong>Calculate Cost On Nights</strong>
+			</a>
+		</li>
+		<li class="<?php echo $date; ?>">
+			<a href="<?php echo $this->url('cost', array('action' => 'date')); ?>">
+				<strong>Calculate Cost On Date</strong>
+			</a>
+		</li>
+	</ul>
+</div>
+<div class="space-12"></div>

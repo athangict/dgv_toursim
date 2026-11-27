@@ -1,0 +1,82 @@
+<?php
+/**
+ * 
+ * View -- of Tour/ExecutiveController/assignguideAction
+ * 
+ */
+
+?>
+ <style>
+    .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<form method="post" action="<?php echo $this->url('exe', array('action' => 'miscassignguide')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Add Guide Details </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<input type="hidden" name="group_id" id="group_id" value="<?php echo $group_id;?>">
+				<div class="row">
+				<div class="form-group col-lg-4">
+						<label for="from_date" class="control-label">From Date</label>
+						<div class="date input-group" id="from_date" data-date="" data-date-format="d M yyyy" >
+							<input class="form-control span2" name="from_date" id="from_date" type="text" placeholder="From Date" value=""  required />
+							<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="to_date" class="control-label">To Date</label>
+						<div class="date input-group Todate" id="to_date" data-date="" data-date-format="d M yyyy" >
+							<input class="form-control span2" name="to_date" id="to_date" type="text" placeholder="To Date" value=""  required />
+							<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+						</div>
+					</div>
+					<div class="form-group col-lg-4">
+						<label for="guide" class="control-label">Guide</label>
+						<select class="form-control" name="guide" id="guide" data-placeholder="Select" required >
+							<option value=""></option><?php 
+							foreach($guide as $guides): ?>
+								<option value="<?php echo $guides['id']?>">
+									<?php echo $guides['fname'].' '.$guides['mname'].' '.$guides['lname'].' '. '|'.' '.$this->guide_type_obj->getColumn($guides['tm_guide_type_id'],'guide_type'); ?>
+								</option><?php 
+							endforeach; ?>
+						</select>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group col-lg-6" id="select">
+						<label for="status" class="control-label">Status</label>
+							<select class="form-control " name="status" id="status" data-placeholder="Select" required >
+							<option value=""></option>
+							<?php 
+								foreach($guideStatusObj->getAll() as $ts):
+									$selected = ($ts['id'] == $guide_details['status'])?'selected':'';
+									$status = explode(',', $ts['mapped']);
+									if(in_array(5, $status)){
+							?>
+							<option value="<?php echo $ts['id']; ?>"<?php echo $selected; ?>><?php echo $ts['status']; ?></option>
+									<?php } endforeach;?>
+						</select>
+					</div>
+				</div>	
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		
+		$('#from_date').datepicker();
+		$('#to_date').datepicker();
+	});
+</script>

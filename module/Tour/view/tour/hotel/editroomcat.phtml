@@ -1,0 +1,49 @@
+<?php
+/**
+ * View -- of Tour/MasteractionController/editroomcatAction
+ */
+ $this->headTitle($this->title);
+?>
+<?php 
+	foreach($editroom_type as $editroom_types);
+?>
+<form method="post" action="<?php echo $this->url('hotel', array('action' => 'editroomcat')); ?>" enctype="multipart/form-data">
+	<input type="hidden"  name="id" value="<?php echo $editroom_types['id'];?>" />
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Room Category</h4>
+    </div>  <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">  
+				<div class="form-group">
+					<label for="room_type" class="control-label">Room Type</label>
+					<input class="form-control" type="text" name="room_type"  value="<?php echo $editroom_types['room_type'];?>"  required />
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('form').formValidation({
+			excluded: ':disabled',
+			message: 'Please enter a value.',
+			fields: {
+				room_type: {
+					validators: {
+						notEmpty: {
+							message: 'Please enter room type'
+						},
+						
+					}
+				},
+			}
+		});
+	});
+</script>

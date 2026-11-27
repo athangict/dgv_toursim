@@ -1,0 +1,73 @@
+<?php
+/**
+ * 
+ * View -- of Hr/MasterController/payheadAction
+ * 
+ */
+	$this->headTitle($this->title);
+?>
+<?php echo $this->tabs_helper(array(3245,3248,3251,3262)); ?>
+<div class="card">
+	<div class="card-header">
+		<div class="btn-group pull-right">
+			<?php echo $this->button(2);?>
+		</div>
+	</div>
+	<div class="table-responsive">
+		<table class="table card-table text-nowrap" id="dataTables">
+			<thead>
+				<tr>
+					<th>#</th>
+					<th>Dzongkhag</th>
+					<th>Location</th>
+					<th>Hotel Name</th>
+					<th>Category</th>
+					<th>Room Inventory</th>
+					<th>Meal Plan</th>
+					<th>Contact No</th>
+					<th>Status</th>
+					<?php if($this->button(1)!=""):?>
+                    <th class="no-sort no-printpdf">Action</th>
+                    <?php endif;?>
+				</tr>
+			</thead>
+			<tbody>
+				<?php
+				$i=1;
+				foreach ($this->hotel as $hotels):?>
+					<tr>
+						<td><b><?php echo $i++; ?></b></td>
+						<td><b> <?php echo $this->dzo_obj->getColumn($hotels['dzongkhag_id'],'district'); ?></b></td>
+						<td><?php echo ($hotels['location']);?></td>
+						<td><?php echo ($hotels['hotel_name']);?></td>
+						<td><b> <?php echo $this->cat_obj->getColumn($hotels['hotel_category'],'category'); ?></b></td>
+						<td><?php echo ($hotels['capacity']);?></td>
+						<td><?php echo ($hotels['meal_plan']==0)?'No':'Yes';?></td>
+						<td><b><?php echo $hotels['phone']; ?></b></td>
+						<td><?php 
+								$status = ($hotels['status'] == 1 )?"Active":"In Active";
+								$color = ($hotels['status'] == 1 )?"success":"danger"; 
+							?>
+                        <span class="label label-sm label-<?php echo $color; ?>"><?php echo $status; ?></span>
+                    </td>
+						
+						<?php if($this->button(1)!=""):?>
+                    <td><b><?php echo $this->button(1, $hotels['id'],'','3253');?></td>
+                    <?php endif;?>
+                </tr><?php 
+					endforeach; ?>
+			</tbody>
+		</table>
+	</div>
+</div>
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content"> </div>
+    </div>
+</div>
+<script>
+$('document').ready(function(){
+	$('#dataTables').DataTable({"paging":   true,});
+});
+</script>

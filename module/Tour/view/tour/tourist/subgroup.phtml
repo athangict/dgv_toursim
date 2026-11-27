@@ -1,0 +1,39 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/addgroupAction
+ * 
+ */
+ foreach($subgroupdata as $subgroupdatas):
+extract($subgroupdatas);
+endforeach;
+//echo'<pre>';print_R( $subgroupdatas); exit;
+
+?>
+<form method="post" action="<?php echo $this->url('tour', array('action' => 'subgroup')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Sub Group Details </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<input type="hidden" name="application_date" id="application_date" value="<?php echo date('Y-m-d');?>">
+					<div class="row"><?php 
+					foreach($subgroupdata as $subgroupdatas):?>
+						<a class="btn btn-o btn-success" 
+						    href="<?php echo $this->url('tour', array('action'=>'suboverview','id'=>$subgroupdatas['id']));?>">
+							<i class="fa fa-send"></i><?php echo $subgroupdatas['group_name'];?>
+						</a><?php endforeach;?>
+					</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+	});
+	
+</script>

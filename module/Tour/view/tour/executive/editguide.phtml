@@ -1,0 +1,130 @@
+<?php
+/**
+ * 
+ * View -- of Tour/MasterController/addtransactionAction
+ * 
+ */
+  foreach($guide as $guides):
+		extract($guides);
+	endforeach;
+?>
+ <style>
+	 .datepicker {
+      z-index: 9999 !important; /* has to be larger than 1050  */
+    }
+</style>
+<form method="post" action="<?php echo $this->url('exe', array('action' => 'editguide')); ?>" enctype="multipart/form-data">
+<input type="hidden" name="id"  value="<?php echo $guides['id'];?>">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Guide </h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<div  class="form-group">
+					<label for="fname" class="control-label">First Name</label>
+					<input class="form-control" type="text" name="fname" id="fname" value="<?php echo $guides['fname']; ?>"  required />
+				</div>
+				<div class="form-group">
+					<label for="mname" class="control-label">Middle Name</label>
+					<input class="form-control" type="text" name="mname" value="<?php echo $guides['mname']; ?>"   />
+				</div>
+				<div class="form-group">
+					<label for="lname" class="control-label">Last Name</label>
+					<input class="form-control" type="text" name="lname" value="<?php echo $guides['lname']; ?>"   />
+				</div>
+				<div class="form-group">
+					<label for="gender" class="control-label">Gender</label>
+					<select class="form-control" type="text" name="gender"   required >
+						<?php $selected = ($guides['gender']==1)?'selected':'';?>
+						<?php $selected1 = ($guides['gender']==0)?'selected':'';?>
+						<option value="1"<?php echo $selected; ?>> Male</option>
+						<option value="0"<?php echo $selected1; ?>>Female</option>
+				   </select>	
+				</div>
+				<div class="form-group">
+					<label for="contact" class="control-label">Contact Number</label>
+					<input class="form-control" type="text" name="contact"  value="<?php echo $guides['contact']; ?>"  required />
+				</div>
+				<div class="form-group">
+					<label for="license" class="control-label">License Number</label>
+					<input class="form-control" type="text" name="license"  value="<?php echo $guides['license']; ?>"   />
+				</div>
+				<div class="form-group">
+					<label for="type_id" class="control-label">Guide Category</label>
+					<select type="text" class="form-control" id="type_id" name="type_id"  >
+							<option value=""></option>
+							<?php foreach($gui as $guis):?>
+							<option value="<?php echo $guis['id']; ?>" <?php echo ($guis['id']==$guides['tm_guide_type_id'])?'selected':'';?>>
+								<?php echo $guis['guide_type'];?>
+							</option><?php 
+							endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group" id="language">
+					<label for="lt" class="control-label">Specify Language</label>
+					<input class="form-control" type="text" name="lt"  value="<?php echo $guides['lt']; ?>"   />
+				</div>
+				<div class="form-group">
+					<label for="type" class="control-label">Type</label>
+						<select class="form-control" type="text" name="type"   required >
+						<?php $selected = ($guides['type']==0)?'selected':'';?>
+						<?php $selected1 = ($guides['type']==1)?'selected':'';?>
+						<?php $selected2 = ($guides['type']==2)?'selected':'';?>
+						<?php $selected3 = ($guides['type']==3)?'selected':'';?>
+						<?php $selected4 = ($guides['type']==4)?'selected':'';?>
+						<?php $selected5 = ($guides['type']==5)?'selected':'';?>
+						<option value="0"<?php echo $selected; ?>>Freelancer</option>
+						<option value="1"<?php echo $selected1; ?>>Permanent</option>
+						<option value="2"<?php echo $selected2; ?>>Semi-permanent</option>
+						<option value="3"<?php echo $selected3; ?>>Language Speaking</option>
+						<option value="4"<?php echo $selected4; ?>>Emergency</option>
+						<option value="5"<?php echo $selected5; ?>>others</option>
+				   </select>	
+				</div>
+				<div class="form-group">
+					<label for="status" class="control-label">Status</label>
+						<select class="form-control" type="text" name="status"   required >
+						<?php $selected = ($guides['status']==1)?'selected':'';?>
+						<?php $selected1 = ($guides['status']==0)?'selected':'';?>
+						<option value="1"<?php echo $selected; ?>> Active</option>
+						<option value="0"<?php echo $selected1; ?>>Inactive</option>
+				   </select>	
+				</div>
+			</div>
+		</div>
+	</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('#dob').datepicker();
+		$('#type_id').on('change',function(){
+			act=$(this).val();
+			other=0;
+
+			if(act!=null){
+            for(let i=0;i<act.length;i++){
+                if(act[i]==4){
+                    other=1;
+                    break;
+                } else {
+                    other=0;
+                }
+            }
+            if(other==1){
+                $('#language').show();
+            } else {
+                $('#language').hide();
+            }
+        }
+		});
+		
+	});
+</script>

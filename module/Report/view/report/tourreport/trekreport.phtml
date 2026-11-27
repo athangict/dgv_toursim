@@ -1,0 +1,251 @@
+<?php 
+  ini_set('max_execution_time', 300); //300 seconds = 5 minutes
+  $time_start = microtime(true);
+ // echo '<pre>'; print_r($data); exit;
+ ?>
+<?php echo $this->partial('report/tourreport/partial.phtml',array('active'=>'trekreport'));?>
+<div class="row">
+	<div class="col-lg-12">
+		<form method="post" action="<?php echo $this->url('report', array('action' => 'trekreport')); ?>"  enctype="multipart/form-data" >    
+			<div class="row">
+				<div class="form-group col-lg-3">
+					<label class="control-label" for="year">Year</label>
+					<input type="hidden" id="year_name" value="<?php echo date('Y', strtotime($data['year'])); ?>" >
+					<select class="form-control" id="year" name="year" data-placeholder="Select" >
+						<option value=""></option>
+							<?php
+							for($year=date('Y');$year>=date('Y', strtotime($minYear));$year--):
+								$selected = ($year == $data['year'])?"selected":"";
+						?>
+							<option value="<?php echo $year;?>" <?php echo $selected;?> >
+								<?php echo $year;?>
+							</option>
+						<?php endfor; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-3">
+					<label class="control-label" for="month">Month</label>
+					<input type="hidden" id="month_name" value="<?php if($data['month'] != '-1'){echo date('M', strtotime($data['month']));}else{echo 'All';} ?>" >
+					<select class="form-control" id="month" name="month" data-placeholder="Select" >
+						<option value="-1" <?php echo ($data['month']=='-1')?'selected':'';?>>All</option>
+						<?php for($month=1; $month<=12; $month++):?>
+							<?php $selected = ($month == $data['month'])?'selected':'';?>
+							<option value="<?php echo $month;?>" <?php echo $selected; ?>>
+								<?php echo DateTime::createFromFormat('!m', $month)->format('F');?>
+							</option>
+						<?php endfor;?>
+					</select>
+				</div>
+					<div class="form-group col-lg-3">
+					<label for="trans" class="control-label">Transaction</label>
+					<input type="hidden" id="trans" value="<?php if($data['trans'] != '-1'){echo $data['trans'];}else{echo 'All';} ?>" >
+					<select class="form-control" id="trans" name="trans" data-placeholder="Select" required >
+							<option value="-1" <?php echo ($data['trans'] == '-1')?'selected':'';?>>All</option><?php
+							foreach($transaction as $transactions):
+								$selected = ($data['trans']==$transactions['id'])?'selected':'';?>
+								<option value="<?php echo $transactions['id']; ?>" <?php echo $selected?>>
+								<?php echo $transactions['transaction']; ?>
+								</option><?php
+							endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="dzo" class="control-label">Dzongkhahg</label>
+					<input type="hidden" id="tg" value="<?php if($data['dzo'] != '-1'){echo $data['dzo'];}else{echo 'All';} ?>" >
+					<select class="form-control" id="dzo" name="dzo" data-placeholder="Select" required >
+							<option value="-1" <?php echo ($data['dzo'] == '-1')?'selected':'';?>>All</option><?php
+							foreach($dzo as $dzos):
+								$selected = ($data['dzo']==$dzos['id'])?'selected':'';?>
+								<option value="<?php echo $dzos['id']; ?>" <?php echo $selected?>>
+								<?php echo $dzos['district']; ?>
+								</option><?php
+							endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="camp" class="control-label">Camp</label>
+					<input type="hidden" id="tg" value="<?php if($data['camp'] != '-1'){echo $data['camp'];}else{echo 'All';} ?>" >
+					<select class="form-control" id="camp" name="camp" data-placeholder="Select" required >
+							<option value="-1" <?php echo ($data['camp'] == '-1')?'selected':'';?>>All</option><?php
+							foreach($camp as $camps):
+								$selected = ($data['camp']==$camps['id'])?'selected':'';?>
+								<option value="<?php echo $camps['id']; ?>" <?php echo $selected?>>
+								<?php echo $camps['name']; ?>
+								</option><?php
+							endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-4">
+					<label for="campmangr" class="control-label">Camp manager</label>
+					<input type="hidden" id="tg" value="<?php if($data['campmangr'] != '-1'){echo $data['campmangr'];}else{echo 'All';} ?>" >
+					<select class="form-control" id="campmangr" name="campmangr" data-placeholder="Select" required >
+							<option value="-1" <?php echo ($data['campmangr'] == '-1')?'selected':'';?>>All</option><?php
+							foreach($campmangr
+							as $campmangrs):
+								$selected = ($data['campmangr']==$campmangrs['id'])?'selected':'';?>
+								<option value="<?php echo $campmangrs['id']; ?>" <?php echo $selected?>>
+								<?php echo $campmangrs['camp_manager']; ?>
+								</option><?php
+							endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-3">
+					<label for="gname" class="control-label">Group Name</label>
+					<input type="hidden" id="gname" value="<?php if($data['gname'] != '-1'){echo $data['gname'];}else{echo 'All';} ?>" >
+					<select class="form-control" id="gname" name="gname" data-placeholder="Select" required >
+							<option value="-1" <?php echo ($data['gname'] == '-1')?'selected':'';?>>All</option><?php
+							foreach($groupname as $groupnames):
+								$selected = ($data['gname']==$groupnames['id'])?'selected':'';?>
+								<option value="<?php echo $groupnames['id']; ?>" <?php echo $selected?>>
+								<?php echo $groupnames['group_name']; ?>
+								</option><?php
+							endforeach; ?>
+					</select>
+				</div>
+				<div class="form-group col-lg-2">
+					<label for="sub"  class="control-label">Generate</label>
+					<button type="submit" class="btn btn-primary form-control" id="sub"><i class="fa fa-refresh"></i></button>
+				</div>
+			</div>
+		</form>
+		<div class="space-4"></div>
+		<div>
+			<table class="table table-striped table-condensed table-bordered table-hover" id="example">
+				<thead>
+					<tr>
+						<th>#</th>
+						<!-- <th>Group Name</th> -->
+						<th>Tour Group Number</th>
+						<th>Date</th>
+						<th>Dzongkhag</th>
+						<th>Camp</th>
+						<th>No.of horses</th>
+						<th>Camp Manager Name</th>
+						<th>Contact</th>
+						<th>Tents</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php $i = 1;
+					$group = $this->trek_obj->getTrekReport($data['year'],$data['month'],$data['dzo'],$data['trans'],$data['campmangr'],$data['camp'],$data['gname']); 
+					// echo '<pre>'; print_r ($group); exit;
+					foreach($group as $groups):
+					// echo '<pre>'; print_r ($groups); exit;
+					?>
+						<tr>
+							<td><?php echo $i++; ?>  </td>
+							<!--<td><?php echo $groups['group_name']; ?>  </td>-->
+							<td><?php echo  $groups['tg_no']; ?>  </td>
+							<td><?php echo date('d-m-Y', strtotime($groups['date'])); ?>  </td>
+							<td><?php echo $this->dzo_obj->getColumn($groups['dzongkhag_id'],'name'); ?></td>
+							<td><?php echo $this->camp_obj->getColumn($groups['tm_camp_id'],'name'); ?></td>
+							<td><?php echo $groups['no_of_horses']; ?>  </td>
+							<td><?php echo $groups['camp_manager']; ?>  </td>
+							<td><?php echo $groups['contact_no']; ?>  </td>
+							<td><?php echo $groups['room_arrangement']; ?>  </td>
+						</tr><?php
+					endforeach; ?>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+<?php  $time_end = microtime(true);
+//$time = $time_end - $time_start;
+//echo 'Script took ',number_format($time,2,'.',''),' seconds'; ?>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$("tr[data-href]").each(function(){
+			$(this).find('td').not('td.action').each(function(){
+				$(this).css('cursor','pointer');
+				$(this).bind('click',function() {
+					window.document.location = $(this).closest('tr').attr("data-href");
+				});
+			});
+		});
+		var title_table = $('#year_name').val()+'_'+$('#tourgroup_name').val();
+		
+		$('#example').DataTable( {
+			dom: 'Bfrtip',
+			lengthMenu: [
+				[ 10, 25, 50, -1 ],
+				[ '10 rows', '25 rows', '50 rows', 'Show all' ]
+			],
+			columnDefs: [ {
+				visible: false
+			} ],
+			buttons: [
+				{
+					extend: 'copy',
+					exportOptions: {
+						columns: ':visible'
+					},
+					text: '<i class="fa fa-files-o"></i> Copy',
+					titleAttr: 'Copy'
+				},
+				{
+					extend: 'csv',
+					title: title_table,
+					exportOptions: {
+						columns: ':visible'
+					},
+					text: '<i class="fa fa-file-text-o"></i> Csv',
+					titleAttr: 'CSV'
+				},
+				{
+					extend: 'excel',
+					title: title_table,
+					exportOptions: {
+						columns: ':visible'
+					},
+					text: '<i class="fa fa-file-excel-o"></i> Excel',
+					titleAttr: 'Excel'
+				},
+				{
+					extend: 'pdfHtml5',
+					title: title_table,
+					exportOptions: {
+						columns: ':visible'
+					},
+					orientation: 'landscape',
+					pageSize: 'LEGAL',
+					text: '<i class="fa fa-file-pdf-o"></i> Pdf',
+					titleAttr: 'PDF'
+				},
+				{
+					extend: 'print',
+					title: title_table,
+					exportOptions: {
+						columns: ':visible'
+					},
+					text: '<i class="fa fa-print"></i> Print',
+					titleAttr: 'Print'
+				},
+				'pageLength','colvis'
+			],
+			select:true
+		} );
+	} );
+</script>
+<script type="text/javascript"> 	
+/* $(function() {
+	$('#dzo').change(function() {
+		$.post(
+			"<?php echo $this->url('tour', array('action' => 'getcampsite')); ?>",
+			{
+				dzo_id: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$('#camp').html( data.campsite );
+				$('#camp').trigger('chosen:updated');
+			},'json'
+		);
+	});
+	$('form select').chosen();
+	$('#edate').datepicker();
+	$('#exdate').datepicker();
+	
+	
+});   */
+</script>

@@ -1,0 +1,65 @@
+<?php
+/**
+ * 
+ * View -- of Tour/FlightController/addongoingentryflightAction
+ * 
+ */
+	foreach ($specialarr_data as $specialarr_datas);
+	//echo '<pre>'; print_r($hotel_names); exit;
+?>
+
+<form method="post" action="<?php echo $this->url('tour', array('action' => 'editsubgrpsplarrangement')); ?>" enctype="multipart/form-data">
+
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Individual hotel details</h4>
+    </div> <!-- /modal-header -->
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">   
+				<input type="hidden" name="id" id="id" value="<?php echo $id;?>">
+				<input type="hidden" name="group_id" id="group_id" value="<?php echo $specialarr_datas['app_group_id'];?>">
+					<div class="row">
+					   <div class="form-group col-lg-6">
+							<label for="activity" class="control-label">Activity</label>
+							<div class="form-group">
+								<input type="text" name="activity" class="form-control" value="<?php echo $specialarr_datas['activity']; ?>">
+							</div>
+						</div>
+						<div class="form-group col-lg-6">
+							<label for="place" class="control-label">Place</label>
+							<div class="form-group">
+								<input type="text" name="place" class="form-control" value="<?php echo $specialarr_datas['place']; ?>">
+							</div>
+						</div>				
+					</div>	
+					<div class="row">
+						<div class="form-group col-lg-6">
+							<label for="date" class="control-label">Date</label>
+							<div class="date input-group" id="date" data-date="<?php echo date('Y-m-d');?>" data-date-format="yyyy-mm-dd" >
+								<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+								<input class="form-control span2" name="date" id="date" type="text" placeholder="entry date"value="<?php if($specialarr_datas['date'] != '0000-00-00') echo $specialarr_datas['date']; ?>" required readonly >
+							</div>
+						</div>
+						<div class="form-group col-lg-6">
+							<label for="contact" class="control-label">Contact</label>
+							<div class="form-group">
+								<input type="text" name="contact" class="form-control" value="<?php echo $specialarr_datas['contact']; ?>">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->	
+	<div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$('document').ready(function(){
+		$('form select').chosen();
+		$('.date').datepicker();
+	});
+</script>

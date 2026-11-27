@@ -1,0 +1,505 @@
+<?php
+/**
+ * 
+ * View -- of Tour/TouristController/programAction
+ * 
+ */
+	$this->headTitle($title);
+
+	foreach($group_data as $group_datas):
+		extract($group_datas);
+	endforeach;
+	
+?>
+<div class="container-fluid bg-white">
+	<div id="wizard" class="swMain">
+		<?php echo $this->partial('tour/tourist/stepper.phtml', ['active' => 'step3','id'=>$id,'step' => '3','maxstep'=>$maxstep]); ?>
+	</div>
+	<div class="widget-body">
+		<div class="widget-main padding-24">
+			<div class="row" id="convert-tb0">
+				<div class="col-lg-4" id="convert-tb1">
+					<ul class="list-unstyled spaced">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp; <b class="grey"><?php echo $group_datas['group_name']; ?> </b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp; <b class="blue"><?php echo $group_datas['tg_no']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-4" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax</b> &nbsp;<b class="blue"><?php echo $group_datas['pax']; ?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Nights</b> &nbsp;<b class="blue"><?php echo $group_datas['no_of_nights']; ?></b>
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-4" id="convert-tb2">
+					<ul class="list-unstyled spaced pull-center">
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Entry Date:</b> &nbsp;<b class="blue"><?php echo date('d-m-Y', strtotime($entry_date));?></b>
+						</li>
+						<li>
+							<i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Exit Date:</b> &nbsp;<b class="blue"><?php echo date('d-m-Y', strtotime($exit_date));?></b>
+						</li>
+					
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="space-6"></div>
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-12">
+					<fieldset>
+						<legend>
+							Program Details
+						</legend>
+						<?php if($status != 4){ ?>
+							<div class="row">
+								<div class="col-md-12">
+										<?php echo $this->button(2,$id);?>
+								</div>
+							</div>
+						<?php } ?>
+							<div class="space-6"></div>
+						<form method="post" id ="form" action="<?php echo $this->url('tour', array('action' => 'addprogram','id'=>$id)); ?>"  enctype="multipart/form-data">
+							<div class="row">
+								<div class="col-md-12">
+										<table class="table table-bordered table-hover" id="trprograms">
+											<thead>
+												<tr>
+													<th>Date</th>
+													<th>Tour Type</th>
+													<th>Activity</th>
+													<th>Dzongkhag</th>
+													<th>Camp</th>
+													<th>Park</th>
+													<th></th>
+												</tr>
+											</thead>
+											<tbody>
+												<?php 
+												if(sizeof($program_data) > 0):
+												foreach($program_data as $rows): ?>
+												<tr>
+													<td width="20%">
+														<div class="form-group">
+															<span class="block input-icon input-icon-right">
+																<div class="date input-group" id="date" data-date="" data-date-format="yyyy-mm-dd" >
+																	<input class="form-control" name="date[]" id="date" type="text" placeholder="Select date" value="<?php if($rows['date'] != '0000-00-00') echo $rows['date']; ?>" required readonly >
+																	<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+																</div>
+															</span>
+															<input type="hidden" name="programids[]" id="programids" value="<?php echo $rows['id'];?>" />
+														</div>
+													</td>
+													<td width="10%">
+														<div class="form-group">
+															<select class="form-control" name="activitytype[]" id="activitytype" data-placeholder="select" required>
+																<option value=""></option>
+																<?php foreach($Activity_type as $atype): 
+																	$selected = ($atype['id'] == $rows['tm_activity_type_id'])?'selected':'';
+																?>
+																	<option value="<?php echo $atype['id']; ?>" <?php echo $selected; ?>><?php echo $atype['name']; ?></option>
+																<?php endforeach; ?>
+															</select>
+														</div>
+													</td>
+													<td width="20%">
+														<div class="form-group">
+														<select class="form-control" name="activity[]" id="activity" data-placeholder="select" required>
+																<option value=""></option>
+																<?php foreach($Activity as $Activitys): 
+																	$selected = ($Activitys['id'] == $rows['tm_activities_id'])?'selected':'';
+																?>
+																	<option value="<?php echo $Activitys['id']; ?>" <?php echo $selected; ?>><?php echo $Activitys['name']; ?></option>
+																<?php endforeach; ?>
+															</select>
+															
+														</div>
+													</td>
+													<td width="15%">
+														<div class="form-group" >
+															<select name="dzong[]" id="dzong" class="form-control" data-placeholder="select" required>
+																<option value=""></option>
+																<?php foreach($dzoObj->getAll() as $dzos): 
+																	$selected = ($dzos['id'] == $rows['dzongkhag_id'])?'selected':'';
+																?>
+																	<option value="<?php echo $dzos['id']; ?>" <?php echo $selected; ?>>
+																		<?php echo $dzos['name']; ?>
+																	</option>
+																<?php endforeach; ?>
+															</select>
+														</div>
+													</td>
+													<td width="15%">
+														<div class="form-group" >
+															<select class="form-control" name="csite[]" id="csite" data-placeholder="Select" required >
+																<option value=""></option>
+																<?php foreach($csiteObj->get(['dzongkhag_id'=>$rows['dzongkhag_id']]) as $cs):
+																	$selected = ($cs['id'] == $rows['tm_camp_id'])?'selected':'';
+																?>
+																	<option value="<?php echo $cs['id']; ?>" <?php echo $selected; ?>>
+																		<?php echo $cs['name']; ?>
+																	</option>
+																<?php endforeach; ?>
+															</select>
+														</div>
+													</td>
+													<td width="15%">
+														<div class="form-group" >
+															<select class="form-control" name="park[]" id="park" data-placeholder="Select" required >
+																<option value=""></option>
+																<?php foreach($parksObj->get(['dzongkhag_id'=>$rows['dzongkhag_id']]) as $pk): 
+																	$selected = ($pk['id'] == $rows['tm_park_id'])?'selected':'';
+																?>
+																	<option value="<?php echo $pk['id']; ?>" <?php echo $selected; ?>>
+																		<?php echo $pk['name']; ?>
+																	</option>
+																<?php endforeach; ?>
+															</select>
+														</div>
+													</td>
+													<td></td>
+												</tr>
+												<?php endforeach; 
+												else:
+												?>
+												
+												<tr>
+													<td>
+														<div class="form-group">
+															<span class="block input-icon input-icon-right">
+																<div class="date input-group" id="date" data-date="" data-date-format="yyyy-mm-dd" >
+																	<input class="form-control" name="date[]" id="date" type="text" placeholder="Select date" required readonly >
+																	<span class="input-group-addon add-on"><i class="fa fa-calendar"></i></span>
+																</div>
+															</span>
+														</div>
+													</td>
+													<td>
+														<div class="form-group">
+															<select class="form-control" name="activitytype[]" id="activitytype" data-placeholder="select" required>
+																<option value=""></option>
+																<?php foreach($Activity_type as $atype): ?>
+																	<option value="<?php echo $atype['id']; ?>" ><?php echo $atype['name']; ?></option>
+																<?php endforeach; ?>
+															</select>
+														</div>
+													</td>
+													<td>
+														<div class="form-group">
+														<select class="form-control" name="activity[]" id="activity" data-placeholder="select" required>
+																<option value=""></option>
+																<?php foreach($Activity as $Activitys): ?>
+																	<option value="<?php echo $Activitys['id']; ?>" ><?php echo $Activitys['name']; ?></option>
+																<?php endforeach; ?>
+															</select>
+														</div>
+													</td>
+													<td>
+														<div class="form-group" >
+															<select name="dzong[]" id="dzong" class="form-control" data-placeholder="select" required>
+																<option value=""></option>
+																<?php foreach($dzoObj->getAll() as $dzos): ?>
+																	<option value="<?php echo $dzos['id']; ?>" >
+																		<?php echo $dzos['name']; ?>
+																	</option>
+																<?php endforeach; ?>
+															</select>
+														</div>
+													</td>
+													<td>
+														<div class="form-group" >
+															<select class="form-control" name="csite[]" id="csite" data-placeholder="Select" required>
+																<option value=""></option>
+															</select>
+														</div>
+													</td>
+													<td>
+														<div class="form-group" >
+															<select class="form-control" name="park[]" id="park" data-placeholder="Select" required>
+																<option value=""></option>
+															</select>
+														</div>
+													</td>
+													<td></td>
+												</tr>
+												<?php endif; ?>
+											</tbody>
+										</table>
+								</div>
+							</div>
+							<?php if($status != 4){ ?>
+							<button type="submit" class="btn btn-success" ><i class="fa fa-check"></i> Save </button>
+							<?php } ?>
+						</form>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<?php if($group_datas['tm_transaction_id']!=3):?>
+		<div class="form-group">
+			<?php if(sizeof($program_data) > 0):?>
+			<a href="<?php echo $this->url('tour',array('action' => 'overview','id'=>$id));?>" class="btn btn-primary btn-o next-step btn-wide pull-right">
+				Next <i class="fa fa-arrow-circle-right"></i>
+			</a>
+			<?php endif; ?>
+		</div><?php
+		else:?>
+		<div class="form-group">
+			<a href="<?php echo $this->url('tour',array('action' => 'overview','id'=>$id));?>" class="btn btn-primary btn-o next-step btn-wide pull-right">
+				Next <i class="fa fa-arrow-circle-right"></i>
+			</a>
+		</div><?php
+	endif;?>
+	
+</div>
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog modal-lg">
+		<div class="modal-content">
+		</div><!-- /.modal-content -->
+	</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<script>
+$(function(){
+	$('select').chosen();
+	$('.date').datepicker();
+	$('#tourtype').change(function() {
+		$.post(
+			"<?php echo $this->url('tour', array('action' => 'getpackage')); ?>",
+			{
+				tour_ty: $(this).val()
+			},
+			function(data){
+				$('#package').html(data.packages);
+				$('#package').trigger('chosen:updated');
+			},'json'
+		);
+	});
+	/* $('#getprograms').on('click', function() {
+		
+		$.post(
+			"<?php echo $this->url('tour', array('action' => 'getprogramdata')); ?>",
+			{
+				packageID: $('select#package option:selected').val(),
+				groupID: $('#group_id').val()
+			},
+			function(data){
+				console.log(data);
+				$('#programs').html( data );
+			}
+		);
+	}); */
+	
+	//program datas
+	/* $('#activitytype').change(function() {
+		$('#activity').load("<?php echo $this->url('iti', array('action' => 'getactivity')); ?>/"+ $('#atype').val(), function() {
+			$('#activity').trigger('chosen:updated');
+		});
+	}); */
+	var tr_id =0;
+	var parentObj = $('#trprograms');
+
+	parentObj.find("tbody tr").each(function(){
+		$(this).attr('id',++tr_id);	
+		$(this).find('div.chosen-search input').each(function(){
+			$(this).addClass('ch-search');
+		});
+		/*$(this).find('div.chosen-container .chosen-drop').each(function(){
+		$(this).css({'position':'relative'});
+		});*/
+		$(this).find(':input').not('input.ch-search').each(function(){
+			var old_id = $(this).attr('id');
+			var new_id=(old_id.lastIndexOf('-') > 0)? old_id.substr(0, old_id.lastIndexOf('-')): old_id;
+			$(this).attr('id',new_id+'-'+tr_id);
+			$(this).addClass('tr-'+new_id);
+		});	
+
+		/* $(this).find('select.tr-activitytype').each(function(){
+			var id = $(this).closest('tr').attr('id');
+			$(this).bind('change', function(){
+				
+				$('#activity'+'-'+id).load("<?php echo $this->url('iti', array('action' => 'getactivity')); ?>/"+ $(this).val(), function() {
+					$('#activity'+'-'+id).trigger('chosen:updated');
+				});
+				
+			});
+		}); */
+		
+		$(this).find('select.tr-dzong').each(function(){
+			var id = $(this).closest('tr').attr('id');
+			$(this).bind('change', function(){
+				
+				$.post(
+					"<?php echo $this->url('tour', array('action' => 'getcampsite')); ?>",
+					{
+						dzo_id: $(this).val(),
+					},
+					function(data){
+						console.log(data);
+						$('#csite'+'-'+id).html( data.campsite );
+						$('#csite'+'-'+id).trigger('chosen:updated');
+					},'json'
+				);
+				
+				$.post(
+					"<?php echo $this->url('tour', array('action' => 'getpark')); ?>",
+					{
+						dzo_id: $(this).val(),
+					},
+					function(data){
+						console.log(data);
+						$('#park'+'-'+id).html( data.park );
+						$('#park'+'-'+id).trigger('chosen:updated');
+					},'json'
+				);
+				
+			});
+		});
+		fs_delbtn(parentObj);
+	});
+
+	if($('#addRow').length == 0){
+		var addbutton = "<div class='row'><div class='col-lg-12'><a value='Add' id='addRow' class='pull-right btn btn-success btn-xs' ><i class='fa fa-plus'></i> Add Row</a>&nbsp;&nbsp;&nbsp;&nbsp;</div></div>";
+		parentObj.parent().parent().append(addbutton);
+		//$('#trprograms').closest('.row').append(addbutton);
+	};	
+	$("#addRow").click(function(){
+		fs_addrow(parentObj);	    
+	});
+});
+
+function fs_addrow(obj){	
+	var lastRow = obj.find("tbody tr:last").attr('id');
+	var tmplt_row = obj.find("tbody tr:last").clone(true);
+	clone = tmplt_row.clone();	
+	clone.find('div.chosen-container').each(function(){
+		$(this).remove();
+	});
+	clone.attr('id',++lastRow);
+	
+	clone.find(':input').each(function(){
+		var old_id = $(this).attr('id');
+		var new_id=(old_id.lastIndexOf('-') > 0)? old_id.substr(0, old_id.lastIndexOf('-')): old_id;
+		$(this).attr('id',new_id+'-'+lastRow);
+		$(this).addClass('tr-'+new_id);
+		//$('form').formValidation('addField', $(this));
+	});
+	$('#'+obj.attr('id')+' tbody').append(clone);
+	fs_reset(clone);	
+	$('form select').chosen({ allow_single_deselect: true });
+	$('.date').datepicker();
+	/*clone.find('div.chosen-container .chosen-drop').each(function(){
+	$(this).css({'position':'relative'});
+	});*/
+	clone.find('div.chosen-search input').each(function(){
+		$(this).addClass('ch-search');
+	});
+
+	/* clone.find('select.tr-activitytype').each(function(){	
+		var id = $(this).closest('tr').attr('id');	
+		$(this).bind('change', function(){
+			
+			$('#activity'+'-'+id).load("<?php echo $this->url('iti', array('action' => 'getactivity')); ?>/"+ $(this).val(), function() {
+				$('#activity'+'-'+id).trigger('chosen:updated');
+			});
+				
+		});
+	}); */
+	
+	clone.find('select.tr-dzong').each(function(){
+		var id = $(this).closest('tr').attr('id');
+		$(this).bind('change', function(){
+			
+			$.post(
+				"<?php echo $this->url('tour', array('action' => 'getcampsite')); ?>",
+				{
+					dzo_id: $(this).val(),
+				},
+				function(data){
+					console.log(data);
+					$('#csite'+'-'+id).html( data.campsite );
+					$('#csite'+'-'+id).trigger('chosen:updated');
+				},'json'
+			);
+			
+			$.post(
+				"<?php echo $this->url('tour', array('action' => 'getpark')); ?>",
+				{
+					dzo_id: $(this).val(),
+				},
+				function(data){
+					console.log(data);
+					$('#park'+'-'+id).html( data.park );
+					$('#park'+'-'+id).trigger('chosen:updated');
+				},'json'
+			);
+			
+		});
+	});
+	fs_delbtn(obj);
+};	
+
+function fs_delbtn(obj){
+	if(obj.find("tbody tr").length > 1){
+		delBtn = "<a value='Delete' class='btn btn-warning btn-xs delRow' style='margin-top:5px;' ><i class='fa fa-times'></i></a>";
+		obj.find("tbody tr").each(function(){
+			$(this).find("td:last").html(delBtn);	
+		});
+		obj.find("td a.delRow").each(function(){
+			$(this).click(function(){fs_delrow($(this).closest('tr'));});	
+		});
+	}else{
+		delBtn = "<a value='Delete' class='btn btn-warning btn-xs resetRow' style='margin-top:5px;' ><i class='fa fa-refresh'></i></a>";
+		obj.find("tbody tr").each(function(){
+			var las_td = $(this).find("td:last").html(delBtn);
+		});
+		obj.find("td a.resetRow").each(function(){
+			$(this).click(function(){fs_reset($(this).closest('tr'));});	
+		});
+	}	
+};
+
+function fs_delrow(obj){
+	obj.find(':input[data-fv-field]').each(function() {
+		//console.log($(this));
+		$('form').formValidation('removeField', $(this));
+	});
+	var tr_length = obj.parent().find('tr').length;
+	var tbody = obj.parent();
+	obj.closest("tr").remove();	
+	if(tr_length == 2){
+		var delBtn = "<a value='Delete' class='btn btn-warning btn-xs resetRow' style='margin-top:5px;' ><i class='fa fa-refresh'></i></a>";
+		tbody.find('tr td:last').html(delBtn);
+		tbody.find('tr td:last a.resetRow').each(function(){
+			$(this).click(function(){fs_reset($(this).closest("tr"));});
+		});
+	}
+}	
+//Reset Button
+function fs_reset(obj){
+	//alert('reset function');
+	var id = obj.attr('id');
+	$('#date-'+id).val('');
+	$('#activitytype-'+id).val('');
+	$('#activity-'+id).val('');	
+	$('#dzong-'+id).val('');	
+	$('#csite-'+id).val('');	
+	$('#park-'+id).val('');	
+	obj.find(':input:hidden').each(function(){$(this).val('');});
+	obj.find(':input[data-fv-field]').each(function() {
+		$('form').formValidation('resetField',$(this));
+	});	
+};
+</script>

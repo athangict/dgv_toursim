@@ -1,0 +1,221 @@
+<?php 
+/**
+ * 
+ * View -- of Tour/VisaController/manageinterAction
+ * 
+ */
+$this->headTitle($title);
+
+	foreach($group_data as $group_datas):
+	extract($group_datas);
+	endforeach;?>
+
+<div class="container-fluid bg-white">
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-6">
+				<div class="space-6"></div>
+						<h5><span class="red"><i class="fa fa-envelope" > </i> </span> Message from File Manager</h5>
+						<div class="alert alert-info fade in">
+							<?php echo $group_datas['visa_msg'];?>
+					</div>
+					<fieldset>
+						<legend>
+							Group Information
+						</legend>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive">
+									<table class="table table-bordered table-hover" id="sample-table-4">
+										<tbody>
+											<tr>
+												<th>Group Name</th>
+												<td><?php echo $group_datas['group_name']; ?></td>
+											</tr>
+											<tr>
+												<th>Tour Group Number</th>
+												<td><?php echo $group_datas['tg_no']; ?></td>
+											</tr>
+											<tr>
+												<th>Group Type</th>
+												<td><?php echo $this->trans_obj->getColumn($group_datas['tm_transaction_id'],'transaction'); ?></td>
+											</tr>
+											<tr>
+												<th>Total Pax</th>
+												<td><?php echo $group_datas['pax']; ?></td>
+											</tr>
+											<tr>
+												<th>Tourist Type</th>
+												<td><?php echo $this->tourist_type_obj->getColumn($group_datas['tm_tourist_type_id'],'type'); ?></td>
+											</tr>
+											<tr>
+												<th>Total Nights</th>
+												<td><?php echo $group_datas['no_of_nights']; ?></td>
+											</tr>
+											<tr>
+												<th>Tourist Source</th>
+												<td><?php 
+													if($group_datas['tourist_source']==0):
+														echo 'Direct';
+													else:
+														echo 'Agent';
+													endif; ?>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<div class="col-md-6">
+				
+					<fieldset>
+						<legend>
+							Application Status
+						</legend>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive">
+									<table class="table table-bordered table-hover" id="sample-table-4">
+										<tbody>
+											<tr>
+												<th>Application Initiated</th>
+												<td><?php echo date('d-m-Y', strtotime($group_datas['application_date'])); ?></td>
+											</tr>
+											<tr>
+												<th>Group Status</th>
+												<td><?php echo $this->status($group_datas['status']); ?> </td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<div><?php 
+									if($group_datas['visa_status']==1):?>
+										<a class="btn btn-o btn-success" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+											title=" Apply for permit" href="<?php echo $this->url('visa', array('action'=>'applypermitmisc','id'=>$id));?>">
+											<i class="fa fa-plus"></i> Apply for permit  <span class="badge badge-inverse"></span>
+										</a><?php
+									elseif($group_datas['visa_status']==3):?>
+										<span class='label label-danger'>Cancelled</span><?php	
+										else:?>
+										<span class='label label-danger'>Done</span><?php
+									endif;?>
+								</div>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="wizard" class="swMain">
+		<!-- start: WIZARD STEP 1 -->
+		<div id="step-2">
+			<div class="row">
+				<div class="col-md-12">
+					<fieldset>
+						<legend>
+							Individual Details
+						</legend>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="table-responsive"><?php
+								   if($group_datas['visa_status'] ==1):?>
+											<a class="btn btn-o btn-success" data-tooltip="tooltip" data-toggle="modal" data-target="#modal"
+												title="Add hotel Details" href="<?php echo $this->url('visa', array('action'=>'addindividualmisc','id'=>$id));?>">
+												<i class="fa fa-plus"></i> Add Individual <span class="badge badge-inverse"></span>
+											</a><?php
+											else:?>
+											<span class='label label-info'>Added</span><?php
+											endif;?>
+									<?php		
+									if(sizeof($individual_data) > 0):?>
+										<table class="table table-bordered table-hover" id="sample-table-1">
+											<thead>
+												<tr>
+													<th>Name</th>
+													<th>Gender</th>
+													<th>Nationality</th>
+													<th>Marital Status</th>
+													<th>Passport No </th>
+												<!--<th>Visa Status </th>-->
+													<th>Action </th>
+												</tr>
+											</thead>
+											<tbody><?php
+												foreach($individual_data as $individual_datas):?>
+													<tr>
+														<td><?php echo $individual_datas['fname'].' '.$individual_datas['mname']. ' '.$individual_datas['lname']; ?></td>
+														<td><?php 
+															if($individual_datas['gender']==0):
+																echo 'Male';
+															else:
+																echo 'Female';
+															endif;?>
+														 </td>
+														<td><?php 
+															foreach($this->nationality_obj->get(array('id'=>$individual_datas['cur_nationality'])) as $nationality):
+																echo $nationality['nationality'];
+															endforeach; ?>
+														</td>
+														<td><?php
+															if($individual_datas['m_status'] ==0):
+																echo 'Single';
+															else: 
+																echo 'Married';
+															endif;?>
+														</td>
+														<td><?php echo $individual_datas['passport']; ?></td>
+														<!--<td><?php
+															//if($individual_datas['visa_status']==0):?>
+																<a class="btn btn-o btn-success"
+																	title="Confirm Visa" href="<?php //echo $this->url('visa', array('action'=>'indconfirmvisa','id'=>$id));?>">
+																	<i></i> confirm<span class="badge badge-inverse"></span>
+																</a>
+																<a class="btn btn-o btn-danger" 
+																	title="Reject Visa" href="<?php //echo $this->url('visa', array('action'=>'indrejectvisa','id'=>$id));?>">
+																	<i ></i> Reject<span class="badge badge-inverse"></span>
+																</a><?php
+															//elseif($individual_datas['visa_status']==1):?>
+																<span class='label label-success'>Confirmed</span><?php
+																//else:?>
+																<span class='label label-danger'>Rejected</span>
+																<?php
+																//endif;?>
+														</td>-->
+														<td><?php 
+															if($group_datas['visa_status'] ==1):
+																echo $this->button(1, $individual_datas['id']); 
+															else:?>
+															<span class='label label-success'>Read only</span><?php
+															endif;?>
+														</td>
+													</tr><?php 
+												endforeach;?>
+											</tbody>
+										</table><?php
+										else:?>
+										<div class="alert alert-info fade in">
+											<b>Please enter the individual details</b>
+										</div><?php
+									endif;?>
+								</div>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!--for modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content"> </div>
+    </div>
+</div>

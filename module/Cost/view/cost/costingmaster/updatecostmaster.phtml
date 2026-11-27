@@ -1,0 +1,128 @@
+<?php
+/**
+ * View -- of Cost/CostingmasterController/addndtAction
+ */
+ foreach($costing as $costings);
+?>
+<form id="#form" method="post" action="<?php echo $this->url('mas', array('action' => 'updatecostmaster','id'=>$costings['id'])); ?>" enctype="multipart/form-data">
+	<div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title"> <i class="fa fa-asterisk"></i>Edit Costing Master </h4>
+    </div> <!-- /modal-header -->
+
+    <div class="modal-body">
+		<div class="panel panel-default">                       
+			<div class="panel-body">
+				<div class="row">
+					<div  class="form-group col-lg-12" >
+						<label for="name" class="control-label">Name</label>
+						<input class="form-control" type="text" name="name" id="name"  value="<?php echo $costings['name']?>"placeholder="Enter name"  readonly />
+					</div>
+					<div  class="form-group col-lg-6">
+						<label for="ex_head" class="control-label">Expense Head</label>
+						<select class="form-control" name="ex_head" id="ex_head"  placeholder="Enter the value"  >
+						<option value="" <?php echo ($costings['ex_head']==0)?'selected':'';?>>select</option>
+						<?php foreach($headObj->get(array('h.group'=>[7,8])) as $head):?>
+							<option value="<?php echo $head['id'];?>"  <?php echo ($head['id']==$costings['ex_head'])?'selected':'';?>><?php echo $head['name'];?></option>
+						<?php endforeach;?>
+						</select>
+					</div>
+					<div class="form-group col-lg-6">
+                        <label for="ex_subhead" class="control-label">Expense Sub Head</label>
+						<select class="form-control" type="text" name="ex_subhead" id="ex_subhead"  placeholder="Enter the description">
+						<option value="" <?php echo ($costings['ex_sub_head']==0)?'selected':'';?>>select</option>
+						<?php foreach($subhead as $subheads):?>
+							<option value="<?php echo $subheads['id'];?>" <?php echo ($subheads['id']==$costings['ex_sub_head'])?'selected':'';?>><?php echo $subheads['name'];?></option>
+						<?php endforeach;?>
+						</select>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div> <!-- /modal-body -->
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Save </button>
+        <button type="button" class="btn btn-warning" data-dismiss="modal" ><i class="fa fa-times"></i> Cancel </button> 
+    </div>  
+</form>
+<script>
+	$(function(){
+		$('#ex_head').on('change', function(){
+		$.post(
+			"<?php echo $this->url('mas', array('action' => 'getSubhead')); ?>",
+			{
+				headId: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#ex_subhead").html(data.subhead);
+				$("#ex_subhead").trigger('chosen:updated');
+			},
+			'json'
+			);	
+		});
+			$('#cl_head').on('change', function(){
+		$.post(
+			"<?php echo $this->url('mas', array('action' => 'getSubhead')); ?>",
+			{
+				headId: $(this).val(),
+			},
+			function(data){
+				console.log(data);
+				$("#cl_subhead").html(data.subhead);
+				$("#cl_subhead").trigger('chosen:updated');
+			},
+			'json'
+			);	
+		});
+	const fv = FormValidation.formValidation(document.getElementById('#form'), {
+		fields: {
+			ex_head: {
+				validators: {
+					notEmpty: {
+						message: 'Please select expense head.'
+					}
+				}
+			},
+			cl_head: {
+				validators: {
+					notEmpty: {
+						message: 'Please select Liabilties Head.'
+					}
+				}
+			},
+			ex_subhead: {
+				validators: {
+					notEmpty: {
+						message: 'Please select expense subhead.'
+					}
+				}
+			},
+			cl_head: {
+				validators: {
+					notEmpty: {
+						message: 'Please select Liabilities head.'
+					}
+				}
+			},
+		},
+		plugins: {
+			trigger: new FormValidation.plugins.Trigger(),
+			bootstrap3: new FormValidation.plugins.Bootstrap3(),
+			submitButton: new FormValidation.plugins.SubmitButton(),
+			defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+		},
+	}).on('core.element.validated', function (e) {
+		if (e.valid) {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-invalid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-valid');
+		} else {
+			$('div#'+ e.field.replace('[]','') +'_chosen').removeClass('is-valid');
+			$('div#'+ e.field.replace('[]','') +'_chosen').addClass('is-invalid');
+		}
+	});
+	$('form select').chosen().change(function () {
+		fv.revalidateField($(this).attr('name'));
+	});
+});
+</script>

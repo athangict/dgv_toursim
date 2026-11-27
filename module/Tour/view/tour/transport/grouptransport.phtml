@@ -1,0 +1,313 @@
+<?php 
+/**
+ * View -- of Tour/TransportController/grouptransportAction
+ */
+$this->headTitle($title);
+
+// Extract group data
+foreach($group_data as $group_datas):
+    extract($group_datas);
+	
+endforeach;
+
+// Extract flight data
+foreach($flight as $flights);
+
+// Get subgroup ID
+$subGroupID = $groupObj->getColumn(['id' => $id],'parent');
+foreach($groupObj->get($subGroupID) as $subGroup);
+?>
+
+<div class="widget-body">
+    <div class="widget-main padding-24">
+        <div class="row" id="convert-tb0">
+                  <!-- <div class="col-lg-4" id="convert-tb1">
+                <ul class="list-unstyled spaced">
+                    <?php if($group_datas['parent'] != 0): ?>
+                        <li>
+                            <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Sub Group Name:</b>&nbsp;
+                            <b class="grey"><?php echo $group_datas['group_name']; ?> </b>
+                        </li>
+                        <li>
+                            <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp;
+                            <b class="grey"><?php echo $subGroup['group_name']; ?> </b>
+                        </li>
+                    <?php else: ?>
+                        <li>
+                            <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b> Group Name:</b>&nbsp;
+                            <b class="grey"><?php echo $group_datas['group_name']; ?> </b>
+                        </li>
+                    <?php endif; ?>
+
+                    <li>
+                        <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Transaction Type:</b> &nbsp;
+                        <b class="blue"><?php echo $this->trans_obj->getColumn($group_datas['tm_transaction_id'], 'transaction');?></b>
+                    </li>
+                </ul>
+            </div> -->
+
+            <div class="col-lg-4" id="convert-tb2">
+                <ul class="list-unstyled spaced pull-center">
+                    <li>
+                        <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Entry Date:</b> &nbsp;
+                        <b class="blue"><?php echo date('d-M-Y', strtotime($flights['entry_date']));?></b>
+                    </li>
+                    <li>
+                        <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Exit Date:</b> &nbsp;
+                        <b class="blue"><?php echo date('d-M-Y', strtotime($flights['exit_date']));?></b>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4" id="convert-tb3">
+                <ul class="list-unstyled spaced pull-center">
+                    <li>
+                        <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Tour Group Number:</b>&nbsp;
+                        <b class="blue"><?php echo $group_datas['tg_no']; ?></b>
+                    </li>
+                    <li>
+                        <i class="fa fa-chevron-circle-right blue"></i>&nbsp;<b>Number of Pax:</b> &nbsp;
+                        <b class="blue"><?php echo $group_datas['pax']; ?></b>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="space-6"></div>
+<h5><span class="red"><i class="fa fa-envelope"></i> </span> Message from File Manager</h5>
+<div class="alert alert-warning fade in">
+    <?php 
+    $notification = $notificationObj->get(['action' => 'grouptransport', 'key' => $id]);
+    foreach($notification as $notfns){
+        $user = $notifyObj->get(['notification' => $notfns['id'], 'user' => $user_id]);
+        if($user){
+            echo "<span class='blue'><b>".$notfns['message']."</b></span> &nbsp;&nbsp;<i>" . date('d-M-Y h:i a', strtotime($notfns['created'])) . "</i><br>";
+        }
+    }
+    ?>
+</div>
+
+<fieldset>
+    <legend>Transport Details</legend>
+    <div class="row">
+        <div class="col-md-12">
+            <?php if(sizeof($trans_detail) > 0 && $group_datas['transport_status'] != 2 ): ?>
+                <?php echo $this->button(2, $id); ?>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <div class="col-lg-12">
+        <div class="clearfix">
+            <div class="btn-group pull-right">
+                <?php if($group_datas['transport_status']!=4 && $user_id==$author): ?>    
+                    <a class="btn btn-primary" href="<?php echo $this->url('trans', ['action'=>'addgrouptransport', 'id'=>$id]);?>">
+                        <i class="fa fa-plus"></i> Add
+                    </a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table table-bordered table-hover" id="trprograms">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>From Date</th>
+                        <th>Cancel Date</th>
+                        <th>Driver</th>
+                        <th>Driver Type</th>
+                        <th>Contact</th>
+                        <th>Vehicle Type</th>
+                        <th>KM</th>
+                        <th>Rate</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    $i = 1;
+                    if(sizeof($trans_detail) > 0):
+					
+                        foreach($trans_detail as $trans_details): 
+                        	//echo '<pre>'; print_r($trans_detail); exit;
+                        ?>
+                            <tr>
+                                <td><b><?php echo $i++; ?></b></td>
+                                <td><?php echo date('d-M-Y', strtotime($trans_details['fdate'])); ?></td>
+                                <td><?php echo date('d-M-Y', strtotime($trans_details['tdate'])); ?></td>
+								<td>
+									<?php echo $this->driverObj->getColumn($trans_details['driver'], 'fname') . ' ' .$this->driverObj->getColumn($trans_details['driver'], 'mname') . ' ' .$this->driverObj->getColumn($trans_details['driver'], 'lname'); ?>
+								</td>
+								<td>
+                                    <?php if($trans_details['dri_type'] == 1): ?>
+                                        <span>Inhouse</span> 
+                                    <?php else: ?>
+                                        <span>Hired</span>
+                                    <?php endif; ?>
+                                </td>
+
+                                <td><?php echo $trans_details['contact']; ?></td>
+                                <!-- <td><?php 
+                                    // $vec_array = explode(',', $trans_details['vec_type']); 
+                                    // for ($i = 0; $i < sizeof($vec_array); $i++): ?>
+                                    //     <?php //echo ($vec_array[$i] != 0) 
+                                    //         ? $this->vect_obj->getColumn($vec_array[$i], 'vec_type') 
+                                    //         : '-'; 
+                                    //     ?>
+                                    //     <?php// if ($i < sizeof($vec_array) - 1) echo ', '; ?>
+                                    // <?php// endfor; ?>  
+									
+								</td> -->
+
+                               <td><?php echo $this->vecObj->getColumn($trans_details['vec_type'], 'vec_type'); ?></td>
+                               <td><?php echo $trans_details['km']; ?></td>
+                               <td><?php  echo $trans_details['rate']; ?></td>
+                                <td class="action"><?php if($user_id==$author):?>
+                                    <div class="btn-group">
+                                        <a class="btn btn-xs btn-primary" href="<?php echo $this->url('trans', array('action' => 'editgrouptransport', 'id'=>$trans_details['id'])); ?>" >
+                                            <i class="ace-icon fa fa-pencil bigger-120" ></i>  
+                                        </a>
+                                        <?php
+                                        echo $this->button(6, $trans_details['id'],'','3411').' '; ?>
+                                    </div>
+									<?php else: echo '';endif;?>
+                                </td>	
+                            </tr>
+                        <?php endforeach;
+                    endif; ?>
+                   
+                </tbody>
+            </table>
+        </div>
+    </div>
+	<div class="row">
+        <div class="col-md-12">
+            <?php if($group_datas['transport_status']!=4 && $user_id==$author):?>
+                <div class="row"><a href="<?php echo $this->url('trans', array('action'=>'confirm','id'=>$group_datas['id']));?>" class="btn btn-success pull-right"> <i class="fa fa-thumbs-up"></i> Confirm Transport</a></div>
+            <?php endif;?>
+        </div>
+    </div>
+</fieldset>
+
+<!-- Modal -->
+<div id="modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content"></div>
+    </div>
+</div>
+
+<script>
+$(function(){
+	$('select').chosen();
+	$('.date').datepicker();
+	
+	
+});
+function fs_addrow(obj){	
+	var lastRow = obj.find("tbody tr:last").attr('id');
+	var tmplt_row = obj.find("tbody tr:last").clone(true);
+	clone = tmplt_row.clone();	
+	clone.find('div.chosen-container').each(function(){
+		$(this).remove();
+	});
+	clone.attr('id',++lastRow);
+	
+	clone.find(':input').each(function(){
+		var old_id = $(this).attr('id');
+		var new_id=(old_id.lastIndexOf('-') > 0)? old_id.substr(0, old_id.lastIndexOf('-')): old_id;
+		$(this).attr('id',new_id+'-'+lastRow);
+		$(this).addClass('tr-'+new_id);
+		//$('form').formValidation('addField', $(this));
+	});
+	$('#'+obj.attr('id')+' tbody').append(clone);
+	fs_reset(clone);	
+	$('form select').chosen({ allow_single_deselect: true });
+	$('.date').datepicker();
+	/*clone.find('div.chosen-container .chosen-drop').each(function(){
+	$(this).css({'position':'relative'});
+	});*/
+	clone.find('div.chosen-search input').each(function(){
+		$(this).addClass('ch-search');
+	});
+	
+	clone.find('select.tr-vehicle').each(function(){
+		var id = $(this).closest('tr').attr('id');
+		$(this).bind('change', function(){
+			$.post(
+				"<?php echo $this->url('trans', array('action' => 'getregistration')); ?>",
+				{
+					vehicle_id: $(this).val(),
+				},
+				function(data){
+					console.log(data);
+					$('#reg_no'+'-'+id).val(data.registration);
+				},'json'
+			);
+				
+		});
+	});
+	
+	fs_delbtn(obj);
+};	
+
+function fs_delbtn(obj){
+	if(obj.find("tbody tr").length > 1){
+		delBtn = "<a value='Delete' class='btn btn-warning btn-xs delRow' style='margin-top:5px;' ><i class='fa fa-times'></i></a>";
+		obj.find("tbody tr").each(function(){
+			$(this).find("td:last").html(delBtn);	
+		});
+		obj.find("td a.delRow").each(function(){
+			$(this).click(function(){fs_delrow($(this).closest('tr'));});	
+		});
+	}else{
+		delBtn = "<a value='Delete' class='btn btn-warning btn-xs resetRow' style='margin-top:5px;' ><i class='fa fa-refresh'></i></a>";
+		obj.find("tbody tr").each(function(){
+			var las_td = $(this).find("td:last").html(delBtn);
+		});
+		obj.find("td a.resetRow").each(function(){
+			$(this).click(function(){fs_reset($(this).closest('tr'));});	
+		});
+	}	
+};
+
+function fs_delrow(obj){
+	obj.find(':input[data-fv-field]').each(function() {
+		//console.log($(this));
+		$('form').formValidation('removeField', $(this));
+	});
+	var tr_length = obj.parent().find('tr').length;
+	var tbody = obj.parent();
+	obj.closest("tr").remove();	
+	if(tr_length == 2){
+		var delBtn = "<a value='Delete' class='btn btn-warning btn-xs resetRow' style='margin-top:5px;' ><i class='fa fa-refresh'></i></a>";
+		tbody.find('tr td:last').html(delBtn);
+		tbody.find('tr td:last a.resetRow').each(function(){
+			$(this).click(function(){fs_reset($(this).closest("tr"));});
+		});
+	}
+}	
+//Reset Button
+function fs_reset(obj){
+	//alert('reset function');
+	var id = obj.attr('id');
+	$('#fdate-'+id).val('');
+	$('#app_group_id-'+id).val('');
+	$('#tdate-'+id).val('');
+	$('#type_id-'+id).val('');	
+	$('#vehicle_no-'+id).val('');	
+	$('#driver-'+id).val('');	
+	$('#dri_type-'+id).val('');	
+	// $('#contact-'+id).val('');	
+	$('#status-'+id).val('');	
+	obj.find(':input:hidden').each(function(){$(this).val('');});
+	obj.find(':input[data-fv-field]').each(function() {
+		$('form').formValidation('resetField',$(this));
+	});	
+};
+
+</script>
